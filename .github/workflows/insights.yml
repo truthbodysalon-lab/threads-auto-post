@@ -52,7 +52,11 @@ jobs:
                   past_posts.json past_posts_nagaoka.json past_posts_masa.json \
                   followers_history.json masa_best_hours.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore: update insights [skip ci]"
+          # schedule遅延で11時台のlocal data sync（masa_best_hours.json等を書く）と重なるため、
+          # 衝突は自分の取得値を優先して取り込み、rebase中断で止まらないようにする（2026-11-29）
           for i in 1 2 3; do
-            git push && break
-            git pull --rebase origin main
+            git push && exit 0
+            git pull --rebase -X theirs origin main || { git rebase --abort 2>/dev/null || true; }
+            sleep $((i * 5))
           done
+          echo "push failed after 3 attempts"; exit 1

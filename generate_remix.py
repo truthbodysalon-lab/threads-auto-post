@@ -1000,7 +1000,7 @@ _STORE_ACCESS_POOLS = {
 # nagaoka は従来のテンプレのまま（ここで上書きするのは truth の候補だけ）。
 CTA_ZUTSUU_TEMPLATES_TRUTH = [
     "休み明けの月曜に、決まって頭が痛くなる人へ。\n平日の姿勢のくせや、食事の時間の乱れが、週末に出てきていることがあります。\n\n頭痛を気にせず、週末に家族でお出かけしたい方はこちら👇\n{url}",
-    "子どもと遊んでいる途中で、頭痛薬を探していませんか。\n頭痛の原因は、痛む場所ではなく首や肩の負担にあることがあります。\n\n頭痛を気にせず、子どもと思いきり遊びたい方はこちら👇\n{url}",
+    "子どもと遊んでいる途中で、頭痛薬を探していませんか？\n頭痛の原因は、痛む場所ではなく首や肩の負担にあることがあります。\n\n頭痛を気にせず、子どもと思いきり遊びたい方はこちら👇\n{url}",
     "せっかくの休みが、頭痛で寝て終わる。\nそんな週末が続いているなら、毎日の生活のくせから見直す時期かもしれません。\n\n休みの日を、頭痛なしで趣味に使いたい方はこちら👇\n{url}",
     "朝から頭が重くて、家事がなかなか進まない。\n寝ている間の姿勢や、前の日の食事が関係していることがあります。\n\n朝から気持ちよく家のことを片づけたい方はこちら👇\n{url}",
     "「病院では異常なし」と言われた頭痛。\n原因が首や肩のこり、毎日の姿勢のくせにある場合は、検査には映りません。\n\n原因から頭痛を見直したい方はこちら👇\n{url}",
@@ -1013,9 +1013,9 @@ _LISTIN_POOLS["truth"] = [
     "子どもとの時間に、頭痛で横になってしまう。\n首と肩をゆるめる1日3分のセルフケアを、LINEで1週間お届けしています（無料）。\n\n子どもとの時間を大切にしたい方はこちら👇\n{url}",
     "頭痛の日の家事は、いつもの倍つらい。\n登録すると『1週間で頭痛がラクになるセルフケア講座』が毎日1通届きます（無料）。\n\n家のことを頭痛なしで片づけたい方はこちら👇\n{url}",
     "休みの日を、頭痛で寝て終わらせたくない人へ。\n1日3分でできるセルフケアを、1週間の無料LINE講座でお届けしています。\n\n休日を趣味の時間に使いたい方はこちら👇\n{url}",
-    "頭痛のたびに予定をあきらめていませんか。\n1日3分でできるセルフケアを、1週間の無料LINE講座にまとめました。\n\n頭痛に予定を左右されたくない方はこちら👇\n{url}",
+    "頭痛のたびに予定をあきらめていませんか？\n1日3分でできるセルフケアを、1週間の無料LINE講座にまとめました。\n\n頭痛に予定を左右されたくない方はこちら👇\n{url}",
     "夕方になると頭が重くなる人へ。\n仕事の合間にできるセルフケアを、LINEで1週間無料でお届けしています。\n\n仕事終わりも元気に過ごしたい方はこちら👇\n{url}",
-    "出かける前に、頭痛薬をかばんに入れたか確かめていませんか。\n1日3分のセルフケアを1週間で身につける、無料のLINE講座です。\n\n頭痛を気にせず出かけたい方はこちら👇\n{url}",
+    "出かける前に、頭痛薬をかばんに入れたか確かめていませんか？\n1日3分のセルフケアを1週間で身につける、無料のLINE講座です。\n\n頭痛を気にせず出かけたい方はこちら👇\n{url}",
     "週末に動くと、月曜から体調が崩れる人へ。\n疲れを残さないためのセルフケアを、1週間の無料LINE講座にまとめました。\n\n週末も平日も元気に過ごしたい方はこちら👇\n{url}",
 ]
 SEITAI_LINE_TEMPLATES = [
@@ -2624,22 +2624,15 @@ def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]
     m = _nagaoka_store_local
     total = min(NAGAOKA_STORE_LOCAL_PER_DAY, len(NAGAOKA_STORE_LOCAL_ANCHORS))
     registry = _load_segment_registry()
-    recent_keys, recent_topics = set(), set()
-    for key, entry in registry.items():
-        if not isinstance(entry, dict) or entry.get("segment") != "NAGAOKA_STORE_LOCAL":
-            continue
-        try:
-            age = (today_date - date.fromisoformat(entry.get("created", ""))).days
-        except Exception:
-            continue
-        if age < m.REUSE_DAYS:
-            recent_keys.add(key)
-        if age < m.TOPIC_COOLDOWN_DAYS:
-            recent_topics.add(entry.get("hook"))
+    # 使用済みの判定は「実際に投稿した分」だけ（投稿台帳）。segment_registry の created は生成のたびに付くため、
+    # 判定に使うと1日に何度も生成するぶん原稿が消費され、3日で40本を使い切って0本になる（2026-11-29修正）。
     try:
-        recent_first = _get_recent_first_lines("nagaoka", days=m.REUSE_DAYS)
+        recent_first = _get_recent_first_lines("nagaoka", days=m.REUSE_DAYS - 1)   # 今日を含む8日
+        topic_first = _get_recent_first_lines("nagaoka", days=m.TOPIC_COOLDOWN_DAYS - 1)
     except Exception:
-        recent_first = set()
+        recent_first, topic_first = set(), set()
+    recent_topics = {topic for _, topic, _, t in m.NAGAOKA_STORE_LOCAL
+                     if t.split("\n")[0].strip() in topic_first}
     used_keys = {_segment_registry_key(p) for p in posts}
     pool = m.eligible(today_date.month)
     random.shuffle(pool)
@@ -2651,7 +2644,7 @@ def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]
             k = _segment_registry_key(text)
             if topic in used_topics or (not relax and topic in recent_topics):
                 continue
-            if (k in recent_keys or k in used_keys or text.split("\n")[0].strip() in recent_first
+            if (k in used_keys or text.split("\n")[0].strip() in recent_first
                     or m.validate(text) or _is_ng(text)
                     or not _inspect_ok(text, "nagaoka", pattern_name="nagaoka_store_local", log=False)):
                 continue

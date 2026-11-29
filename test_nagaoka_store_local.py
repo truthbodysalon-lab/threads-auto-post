@@ -37,7 +37,15 @@ from daily_budget import front_n  # noqa: E402
 front = g.generate_40_nagaoka_posts()[:front_n("nagaoka")]
 hits = [i for i, t in enumerate(front) if m.is_store_local_post(t)]
 check(len(front) == 30, f"nagaokaの前半が{len(front)}本（30本のはず）")
-check(len(hits) >= g.NAGAOKA_STORE_LOCAL_PER_DAY - 1, f"前半30本に地域ネタ型が{len(hits)}本")
+done = len(set(firsts) & g._get_recent_first_lines("nagaoka", days=0))   # 本日投稿済みはキューに入らない
+check(len(hits) + done >= g.NAGAOKA_STORE_LOCAL_PER_DAY - 1, f"前半30本に地域ネタ型が{len(hits)}本（本日投稿済み{done}本）")
+# 生成しただけで投稿していない原稿は使用済みにしない（2026-11-29: 生成の繰り返しで40本を使い切り0本になった）
+_orig_load = g._load_segment_registry
+g._load_segment_registry = lambda: {g._segment_registry_key(t): {"segment": "NAGAOKA_STORE_LOCAL", "hook": tp, "created": g.TODAY}
+                                    for _, tp, _, t in m.NAGAOKA_STORE_LOCAL}
+again = g._insert_nagaoka_store_local_posts([], g.TODAY)
+g._load_segment_registry = _orig_load
+check(len(again) >= g.NAGAOKA_STORE_LOCAL_PER_DAY - done, f"台帳に全原稿がある状態で{len(again)}本しか出ない")
 topics = [m.topic_of(front[i]) for i in hits]
 check(len(topics) == len(set(topics)), f"同じ日に同じ話題が2本: {topics}")
 

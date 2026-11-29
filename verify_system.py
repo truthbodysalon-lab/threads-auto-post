@@ -548,8 +548,11 @@ def check_nagaoka_store_local():
         need = _g.NAGAOKA_STORE_LOCAL_PER_DAY
         # 直近8日に使った原稿は出さないので、原稿の少ない月は1本少なくなることがある（使い回しはしない）
         total = len(hits) + len(soudan)
-        add("nagaoka_store_local", "B.ルール反映", "PASS" if len(hits) >= need - 1 and total <= 10 else "WARN",
-            f"nagaoka前半{len(posts)}本中 地域ネタ型{len(hits)}本（位置{hits}）＋相談型{len(soudan)}本＝{total}本（目安5〜10本）")
+        # 今日すでに投稿した原稿は生成し直したキューに入らないので、その本数も数える
+        _firsts = {t.split("\n")[0].strip() for _, _, _, t in _s.NAGAOKA_STORE_LOCAL}
+        done = len(_firsts & _g._get_recent_first_lines("nagaoka", days=0))
+        add("nagaoka_store_local", "B.ルール反映", "PASS" if len(hits) + done >= need - 1 and total <= 10 else "WARN",
+            f"nagaoka前半{len(posts)}本中 地域ネタ型{len(hits)}本（位置{hits}・本日投稿済み{done}本）＋相談型{len(soudan)}本（目安5〜10本）")
     except Exception as e:
         add("nagaoka_store_local", "B.ルール反映", "WARN", f"検査失敗: {type(e).__name__}: {e}")
 
@@ -617,13 +620,15 @@ def check_execution_gaps():
     #     リストインテンプレの「1文目」と動的照合する（プール変更にも自動追従）。
     try:
         import generate_remix as _g
-        _listin_fls = {t.split("\n")[0].strip() for t in _g.LINE_LISTIN_TEMPLATES}
+        # アカウント別プール（2026-11-25にtruthは専用テンプレへ差し替え）も照合対象にする
+        _listin_fls = {t.split("\n")[0].strip().rstrip("。？?")
+                       for pool in [_g.LINE_LISTIN_TEMPLATES, *_g._LISTIN_POOLS.values()] for t in pool}
     except Exception:
         _listin_fls = set()
     for acct in ("truth", "nagaoka"):
         texts = _posted_recent_texts(acct, 3)
         line_cnt = sum(1 for t in texts if (
-            t.split("\n")[0].strip() in _listin_fls or "lin.ee" in t))
+            t.split("\n")[0].strip().rstrip("。？?") in _listin_fls or "lin.ee" in t))
         status = "PASS" if line_cnt >= 1 else "FAIL"
         add(f"exec:line_listin:{acct}", "C.実行ギャップ", status,
             f"直近3日のLINEリストイン投稿 {line_cnt}件（{len(texts)}投稿中・1文目照合）")

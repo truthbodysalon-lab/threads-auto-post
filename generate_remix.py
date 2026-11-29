@@ -2634,6 +2634,9 @@ def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]
     recent_topics = {topic for _, topic, _, t in m.NAGAOKA_STORE_LOCAL
                      if t.split("\n")[0].strip() in topic_first}
     used_keys = {_segment_registry_key(p) for p in posts}
+    # 今日すでに投稿した分は1日の本数から差し引く（生成し直しで5本を超えない）
+    today_first = _get_recent_first_lines("nagaoka", days=0)
+    total = max(0, total - sum(t.split("\n")[0].strip() in today_first for _, _, _, t in m.NAGAOKA_STORE_LOCAL))
     pool = m.eligible(today_date.month)
     random.shuffle(pool)
     chosen, used_topics = [], set()

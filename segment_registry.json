@@ -171,7 +171,7 @@
   "立ち仕事続きで腰が重い人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-11-21",
+    "created": "2026-11-29",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z15_truth"
@@ -2341,7 +2341,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 6,
-    "created": "2026-11-21",
+    "created": "2026-11-29",
     "acct": "truth"
   },
   "【眼精疲労と首こりを遠ざける習慣7選】": {
@@ -5230,7 +5230,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 1,
-    "created": "2026-11-21",
+    "created": "2026-11-29",
     "acct": "truth"
   },
   "【デスクワークの人が1時間ごとにやること6選】": {
@@ -5667,7 +5667,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 16,
-    "created": "2026-11-20",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "インスタ運用で、反応がなくて止めようとしている院長へ。": {
@@ -6247,7 +6247,7 @@
   "通う人の本当の負担を見ていない院長へ。": {
     "segment": "R06",
     "hook": "high",
-    "created": "2026-11-17",
+    "created": "2026-11-29",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -7526,7 +7526,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 2,
-    "created": "2026-11-27"
+    "created": "2026-11-29"
   },
   "投稿ネタは、考えるものではなく拾うものです。": {
     "segment": "PRESENT_CTA",
@@ -7957,7 +7957,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 0,
-    "created": "2026-10-24"
+    "created": "2026-11-29"
   },
   "【3ステップ】いいねの数は、気にしない。": {
     "segment": "INSTA_EASY",
@@ -8020,7 +8020,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 24,
-    "created": "2026-11-20",
+    "created": "2026-11-29",
     "acct": "truth"
   },
   "頭痛薬を飲む回数が気になる人へ。": {
@@ -8083,7 +8083,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 6,
-    "created": "2026-11-20",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "天気予報で「低気圧」と聞いたら、その日の朝に首を温めてみて。": {
@@ -8344,7 +8344,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 21,
-    "created": "2026-11-21",
+    "created": "2026-11-29",
     "acct": "truth"
   },
   "頭痛薬を飲んだあとは、まず首の後ろを温めてみて。": {
@@ -8490,7 +8490,7 @@
   "ストーリーズは、毎日出すより、予告したほうが見られます。": {
     "segment": "I09",
     "hook": "high",
-    "created": "2026-11-20",
+    "created": "2026-11-29",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -8964,7 +8964,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 24,
-    "created": "2026-11-21",
+    "created": "2026-11-29",
     "acct": "truth"
   },
   "頭痛薬を買い足す前に、まず頭が重くなる日の共通点を探してみて。": {
@@ -9791,7 +9791,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 31,
-    "created": "2026-11-13",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "低気圧の日は、まず首の後ろを温めてみて。": {
@@ -9896,7 +9896,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 22,
-    "created": "2026-11-17",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "首を後ろに倒したとき、重さを感じる人はいますか？": {
@@ -11958,7 +11958,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "lectier",
     "variant": "S25a",
-    "created": "2026-11-26",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "信濃川の河川敷、散歩やジョギングで": {
@@ -12218,14 +12218,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "touyu",
     "variant": "S27a",
-    "created": "2026-11-27",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "大手通を歩くの、最近は": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ekimae",
     "variant": "S12b",
-    "created": "2026-11-27",
+    "created": "2026-11-29",
     "acct": "nagaoka"
   },
   "長岡の人って、油揚げの大きさで": {
@@ -12913,5 +12913,134 @@
     "variant": "CC03",
     "created": "2026-11-29",
     "acct": "masa"
+  },
+  "柏崎市で首こりに悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-kubi-a-kashiwazaki",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "長岡市で首こりに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-w40-kubi-a",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "長岡市で頭痛に悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-mama-zutsu-a",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいる保育士さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-hoiku-kata-a",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいる50代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-w50-kata-a",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "見附市で首こりに悩んでいる介護のお仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kubi-b-mitsuke",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "長岡市で頭痛に悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-phone-zutsu-b",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-a-ojiya",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "長岡市で首こりに悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-desk-kubi-b",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "三条市で肩こりに悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kata-a-sanjo",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず今朝起きた時刻を思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "子どもと過ごす休日を、頭痛でつぶしたくない人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "【休みを趣味に使いたい頭痛持ちの夜習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-29",
+    "acct": "truth"
+  },
+  "肩が重い夕方に、つい強い言い方になる方へ。": {
+    "segment": "T4",
+    "hook": "high",
+    "created": "2026-11-29",
+    "acct": "nagaoka",
+    "variant": null,
+    "hypothesis_id": "SN07_nagaoka"
+  },
+  "台所に立つ前に、まず肩をすくめてストンと落としてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-29",
+    "acct": "nagaoka"
+  },
+  "雨の前の日に、こめかみが締めつけられる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-29",
+    "acct": "nagaoka"
+  },
+  "肩が張る日ほど、家族にイライラしてしまう人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-29",
+    "acct": "nagaoka"
+  },
+  "インスタのタグを増やしても、1枚目は変わりません。": {
+    "segment": "I08",
+    "hook": "high",
+    "created": "2026-11-29",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP83"
   }
 }

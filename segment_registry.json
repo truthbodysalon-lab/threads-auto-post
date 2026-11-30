@@ -42,7 +42,7 @@
   "マッサージ通いに疲れた人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-11-15",
+    "created": "2026-12-01",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z19_truth"
@@ -74,7 +74,7 @@
   "何をしても一時的にしか変わらない人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-11-15",
+    "created": "2026-12-01",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z20_nagaoka"
@@ -5744,7 +5744,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 43,
-    "created": "2026-11-23",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "『冷たい飲み物を、つい一気に飲んでしまう』という声を、よく聞きます。": {
@@ -6098,7 +6098,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 10,
-    "created": "2026-11-21",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "インスタで、AIは難しい、丸投げは気持ち悪いと思っている院長へ質問です。": {
@@ -6266,7 +6266,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 12,
-    "created": "2026-11-23",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "【重い荷物をよく持つ人の習慣5選】": {
@@ -6322,7 +6322,7 @@
   "次の出口を見せずに、卒業させる院長へ。": {
     "segment": "R08",
     "hook": "high",
-    "created": "2026-11-09",
+    "created": "2026-12-01",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6628,7 +6628,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 76,
-    "created": "2026-11-09"
+    "created": "2026-12-01"
   },
   "Threadsで当たった投稿は、インスタでも使える。": {
     "segment": "INSTA_EASY",
@@ -7266,7 +7266,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 3,
-    "created": "2026-11-24"
+    "created": "2026-12-01"
   },
   "1週間で結果が出ないのは、普通です。": {
     "segment": "HAKASE",
@@ -8076,7 +8076,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 0,
-    "created": "2026-11-23",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "寝る前に、首の後ろは温かいですか？": {
@@ -8187,7 +8187,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 19,
-    "created": "2026-11-24"
+    "created": "2026-12-01"
   },
   "鎮痛剤の回数が増えてきたら、体からのサインです。": {
     "segment": "ZUTSUYAKU",
@@ -8200,7 +8200,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 8,
-    "created": "2026-11-22",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "我慢する前に、まず今日飲んだ水の量を数えてみて。": {
@@ -8506,7 +8506,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 6,
-    "created": "2026-11-24"
+    "created": "2026-12-01"
   },
   "インスタで予約が入る店が見ているのは、たった3つ。": {
     "segment": "WIN_HOOK",
@@ -8566,7 +8566,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 15,
-    "created": "2026-11-22",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず背中を壁につけて立ってみて。": {
@@ -8943,7 +8943,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 26,
-    "created": "2026-11-21",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず「いつから痛いか」を思い出してみて。": {
@@ -9049,7 +9049,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 19,
-    "created": "2026-10-27"
+    "created": "2026-12-01"
   },
   "結論、最初の1枚は、3タップで終わる。": {
     "segment": "INSTA_EASY",
@@ -9784,7 +9784,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 36,
-    "created": "2026-11-15",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "お昼を食べる前に、まず肩を2回落としてみて。": {
@@ -9959,7 +9959,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 25,
-    "created": "2026-11-19",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "肩が上がっているのに気づくのは、朝・昼・夕方のどれですか？": {
@@ -11971,7 +11971,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kome100",
     "variant": "S07b",
-    "created": "2026-11-26",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "ラーメンは長岡の生姜醤油派？": {
@@ -12091,7 +12091,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "tire",
     "variant": "S29a",
-    "created": "2026-11-27",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "雨や雪の日、アオーレ長岡の": {
@@ -12392,7 +12392,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hiroi",
     "variant": "S32b",
-    "created": "2026-11-30",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "長岡市で首こりに悩んでいる50代の女性必見": {
@@ -13364,6 +13364,106 @@
     "hook": "douga_koukoku",
     "variant": "DK03",
     "created": "2026-11-30",
+    "acct": "masa"
+  },
+  "長岡市で雪かきをした夜": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N08",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kubi-b-sanjo",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市で雪かきした次の日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N01",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市で、子どもの雪遊びに付き合った日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N10",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいる介護のお仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kata-a-ojiya",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "柏崎市で頭痛に悩んでいる保育士さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-zutsu-a-kashiwazaki",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "見附市で首こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kubi-a-mitsuke",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市の冬の着ぶくれで": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N13",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市の冬、曇りの日が続くと": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N11",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市で頭痛に悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-car-zutsu-a",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "冬になると、煮菜（にな）が": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "nina",
+    "variant": "S23a",
+    "created": "2026-12-01",
+    "acct": "nagaoka"
+  },
+  "お正月ののっぺ、冷たいまま派？": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "noppe",
+    "variant": "S24a",
+    "created": "2026-12-01",
+    "acct": "nagaoka"
+  },
+  "インスタのリンクは、多いほど迷われます。": {
+    "segment": "I13",
+    "hook": "high",
+    "created": "2026-12-01",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP86"
+  },
+  "キャッチコピーに、きれいな言葉は要りません。": {
+    "segment": "MASA_OWNER_TOPIC",
+    "hook": "catch_copy",
+    "variant": "CC02",
+    "created": "2026-12-01",
     "acct": "masa"
   }
 }

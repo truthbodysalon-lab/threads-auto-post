@@ -2457,8 +2457,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 3.66,
-        "updated": "2026-11-29"
+        "index": 7.173,
+        "updated": "2026-11-30"
       }
     },
     {
@@ -2741,8 +2741,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 24.542,
-        "updated": "2026-11-29"
+        "index": 12.483,
+        "updated": "2026-11-30"
       }
     },
     {
@@ -5031,8 +5031,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 6.571,
-        "updated": "2026-11-29"
+        "index": 7.667,
+        "updated": "2026-11-30"
       },
       "evidence": "会計時の次回の話を客に任せてしまう(根拠5件・中)。出典: CNS / G0326/HYP P023 / G0501/HYP P020 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5239,8 +5239,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 1.302,
-        "updated": "2026-10-13"
+        "index": 0.833,
+        "updated": "2026-11-30"
       },
       "evidence": "縛り・まとめ払いを嫌がる人への出し方が分からない(根拠4件・中)。出典: CNS / HYP ST61 / HYP ST63 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5343,8 +5343,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 1.0,
-        "updated": "2026-10-19"
+        "index": 7.833,
+        "updated": "2026-11-30"
       },
       "evidence": "2回目以降で来なくなる・途中で離脱する(根拠5件・中)。出典: B2212(受講生の悩み) / G0403 / G0501 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5499,8 +5499,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 1.286,
-        "updated": "2026-11-29"
+        "index": 1.5,
+        "updated": "2026-11-30"
       },
       "evidence": "口コミ・紹介が自然に生まれない(根拠4件・中)。出典: HYP P070 / HYP P072 / L0307N / L0428（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5551,8 +5551,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 1.0,
-        "updated": "2026-11-29"
+        "index": 1.167,
+        "updated": "2026-11-30"
       },
       "evidence": "リピート率・次回予約率の見方が分からない(根拠4件・強)。出典: G0326 / HYP P010/VM323 / HYP P026 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5656,8 +5656,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 2.19,
-        "updated": "2026-11-29"
+        "index": 4.293,
+        "updated": "2026-11-30"
       }
     },
     {
@@ -5760,8 +5760,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 4.558,
-        "updated": "2026-11-29"
+        "index": 8.933,
+        "updated": "2026-11-30"
       }
     },
     {
@@ -5911,8 +5911,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 0.139,
-        "updated": "2026-10-13"
+        "index": 1.966,
+        "updated": "2026-11-30"
       }
     },
     {
@@ -6377,7 +6377,7 @@
       "hypothesis": "フォロワーが増えない層は、プロフィールの直し方に反応する",
       "pain_ids": [],
       "evidence": "悩みマップI10・過去投稿（フォロワー100人でも予約）",
-      "status": "untested",
+      "status": "testing",
       "source": "weekly_scan",
       "posts": [
         {
@@ -6388,7 +6388,12 @@
           "hook": "high",
           "text": "フォロワーを増やす前に、直す場所があります。\n店主さんのプロフィールの入口です。\n\n・誰向けか\n・何ができるか\n・どこで予約か\n\n迷わない入口が、予約につながります。\n[COMMENT]\n① 自分のプロフィールを開いて3秒で読む\n② 分からない言葉を、お客様の言葉に直す\n③ リンク欄の予約ボタンを自分で押して確かめる\n\n今日は、3秒で読むところからやってください。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 0.167,
+        "updated": "2026-11-30"
+      }
     },
     {
       "id": "IP85",

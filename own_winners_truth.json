@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3871,
- "own_posts": 57,
+ "fetched_posts": 3837,
+ "own_posts": 58,
  "classification": {
-  "exact_body80": 3788,
-  "OWN": 57,
+  "exact_body80": 3753,
+  "OWN": 58,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 75.0,
- "winner_threshold": 112.5,
+ "account_median_views": 38.0,
+ "winner_threshold": 57.0,
  "winners": [
   {
    "id": "18125202077514991",
@@ -228,6 +228,102 @@
    ],
    "repeats_in_window": 1,
    "text": "え！すご！\n長岡市でやるんですね！"
+  },
+  {
+   "id": "18120420665092007",
+   "views": 105,
+   "date": "2026-11-11",
+   "media": "TEXT_POST",
+   "first_line": "TKって何ですか？？🤔",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "TKって何ですか？？🤔"
+  },
+  {
+   "id": "18111549185594996",
+   "views": 102,
+   "date": "2026-10-06",
+   "media": "TEXT_POST",
+   "first_line": "頭痛の原因って",
+   "labels": [],
+   "repeats_in_window": 1,
+   "text": "頭痛の原因って\nそれぞれ違いがあるのご存知ですか？\n\nあなたに合った頭痛対策は"
+  },
+  {
+   "id": "17964792605984203",
+   "views": 84,
+   "date": "2026-10-10",
+   "media": "TEXT_POST",
+   "first_line": "眉間やおでこ周辺の",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "眉間やおでこ周辺の\n頭痛で悩んでいる人"
+  },
+  {
+   "id": "18116671312791066",
+   "views": 83,
+   "date": "2026-10-17",
+   "media": "TEXT_POST",
+   "first_line": "今日高校野球の北信越大会",
+   "labels": [
+    "日常・ご報告",
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "今日高校野球の北信越大会\n帝京長岡がんばれ！！"
+  },
+  {
+   "id": "18092106056222070",
+   "views": 81,
+   "date": "2026-10-29",
+   "media": "TEXT_POST",
+   "first_line": "鼻うがいオススメです！",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "鼻うがいオススメです！\nお大事になさってください！"
+  },
+  {
+   "id": "17954110782038362",
+   "views": 77,
+   "date": "2026-10-09",
+   "media": "TEXT_POST",
+   "first_line": "【悲報です】",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "【悲報です】\n頭痛を抱えている人ほど60万損してます"
+  },
+  {
+   "id": "18076689296416564",
+   "views": 72,
+   "date": "2026-09-20",
+   "media": "TEXT_POST",
+   "first_line": "誰が会うかーーー",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "誰が会うかーーー"
+  },
+  {
+   "id": "18000503819823459",
+   "views": 67,
+   "date": "2026-11-05",
+   "media": "TEXT_POST",
+   "first_line": "昨日お世話になりました。",
+   "labels": [
+    "日常・ご報告",
+    "4行以上"
+   ],
+   "repeats_in_window": 1,
+   "text": "昨日お世話になりました。\n今までにない感覚で施術あとは\n首や肩の違和感がなく今でも動きがいいです！\n\nありがとうございました😭"
   }
  ]
 }

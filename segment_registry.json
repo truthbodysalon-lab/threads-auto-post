@@ -2688,7 +2688,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 8,
-    "created": "2026-11-23",
+    "created": "2026-11-30",
     "acct": "truth"
   },
   "【抱っこで肩がつらいママの習慣6選】": {
@@ -4837,7 +4837,7 @@
   "新規を増やしても、売上が安定しない院長へ。": {
     "segment": "R07",
     "hook": "low",
-    "created": "2026-11-18",
+    "created": "2026-11-30",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -4959,7 +4959,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 15,
-    "created": "2026-11-19",
+    "created": "2026-11-30",
     "acct": "truth"
   },
   "『朝から頭が重くて、体が起きてくれない』という声を、よく聞きます。": {
@@ -5772,7 +5772,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 7,
-    "created": "2026-11-21",
+    "created": "2026-11-30",
     "acct": "nagaoka"
   },
   "インスタで、気分で投稿している院長へ質問です。": {
@@ -7755,7 +7755,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 5,
-    "created": "2026-10-23"
+    "created": "2026-11-30"
   },
   "結論、加工しない写真の方が、お店は伝わる。": {
     "segment": "INSTA_EASY",
@@ -8573,7 +8573,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 19,
-    "created": "2026-11-21",
+    "created": "2026-11-30",
     "acct": "truth"
   },
   "夕方に頭が重くなる前に、まず昼に一度だけ立ち上がってみて。": {
@@ -8726,7 +8726,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 17,
-    "created": "2026-11-21",
+    "created": "2026-11-30",
     "acct": "truth"
   },
   "頭痛薬の効きが前より弱いと感じたら、薬以外の手がかりも探してみて。": {
@@ -9013,7 +9013,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 11,
-    "created": "2026-11-14",
+    "created": "2026-11-30",
     "acct": "nagaoka"
   },
   "雨の日の頭の重さ、みなさんはどう乗り切っていますか？": {
@@ -9875,7 +9875,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 44,
-    "created": "2026-11-21",
+    "created": "2026-11-30",
     "acct": "truth"
   },
   "頭痛薬を飲んだ日は、寝た時間も一緒に書いておいてみて。": {
@@ -9917,7 +9917,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 29,
-    "created": "2026-11-18",
+    "created": "2026-11-30",
     "acct": "nagaoka"
   },
   "「仲がいいですね」と言われることがあります。": {
@@ -10007,7 +10007,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 15,
-    "created": "2026-11-22",
+    "created": "2026-11-30",
     "acct": "nagaoka"
   },
   "仕事の合間に、肩が上がっていると気づく人いますか？": {
@@ -11578,8 +11578,7 @@
     "hook": "low",
     "created": "2026-11-30",
     "acct": "truth",
-    "variant": null,
-    "hypothesis_id": "ZC05_truth"
+    "variant": 0
   },
   "睡眠の質が落ちたと感じる人へ。": {
     "segment": "T5",
@@ -11958,7 +11957,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "lectier",
     "variant": "S25a",
-    "created": "2026-11-29",
+    "created": "2026-11-30",
     "acct": "nagaoka"
   },
   "信濃川の河川敷、散歩やジョギングで": {
@@ -12239,7 +12238,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hiroi",
     "variant": "S32a",
-    "created": "2026-11-27",
+    "created": "2026-11-30",
     "acct": "nagaoka"
   },
   "『肩の重さに、いつの間にか慣れていた』という声を、よく聞きます。": {
@@ -13240,5 +13239,131 @@
     "axis": "insta_pain",
     "variant": null,
     "hypothesis_id": "IP85"
+  },
+  "長岡市で肩こりに悩んでいる保育士さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-hoiku-kata-b",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-mama-kata-a",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいる介護のお仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kubi-b-sanjo",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "長岡市で首こりに悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-stand-kubi-b",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-kubi-b-kashiwazaki",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "長岡市で首こりに悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-car-kubi-b",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "見附市で首こりに悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kubi-b-mitsuke",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "長岡市で首こりに悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-nurse-kubi-b",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kata-b-ojiya",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず今週ぐっすり眠れた日を数えてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "子どもと遊ぶ時間が、頭痛で減ってしまう人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "【子どもと遊ぶ休日を守りたい人の昼食習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-30",
+    "acct": "truth"
+  },
+  "朝起きても疲れが残る人へ。": {
+    "segment": "T5",
+    "hook": "low",
+    "created": "2026-11-30",
+    "acct": "nagaoka",
+    "variant": 1
+  },
+  "【肩こりを溜めない夕方の習慣5選】": {
+    "segment": "LIST_HABIT",
+    "hook": "list",
+    "variant": 26,
+    "created": "2026-11-30",
+    "acct": "nagaoka"
+  },
+  "掃除機をかける前に、まず両腕をゆっくり上に伸ばしてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-30",
+    "acct": "nagaoka"
+  },
+  "朝は冷えて昼は暖かい日に、首が重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-30",
+    "acct": "nagaoka"
+  },
+  "寝る時間になると、首の重さが気になって眠れない人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-11-30",
+    "acct": "nagaoka"
+  },
+  "広告で反応が出る動画は、宣伝っぽくない動画です。": {
+    "segment": "MASA_OWNER_TOPIC",
+    "hook": "douga_koukoku",
+    "variant": "DK03",
+    "created": "2026-11-30",
+    "acct": "masa"
   }
 }

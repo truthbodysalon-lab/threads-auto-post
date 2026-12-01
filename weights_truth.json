@@ -1,23 +1,24 @@
 {
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-01",
   "pattern_weights": {
-    "quote_empathy": 8,
+    "quote_empathy": 10,
     "insight": 11,
     "education": 1,
-    "story": 4,
+    "story": 3,
     "workmom": 1,
-    "ranking": 2,
+    "ranking": 1,
     "question": 1,
     "selfcare_casual": 1,
     "variety": 20
   },
   "feedback_scores": {},
   "api_scores": {
-    "insight": 0.03,
-    "quote_empathy": 0.81,
-    "selfcare_casual": -1.92,
-    "story": -0.02,
-    "education": -2.64
+    "insight": 0.0,
+    "story": -0.34,
+    "selfcare_casual": -1.86,
+    "education": -2.55,
+    "ranking": -1.43,
+    "quote_empathy": 1.92
   },
   "follower_scores": {
     "insight": 3.0,

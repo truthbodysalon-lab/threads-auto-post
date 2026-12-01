@@ -82,8 +82,23 @@ def _own_ledger(acct: str):
     """自動化側の本日の投稿 (post_id集合, 本文先頭30字集合)。"""
     ids, heads = set(), set()
     f = BASE / f"log_{acct}_posted.jsonl"
+    texts = []
     try:
-        for line in f.read_text(encoding="utf-8").splitlines()[-400:]:
+        texts.append(f.read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    # 2026-12-01: Macのミラーは .pullsync-pause 中に reset されず台帳が古くなる。
+    # 古い台帳だと自前投稿を「外部」と見なして除外し『最後の投稿から76〜77分』の誤報が出た
+    # （11/28 14:42・12/01 12:45）。pull_sync が fetch 済みの origin/main の台帳も合わせて読む（読むだけ）。
+    try:
+        r = subprocess.run(["git", "-C", str(BASE), "show", f"origin/main:log_{acct}_posted.jsonl"],
+                           capture_output=True, text=True, timeout=10)
+        if r.returncode == 0:
+            texts.append(r.stdout)
+    except Exception:
+        pass
+    for text in texts:
+        for line in text.splitlines()[-400:]:
             try:
                 d = json.loads(line)
             except Exception:
@@ -93,8 +108,6 @@ def _own_ledger(acct: str):
             t = (d.get("text") or "").strip()
             if t:
                 heads.add(t[:30])
-    except Exception:
-        pass
     return ids, heads
 
 

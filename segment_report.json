@@ -1,6 +1,6 @@
 {
   "acct": "masa",
-  "generated_at": "2026-11-30 12:26",
+  "generated_at": "2026-12-01 10:49",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -12,17 +12,17 @@
       30
     ]
   },
-  "registry_loaded": 1031,
-  "log_entries": 8723,
+  "registry_loaded": 1034,
+  "log_entries": 8731,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 30,
-        "median_views": 5.0,
-        "mean_views": 8,
-        "p90_views": 14.5
+        "n": 29,
+        "median_views": 5,
+        "mean_views": 7.8,
+        "p90_views": 12.6
       },
-      "unregistered_n": 29,
+      "unregistered_n": 28,
       "segment_hook": {
         "I01__low": {
           "n": 0,
@@ -1640,12 +1640,12 @@
     },
     "14d": {
       "baseline": {
-        "n": 54,
+        "n": 52,
         "median_views": 7.0,
-        "mean_views": 18,
-        "p90_views": 37.6
+        "mean_views": 17.7,
+        "p90_views": 31.6
       },
-      "unregistered_n": 53,
+      "unregistered_n": 51,
       "segment_hook": {
         "I01__low": {
           "n": 0,

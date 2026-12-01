@@ -420,11 +420,54 @@ _LINE_STATE_FILE = BASE / "line_listin_state.json"
 # 目標5〜7%を割り込み4%/日に固定化していた（30日実測25/1483・検証で発覚）。
 # キュー本数(3)に上限を合わせて是正する。
 # masaは月間URL上限2本の別ルールがあるため1のまま（実質は月2本程度）。
-_LINE_DAILY = {"truth": 2, "nagaoka": 2, "masa": 1}   # 2026-11-11 1日20本化: リストイン1＋整体LINE1(truth)/リストイン1＋余裕1(nagaoka)
+# 2026-12-01: 2026-11-25/26の本人指示「案内は各1日1本」（goals.json・playbook・アカウント別ルール）に合わせ truth/nagaoka を2→1。
+# 上限が2のままで頭痛LINE講座が毎日2本出ていた（11/27〜11/30の実測）。整体LINE(GwQ0FSx)はこの上限の対象外（下の別判定）。
+_LINE_DAILY = {"truth": 1, "nagaoka": 1, "masa": 1}
 
 
 def _is_line_listin(text: str) -> bool:
     return any(url in (text or "") for url in _LINE_LISTIN_URLS)
+
+
+# 整体公式LINE(無料相談)の案内（truth専用・1日1本）
+_SEITAI_LINE_URL_KEY = "lin.ee/GwQ0FSx"
+
+
+def _is_seitai_line(text: str) -> bool:
+    return _SEITAI_LINE_URL_KEY in (text or "")
+
+
+def _seitai_line_anchor_ok(acct: str, today: str, text: str) -> bool:
+    """整体公式LINEアンカーの重複ガード緩和判定（2026-12-01追加）。
+    原稿が6本だけなのに通常投稿扱い（全期間dedup）だったため、一度出た原稿は二度と選ばれず、
+    11/28・11/29は案内が0本になった（6本を出し切ると恒久的に0本。店舗アクセス・診断と同じ障害パターン）。
+    1日1本まで・直近3日の同一1文目は回避、の条件で再利用を許可する。
+    台帳のtextはURL抽出後の本文なので、1文目を原稿プールと照合して判定する。"""
+    if not _is_seitai_line(text):
+        return False
+    pfile = ACCOUNTS[acct]["posted"]
+    if not pfile.exists():
+        return True
+    first = _firstline_key(text)
+    pool = {first}
+    try:
+        from generate_remix import SEITAI_LINE_TEMPLATES
+        pool |= {_firstline_key(t) for t in SEITAI_LINE_TEMPLATES}
+    except Exception:
+        pass
+    cutoff = (date.today() - timedelta(days=3)).strftime("%Y-%m-%d")
+    for line in pfile.read_text(encoding="utf-8").splitlines():
+        try:
+            e = json.loads(line)
+        except Exception:
+            continue
+        d = (e.get("date") or "")[:10]
+        key = _firstline_key(e.get("text") or "")
+        if d == today and key in pool:
+            return False  # 本日すでに整体LINEの案内を投稿済み（1日1本まで）
+        if d >= cutoff and key == first:
+            return False  # 3日以内に同一原稿を使用済み
+    return True
 
 
 def _recent_listin_firstlines(acct: str, days: int = 7) -> set:
@@ -930,7 +973,8 @@ def _hero_priority_order(acct: str, today: str, all_posts: list, posted_texts: s
         hero_norms = {_normalize_post_key(all_posts[j])[:80] for j in hero_idx}
         shadow = {i for i, t in enumerate(all_posts)
                   if i not in hs and _normalize_post_key(t)[:80] in hero_norms and not _is_line_listin(t)
-                  and not (_is_store_access(t) or _is_shindan(t) or _is_hpb_cta(t) or _is_cta_profile(t) or _is_ai_content(t))}
+                  and not (_is_store_access(t) or _is_shindan(t) or _is_hpb_cta(t) or _is_cta_profile(t) or _is_ai_content(t)
+                           or _is_seitai_line(t))}
         natural = [i for i in range(len(all_posts)) if i not in shadow]   # 未投稿ヒーローは(出番前でも)末尾までに必ず含める＝キュー枯渇時の取りこぼし防止
         if since < gap:
             return natural
@@ -941,7 +985,7 @@ def _hero_priority_order(acct: str, today: str, all_posts: list, posted_texts: s
             t = all_posts[i]
             norm = _normalize_post_key(t)
             is_anchor = (_is_line_listin(t) or _is_store_access(t) or _is_shindan(t) or _is_hpb_cta(t)
-                         or _is_cta_profile(t) or _is_ai_content(t))
+                         or _is_cta_profile(t) or _is_ai_content(t) or _is_seitai_line(t))
             if is_anchor or norm in posted_texts:
                 p_ins = pos + 1
                 continue
@@ -1075,8 +1119,10 @@ def get_next_post(acct: str, today: str, avoid_url: bool = False):
         # 以下の anchor_ok 緩和ルート（既存・HPB/shindanで実績あり）に必ず到達させる。
         is_anchor_pool_type = (
             _is_store_access(text) or _is_shindan(text) or _is_hpb_cta(text)
-            or _is_cta_profile(text) or _is_ai_content(text)
+            or _is_cta_profile(text) or _is_ai_content(text) or _is_seitai_line(text)
         )
+        if _is_seitai_line(text) and not _seitai_line_anchor_ok(acct, today, text):
+            continue   # 整体LINEは1日1本まで・直近3日の同一原稿は回避（初出の原稿にも適用）
         if already_posted_ever and not is_anchor_pool_type:
             continue
         if is_anchor_pool_type and _firstline_key(text) in today_first_keys:
@@ -1093,7 +1139,8 @@ def get_next_post(acct: str, today: str, avoid_url: bool = False):
                 or _shindan_anchor_ok(acct, today, text) \
                 or _hpb_anchor_ok(acct, today, text) \
                 or _cta_profile_anchor_ok(acct, today, text) \
-                or _ai_content_anchor_ok(acct, today, text)
+                or _ai_content_anchor_ok(acct, today, text) \
+                or _seitai_line_anchor_ok(acct, today, text)
             if not anchor_ok:
                 continue
             # アンカー緩和が効いても、本日すでにshared guardに記録済み
@@ -1700,6 +1747,7 @@ def run_account(acct: str):
     is_access = _is_store_access(text or "")
     is_ctaprofile = _is_cta_profile(text or "")
     is_aicontent = _is_ai_content(text or "")  # AI活用系アンカー判定（2026-09-13追加・同型障害修正）
+    is_seitailine = _is_seitai_line(text or "")  # 整体LINEアンカー（2026-12-01追加。選択側で緩和するため投稿側も免除）
     if text is None:
         log_info(acct, f"{name} 今日の投稿完了")
         return
@@ -1811,7 +1859,7 @@ def run_account(acct: str):
 
     try:
         # post_to_threads 内部で重複チェック・pending・posted を一括処理
-        post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent))
+        post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine))
         mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text)
         if is_line:
             _mark_line_done(acct, today)
@@ -1858,7 +1906,7 @@ def run_account(acct: str):
             log_info(acct, f"{name} トークン期限切れ → 自動リフレッシュ...")
             if refresh_token(acct):
                 try:
-                    post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent))
+                    post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine))
                     mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text)
                     if is_line:
                         _mark_line_done(acct, today)

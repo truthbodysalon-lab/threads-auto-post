@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-11-30 23:18",
+  "updated_at": "2026-12-01 23:20",
   "days": 14,
   "by_cta": {
     "F1": {
-      "posts": 4,
-      "avg_views": 1.0,
-      "median_views": 1.0,
+      "posts": 5,
+      "avg_views": 0.8,
+      "median_views": 1,
       "text": "長岡の天気と頭痛の話を、毎日書いています。フォローしておくと流れてきます"
     },
     "F2": {
@@ -16,14 +16,14 @@
     },
     "S1": {
       "posts": 4,
-      "avg_views": 29.2,
+      "avg_views": 29.8,
       "median_views": 2.5,
       "text": "頭が重い日に見返せるように、保存しておいてください"
     },
     "なし": {
-      "posts": 138,
-      "avg_views": 6.4,
-      "median_views": 2.0,
+      "posts": 137,
+      "avg_views": 6.5,
+      "median_views": 2,
       "text": "締めなし"
     }
   },

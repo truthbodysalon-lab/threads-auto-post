@@ -217,7 +217,7 @@
   "施術で悪化した経験がある人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-11-15",
+    "created": "2026-12-01",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -637,7 +637,7 @@
   "マッサージでは変わらないと感じる人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-11-15",
+    "created": "2026-12-01",
     "acct": "truth",
     "variant": 0
   },
@@ -1520,7 +1520,7 @@
   "最後の日に、次の話をしている院長へ。": {
     "segment": "R08",
     "hook": "high",
-    "created": "2026-11-19",
+    "created": "2026-12-01",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -3210,7 +3210,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-11-24",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "『仕事の後半になると、足腰がきつい』という声を、よく聞きます。": {
@@ -5639,7 +5639,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 4,
-    "created": "2026-11-21",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "『頭が痛い日は、文字を読んでも頭に入らない』という声を、よく聞きます。": {
@@ -6014,7 +6014,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 5,
-    "created": "2026-11-22",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "インスタで、ハイライトに何を入れるか迷っている院長へ質問です。": {
@@ -7539,7 +7539,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 4,
-    "created": "2026-11-23"
+    "created": "2026-12-01"
   },
   "良い投稿の前に、プロフィールを直す。": {
     "segment": "HAKASE",
@@ -8097,7 +8097,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 1,
-    "created": "2026-11-19",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "歩き出す前に、まず首の後ろを温めてみて。": {
@@ -8242,7 +8242,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 14,
-    "created": "2026-11-23",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "頭痛薬を飲むほどではない日は、まず首の後ろを温めてみて。": {
@@ -8332,7 +8332,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 11,
-    "created": "2026-11-24"
+    "created": "2026-12-01"
   },
   "インスタで予約を増やすのに、新しい機能は要りません。": {
     "segment": "WIN_HOOK",
@@ -8358,7 +8358,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 11,
-    "created": "2026-11-23",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "出かける前に、まず首元を冷やさない服を選んでみて。": {
@@ -8719,7 +8719,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 3,
-    "created": "2026-11-21",
+    "created": "2026-12-01",
     "acct": "truth"
   },
   "食いしばる前に、まず奥歯の力を抜いてみて。": {
@@ -9510,7 +9510,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 34,
-    "created": "2026-11-15",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "寝る前に、まず首の付け根を手で温めてみて。": {
@@ -9889,7 +9889,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 19,
-    "created": "2026-11-23",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "寒い朝に、首が回りにくい人いますか？": {
@@ -12231,7 +12231,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aburage",
     "variant": "S01b",
-    "created": "2026-11-27",
+    "created": "2026-12-01",
     "acct": "nagaoka"
   },
   "長岡市って、合併して": {
@@ -13465,5 +13465,126 @@
     "variant": "CC02",
     "created": "2026-12-01",
     "acct": "masa"
+  },
+  "小千谷市で頭痛に悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-zutsu-b-ojiya",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいる介護のお仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kubi-a-kashiwazaki",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市でこたつに入っている時間": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N16",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市の屋根の雪が気になる時期": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N09",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市の雪道を歩いた日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N04",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市で雪が続く週": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N07",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "三条市で肩こりに悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-kata-b-sanjo",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-desk-kata-a",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "長岡市の冬、お風呂上がりの脱衣所で": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N19",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-zutsu-b-mitsuke",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず奥歯が当たっていないか確かめてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "頭痛で急に休むのが怖くて、ずっと気を抜けない人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "【週末に寝込みたくない頭痛持ちの金曜夜習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-01",
+    "acct": "truth"
+  },
+  "布団をたたむ前に、まず肩を耳に近づけてストンと落としてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-01",
+    "acct": "nagaoka"
+  },
+  "雪が降りそうな朝に、頭の後ろが重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-01",
+    "acct": "nagaoka"
+  },
+  "夕方になると頭が重くて、読んだ文章が入ってこない人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-01",
+    "acct": "nagaoka"
+  },
+  "【インスタから予約までの3ステップ】": {
+    "segment": "I13",
+    "hook": "low",
+    "created": "2026-12-01",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP86"
   }
 }

@@ -4373,6 +4373,122 @@ def _insert_masa_owner_topics(posts: list[str], today: str, base_normal: set) ->
     return posts
 
 
+# ══════════════════════════════════════════════
+# 診断型（2026-12-02 本人指示「結果が出ていないなら投稿ルールを変えるべき」）
+# 親投稿で結論 → ツリーで「なぜ → 手順 → 今日やること」。A=言い切り型／B=「〇〇は、これです。」型。
+# 原稿と型の決まり = masa_diagnosis_templates.py。_insert_nagaoka_local_posts と同じ設計
+# （segment_registry.json に登録・8日以内に使った原稿は出さない・足りない日は本数を減らす）。
+# ══════════════════════════════════════════════
+try:
+    import masa_diagnosis_templates as _masa_diagnosis
+except Exception:   # 読めなくても既存生成は止めない
+    _masa_diagnosis = None
+
+MASA_DIAGNOSIS_PER_DAY = int(os.environ.get("MASA_DIAGNOSIS_PER_DAY", "6"))
+MASA_DIAGNOSIS_REUSE_DAYS = 8   # duplicate_guard が1行目一致を7日間はじくため、8日は同じ原稿を出さない
+MASA_DIAGNOSIS_HEAD = 12        # 毎日実際に投稿されるのはキュー先頭の約10〜12本
+
+
+def _masa_diagnosis_ok(text: str) -> bool:
+    """診断型原稿1本が全ての検品を通るか（validate・NG・ヒーロー除外・検品ゲート2種）。
+    LINE言及は前半の上限(line_target)を超えないよう入れない。"""
+    m = _masa_diagnosis
+    return (m is not None and not m.validate(text) and not _is_ng(text)
+            and not _hero_reject_reason(text, "masa")
+            and "LINE" not in text and "ライン" not in text and "lin.ee" not in text
+            and _inspect_ok(text, "masa", pattern_name="masa_diagnosis", log=False)
+            and _inspect_ok(text, "masa", log=False))   # _final_inspection_pass と同じ条件でも落ちないこと
+
+
+def _insert_masa_diagnosis_posts(posts: list[str], today: str, base_normal_texts: set) -> list[str]:
+    """masa: 診断型原稿を先頭 MASA_DIAGNOSIS_HEAD 本の通常枠（base_normal_texts）へ置換で入れる。
+    導線（cta_profile・LINE・AI時短・プレゼント・セグメント・ヒーロー等）の位置・本数とキューの長さは変えない。
+    segment_registry.json に segment="MASA_DIAGNOSIS" で登録し、8日以内に使った原稿・直近8日の1行目と同じ原稿は出さない。
+    出せる原稿が足りない日は本数を減らす（使い回さない）。_masa_finalize の後に呼ぶ（原文のまま出す）。"""
+    m = _masa_diagnosis
+    if m is None or MASA_DIAGNOSIS_PER_DAY <= 0 or not posts:
+        return posts
+    try:
+        today_date = date.fromisoformat(today)
+    except Exception:
+        today_date = date.today()
+    registry = _load_segment_registry()
+    recent_keys, today_keys = set(), set()
+    for key, entry in registry.items():
+        if not isinstance(entry, dict) or entry.get("segment") != "MASA_DIAGNOSIS":
+            continue
+        try:
+            d = (today_date - date.fromisoformat(entry.get("created", ""))).days
+        except Exception:
+            continue
+        if d == 0:
+            today_keys.add(key)   # 同じ日の作り直しは同じ原稿を選び直す（プールを無駄に減らさない）
+        elif 0 < d < MASA_DIAGNOSIS_REUSE_DAYS:
+            recent_keys.add(key)
+    try:
+        recent_first = _get_recent_first_lines("masa", days=MASA_DIAGNOSIS_REUSE_DAYS)
+    except Exception:
+        recent_first = set()
+    head = min(MASA_DIAGNOSIS_HEAD, len(posts))
+    # 2026-12-02 本人指示「結果が出ていないなら投稿ルールを変えるべき」: 通常枠に限らず、先頭の旧ルールの投稿
+    # （勝ち型・セグメント・Instagram補充・本人指定テーマ等）も置き換える。導線・ヒーロー・LINE言及は残す。
+    try:
+        _hero_first = {h.split("\n")[0].strip() for h in _load_hero_posts("masa", include_posted=True)}
+    except Exception:
+        _hero_first = set()
+    slots = [i for i in range(head)   # ヒーローは仕上げ(_masa_finalize)で文が変わるので1行目で見分ける
+             if not _is_anchor_post(posts[i]) and posts[i].split("\n")[0].strip() not in _hero_first
+             and not any(w in posts[i] for w in ("LINE", "ライン", "lin.ee", "プロフィールのリンク"))]
+    total = min(MASA_DIAGNOSIS_PER_DAY, len(slots))
+    if total <= 0:
+        return posts
+    used_keys = {_segment_registry_key(p) for p in posts}
+    kinds = {vid: kind for vid, kind, _t in m.POSTS}
+    pool = list(m.eligible())
+    random.shuffle(pool)
+    pool.sort(key=lambda c: _segment_registry_key(c[1]) not in today_keys)
+    cands = []
+    for vid, text in pool:
+        k = _segment_registry_key(text)
+        if (k in recent_keys or k in used_keys or text.split("\n")[0].strip() in recent_first
+                or not _masa_diagnosis_ok(text)):
+            continue
+        cands.append((vid, text))
+    # A/B を交互に・同じ題材（idの末尾の型記号を除いた部分）は1日1本
+    chosen, used_topic = [], set()
+    by_kind = {"A": [c for c in cands if kinds.get(c[0]) == "A"], "B": [c for c in cands if kinds.get(c[0]) != "A"]}
+    order = ["A", "B"] if today_date.toordinal() % 2 else ["B", "A"]
+    while len(chosen) < total and (by_kind["A"] or by_kind["B"]):
+        progressed = False
+        for kind in order:
+            while by_kind[kind] and len(chosen) < total:
+                vid, text = by_kind[kind].pop(0)
+                topic = vid.rsplit("-", 1)[0]
+                k = _segment_registry_key(text)
+                if topic in used_topic or k in used_keys:
+                    continue
+                chosen.append((vid, text))
+                used_topic.add(topic)
+                used_keys.add(k)
+                progressed = True
+                break
+        if not progressed:
+            break
+    if len(chosen) < MASA_DIAGNOSIS_PER_DAY:
+        print(f"[masa] 診断型: {len(chosen)}本（予定{MASA_DIAGNOSIS_PER_DAY}本・通常枠{len(slots)}・8日以内未使用の原稿{len(cands)}）")
+    if not chosen:
+        return posts
+    # 先頭の通常枠へ等間隔に散らす
+    n = len(chosen)
+    picks = [slots[(j * len(slots)) // n] for j in range(n)]
+    for pos, (vid, text) in zip(picks, chosen):
+        posts[pos] = text
+        registry[_segment_registry_key(text)] = {"segment": "MASA_DIAGNOSIS", "hook": kinds.get(vid, ""),
+                                                  "variant": vid, "created": today, "acct": "masa"}
+    _save_segment_registry(registry)
+    return posts
+
+
 def generate_30_masa_posts() -> list[str]:
     w = _load_weights("masa")
     # インスタハカセ理論 + コンサル伸びた投稿リスト分析を反映（2026-04-20）
@@ -4670,7 +4786,15 @@ def generate_30_masa_posts() -> list[str]:
     posts = _insert_masa_owner_topics(posts, TODAY, _base_normal_texts)
 
     # 仕上げ: コメントを話し言葉に・本文の専門用語をわかりやすい言葉に（2026-11-26 masa指示）
-    return _masa_finalize(posts[:QUEUE_LEN])   # 2026-11-11 1日20本化: 100→30本
+    _queue = posts[:QUEUE_LEN]   # 2026-11-11 1日20本化: 100→30本
+    _final = _masa_finalize(_queue)
+    # 診断型（2026-12-02 本人指示）は finalize の後に原文のまま入れる。finalize で書き換わった通常枠も通常枠として扱う
+    try:
+        _normal_after = set(_base_normal_texts) | {f for o, f in zip(_queue, _final) if o in _base_normal_texts}
+        _final = _insert_masa_diagnosis_posts(_final, TODAY, _normal_after)
+    except Exception as e:   # 読み込み・挿入に失敗しても既存の生成は止めない
+        print(f"[masa] 診断型の挿入をスキップ: {e}")
+    return _final
 
 
 # ══════════════════════════════════════════════

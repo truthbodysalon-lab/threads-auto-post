@@ -1,6 +1,6 @@
 {
   "acct": "truth",
-  "generated_at": "2026-12-01 10:49",
+  "generated_at": "2026-12-02 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -12,17 +12,17 @@
       30
     ]
   },
-  "registry_loaded": 436,
-  "log_entries": 8906,
+  "registry_loaded": 469,
+  "log_entries": 8938,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 147,
-        "median_views": 31,
-        "mean_views": 78.8,
-        "p90_views": 211.8
+        "n": 180,
+        "median_views": 29.0,
+        "mean_views": 66.8,
+        "p90_views": 152.3
       },
-      "unregistered_n": 146,
+      "unregistered_n": 179,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -41,7 +41,7 @@
           "p90_views": 161,
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 5.194,
+          "index": 5.552,
           "verdict": "判定保留"
         },
         "T2_zutsu__low": {
@@ -153,7 +153,7 @@
           "p90_views": 161,
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 5.194,
+          "index": 5.552,
           "verdict": "判定保留"
         },
         "T2_zutsu": {
@@ -371,7 +371,7 @@
           "segment": "T1_desk",
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 5.194,
+          "index": 5.552,
           "verdict": "判定保留"
         },
         "ZC02_truth": {
@@ -444,12 +444,12 @@
     },
     "14d": {
       "baseline": {
-        "n": 194,
-        "median_views": 37.5,
-        "mean_views": 97.3,
-        "p90_views": 257.4
+        "n": 196,
+        "median_views": 33.5,
+        "mean_views": 79.1,
+        "p90_views": 189.0
       },
-      "unregistered_n": 191,
+      "unregistered_n": 195,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -468,7 +468,7 @@
           "p90_views": 161,
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 4.293,
+          "index": 4.806,
           "verdict": "判定保留"
         },
         "T2_zutsu__low": {
@@ -482,13 +482,13 @@
           "verdict": "判定保留"
         },
         "T2_zutsu__high": {
-          "n": 1,
-          "median_views": 269,
-          "mean_views": 269,
-          "p90_views": 269,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.0037,
-          "index": 7.173,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T3_sango__low": {
@@ -532,13 +532,13 @@
           "verdict": "判定保留"
         },
         "T5_suimin__low": {
-          "n": 1,
-          "median_views": 335,
-          "mean_views": 335,
-          "p90_views": 335,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.003,
-          "index": 8.933,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T5_suimin__high": {
@@ -580,17 +580,17 @@
           "p90_views": 161,
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 4.293,
+          "index": 4.806,
           "verdict": "判定保留"
         },
         "T2_zutsu": {
-          "n": 1,
-          "median_views": 269,
-          "mean_views": 269,
-          "p90_views": 269,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.0037,
-          "index": 7.173,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T3_sango": {
@@ -614,13 +614,13 @@
           "verdict": "判定保留"
         },
         "T5_suimin": {
-          "n": 1,
-          "median_views": 335,
-          "mean_views": 335,
-          "p90_views": 335,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.003,
-          "index": 8.933,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T6_norikae": {
@@ -714,14 +714,14 @@
           "verdict": "判定保留"
         },
         "Z09_truth": {
-          "n": 1,
-          "median_views": 269,
-          "mean_views": 269,
-          "p90_views": 269,
-          "segment": "T2_zutsu",
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
+          "segment": null,
           "like_rate": 0.0,
-          "reply_rate": 0.0037,
-          "index": 7.173,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "Z11_truth": {
@@ -798,7 +798,7 @@
           "segment": "T1_desk",
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 4.293,
+          "index": 4.806,
           "verdict": "判定保留"
         },
         "ZC02_truth": {
@@ -871,12 +871,12 @@
     },
     "30d": {
       "baseline": {
-        "n": 194,
-        "median_views": 37.5,
-        "mean_views": 97.3,
-        "p90_views": 257.4
+        "n": 196,
+        "median_views": 33.5,
+        "mean_views": 79.1,
+        "p90_views": 189.0
       },
-      "unregistered_n": 191,
+      "unregistered_n": 195,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -895,7 +895,7 @@
           "p90_views": 161,
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 4.293,
+          "index": 4.806,
           "verdict": "判定保留"
         },
         "T2_zutsu__low": {
@@ -909,13 +909,13 @@
           "verdict": "判定保留"
         },
         "T2_zutsu__high": {
-          "n": 1,
-          "median_views": 269,
-          "mean_views": 269,
-          "p90_views": 269,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.0037,
-          "index": 7.173,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T3_sango__low": {
@@ -959,13 +959,13 @@
           "verdict": "判定保留"
         },
         "T5_suimin__low": {
-          "n": 1,
-          "median_views": 335,
-          "mean_views": 335,
-          "p90_views": 335,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.003,
-          "index": 8.933,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T5_suimin__high": {
@@ -1007,17 +1007,17 @@
           "p90_views": 161,
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 4.293,
+          "index": 4.806,
           "verdict": "判定保留"
         },
         "T2_zutsu": {
-          "n": 1,
-          "median_views": 269,
-          "mean_views": 269,
-          "p90_views": 269,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.0037,
-          "index": 7.173,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T3_sango": {
@@ -1041,13 +1041,13 @@
           "verdict": "判定保留"
         },
         "T5_suimin": {
-          "n": 1,
-          "median_views": 335,
-          "mean_views": 335,
-          "p90_views": 335,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.003,
-          "index": 8.933,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "T6_norikae": {
@@ -1141,14 +1141,14 @@
           "verdict": "判定保留"
         },
         "Z09_truth": {
-          "n": 1,
-          "median_views": 269,
-          "mean_views": 269,
-          "p90_views": 269,
-          "segment": "T2_zutsu",
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
+          "segment": null,
           "like_rate": 0.0,
-          "reply_rate": 0.0037,
-          "index": 7.173,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "Z11_truth": {
@@ -1225,7 +1225,7 @@
           "segment": "T1_desk",
           "like_rate": 0.0062,
           "reply_rate": 0.0062,
-          "index": 4.293,
+          "index": 4.806,
           "verdict": "判定保留"
         },
         "ZC02_truth": {
@@ -1305,17 +1305,17 @@
       "p90_views": 161,
       "like_rate": 0.0062,
       "reply_rate": 0.0062,
-      "index": 4.293,
+      "index": 4.806,
       "verdict": "判定保留"
     },
     "T2_zutsu": {
-      "n": 1,
-      "median_views": 269,
-      "mean_views": 269,
-      "p90_views": 269,
+      "n": 0,
+      "median_views": 0,
+      "mean_views": 0,
+      "p90_views": 0,
       "like_rate": 0.0,
-      "reply_rate": 0.0037,
-      "index": 7.173,
+      "reply_rate": 0.0,
+      "index": 0.0,
       "verdict": "判定保留"
     },
     "T3_sango": {
@@ -1339,13 +1339,13 @@
       "verdict": "判定保留"
     },
     "T5_suimin": {
-      "n": 1,
-      "median_views": 335,
-      "mean_views": 335,
-      "p90_views": 335,
+      "n": 0,
+      "median_views": 0,
+      "mean_views": 0,
+      "p90_views": 0,
       "like_rate": 0.0,
-      "reply_rate": 0.003,
-      "index": 8.933,
+      "reply_rate": 0.0,
+      "index": 0.0,
       "verdict": "判定保留"
     },
     "T6_norikae": {
@@ -1437,14 +1437,14 @@
       "verdict": "判定保留"
     },
     "Z09_truth": {
-      "n": 1,
-      "median_views": 269,
-      "mean_views": 269,
-      "p90_views": 269,
-      "segment": "T2_zutsu",
+      "n": 0,
+      "median_views": 0,
+      "mean_views": 0,
+      "p90_views": 0,
+      "segment": null,
       "like_rate": 0.0,
-      "reply_rate": 0.0037,
-      "index": 7.173,
+      "reply_rate": 0.0,
+      "index": 0.0,
       "verdict": "判定保留"
     },
     "Z11_truth": {
@@ -1521,7 +1521,7 @@
       "segment": "T1_desk",
       "like_rate": 0.0062,
       "reply_rate": 0.0062,
-      "index": 4.293,
+      "index": 4.806,
       "verdict": "判定保留"
     },
     "ZC02_truth": {
@@ -1826,8 +1826,8 @@
   },
   "type_report": {
     "7d": {
-      "baseline_median": 31,
-      "n": 147,
+      "baseline_median": 29.0,
+      "n": 180,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1857,28 +1857,28 @@
         "LIST_HABIT": {
           "n": 2,
           "median_views": 81.0,
-          "index": 2.61
+          "index": 2.79
         },
         "NAGAOKA_LOCAL": {
-          "n": 53,
-          "median_views": 17,
-          "index": 0.55
+          "n": 73,
+          "median_views": 20,
+          "index": 0.69
         },
         "own_adapt": {
-          "n": 18,
-          "median_views": 169.0,
-          "index": 5.45
+          "n": 21,
+          "median_views": 150,
+          "index": 5.17
         },
         "image": {
           "n": 7,
-          "median_views": 10,
-          "index": 0.32
+          "median_views": 9,
+          "index": 0.31
         }
       }
     },
     "14d": {
-      "baseline_median": 37.5,
-      "n": 194,
+      "baseline_median": 33.5,
+      "n": 196,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1908,28 +1908,28 @@
         "LIST_HABIT": {
           "n": 2,
           "median_views": 81.0,
-          "index": 2.16
+          "index": 2.42
         },
         "NAGAOKA_LOCAL": {
-          "n": 53,
-          "median_views": 17,
-          "index": 0.45
+          "n": 73,
+          "median_views": 20,
+          "index": 0.6
         },
         "own_adapt": {
-          "n": 25,
-          "median_views": 165,
-          "index": 4.4
+          "n": 24,
+          "median_views": 160.0,
+          "index": 4.78
         },
         "image": {
-          "n": 12,
-          "median_views": 9.0,
-          "index": 0.24
+          "n": 8,
+          "median_views": 9.5,
+          "index": 0.28
         }
       }
     },
     "30d": {
-      "baseline_median": 37.5,
-      "n": 194,
+      "baseline_median": 33.5,
+      "n": 196,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1959,22 +1959,22 @@
         "LIST_HABIT": {
           "n": 2,
           "median_views": 81.0,
-          "index": 2.16
+          "index": 2.42
         },
         "NAGAOKA_LOCAL": {
-          "n": 53,
-          "median_views": 17,
-          "index": 0.45
+          "n": 73,
+          "median_views": 20,
+          "index": 0.6
         },
         "own_adapt": {
-          "n": 25,
-          "median_views": 165,
-          "index": 4.4
+          "n": 24,
+          "median_views": 160.0,
+          "index": 4.78
         },
         "image": {
-          "n": 12,
-          "median_views": 9.0,
-          "index": 0.24
+          "n": 8,
+          "median_views": 9.5,
+          "index": 0.28
         }
       }
     }

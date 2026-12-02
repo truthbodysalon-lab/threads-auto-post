@@ -2369,7 +2369,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 17,
-    "created": "2026-11-24",
+    "created": "2026-12-03",
     "acct": "nagaoka"
   },
   "座り仕事で首が詰まる感じがする人へ。": {
@@ -3735,7 +3735,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 41,
-    "created": "2026-11-21",
+    "created": "2026-12-03",
     "acct": "truth"
   },
   "『いつ頭が痛くなるのか、自分でもわからない』という声を、よく聞きます。": {
@@ -4756,7 +4756,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 18,
-    "created": "2026-11-25",
+    "created": "2026-12-03",
     "acct": "truth"
   },
   "【水を飲む時間がない仕事の人の習慣6選】": {
@@ -5206,7 +5206,7 @@
   "口コミを、お願いして集めている院長へ。": {
     "segment": "R10",
     "hook": "high",
-    "created": "2026-11-21",
+    "created": "2026-12-03",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6433,7 +6433,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 15,
-    "created": "2026-11-26"
+    "created": "2026-12-03"
   },
   "ぶっちゃけ、次に何を出すかの答えは、過去の投稿にあります。": {
     "segment": "PRESENT_CTA",
@@ -8169,7 +8169,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 8,
-    "created": "2026-11-26"
+    "created": "2026-12-03"
   },
   "フォロワーが増えない店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -8691,7 +8691,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 16,
-    "created": "2026-11-25",
+    "created": "2026-12-03",
     "acct": "truth"
   },
   "痛み止めが手放せない人へ。": {
@@ -8782,7 +8782,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 9,
-    "created": "2026-11-25",
+    "created": "2026-12-03",
     "acct": "nagaoka"
   },
   "頑張って動く前に、まず息を吐ききってみて。": {
@@ -8796,7 +8796,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 0,
-    "created": "2026-11-21",
+    "created": "2026-12-03",
     "acct": "nagaoka"
   },
   "『寝起きの首と肩が、いちばんつらい』という声を、よく聞きます。": {
@@ -9714,7 +9714,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 31,
-    "created": "2026-11-21",
+    "created": "2026-12-03",
     "acct": "truth"
   },
   "頭痛薬を飲んだ翌朝に、首を左右に倒してみて。": {
@@ -9735,7 +9735,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 30,
-    "created": "2026-11-25",
+    "created": "2026-12-03",
     "acct": "truth"
   },
   "雨が続く週に、肩が抜けない人いますか？": {
@@ -9763,7 +9763,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 32,
-    "created": "2026-11-17",
+    "created": "2026-12-03",
     "acct": "nagaoka"
   },
   "お皿を洗う前に、まず肩をストンと落としてみて。": {
@@ -9988,7 +9988,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 9,
-    "created": "2026-10-31"
+    "created": "2026-12-03"
   },
   "【初めての人が予約前に見る、インスタのプロフィール4選】": {
     "segment": "WIN_HOOK",
@@ -11164,7 +11164,7 @@
   "オフィスワークで肩が重い人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-11-25",
+    "created": "2026-12-03",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z02_nagaoka"
@@ -11200,7 +11200,7 @@
   "同じ姿勢が続いて肩が重い人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-11-17",
+    "created": "2026-12-03",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z03_truth"
@@ -11824,7 +11824,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sake",
     "variant": "S13b",
-    "created": "2026-11-26",
+    "created": "2026-12-03",
     "acct": "nagaoka"
   },
   "道の駅に寄ると、つい": {
@@ -12798,7 +12798,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aburage",
     "variant": "S01a",
-    "created": "2026-11-28",
+    "created": "2026-12-03",
     "acct": "nagaoka"
   },
   "見附市で頭痛に悩んでいる40代の女性必見": {
@@ -13870,5 +13870,56 @@
     "variant": "map-photo-B",
     "created": "2026-12-03",
     "acct": "masa"
+  },
+  "小千谷市で頭痛に悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-zutsu-a-ojiya",
+    "created": "2026-12-03",
+    "acct": "truth"
+  },
+  "柏崎市で肩こりに悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-kata-b-kashiwazaki",
+    "created": "2026-12-03",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-a-mitsuke",
+    "created": "2026-12-03",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-phone-kata-b",
+    "created": "2026-12-03",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-desk-kata-b",
+    "created": "2026-12-03",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいる保育士さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-kubi-b-sanjo",
+    "created": "2026-12-03",
+    "acct": "truth"
+  },
+  "【インスタ広告を試す3ステップ】": {
+    "segment": "I15",
+    "hook": "low",
+    "created": "2026-12-03",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP88"
   }
 }

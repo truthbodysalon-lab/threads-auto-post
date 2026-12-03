@@ -5032,7 +5032,7 @@
       "last_result": {
         "n": 1,
         "index": 7.667,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       },
       "evidence": "会計時の次回の話を客に任せてしまう(根拠5件・中)。出典: CNS / G0326/HYP P023 / G0501/HYP P020 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5240,7 +5240,7 @@
       "last_result": {
         "n": 1,
         "index": 0.833,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       },
       "evidence": "縛り・まとめ払いを嫌がる人への出し方が分からない(根拠4件・中)。出典: CNS / HYP ST61 / HYP ST63 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5344,7 +5344,7 @@
       "last_result": {
         "n": 1,
         "index": 8.5,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       },
       "evidence": "2回目以降で来なくなる・途中で離脱する(根拠5件・中)。出典: B2212(受講生の悩み) / G0403 / G0501 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5500,7 +5500,7 @@
       "last_result": {
         "n": 1,
         "index": 1.5,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       },
       "evidence": "口コミ・紹介が自然に生まれない(根拠4件・中)。出典: HYP P070 / HYP P072 / L0307N / L0428（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5552,7 +5552,7 @@
       "last_result": {
         "n": 1,
         "index": 1.167,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       },
       "evidence": "リピート率・次回予約率の見方が分からない(根拠4件・強)。出典: G0326 / HYP P010/VM323 / HYP P026 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5911,8 +5911,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 2.104,
-        "updated": "2026-12-02"
+        "index": 2.814,
+        "updated": "2026-12-03"
       }
     },
     {
@@ -6392,7 +6392,7 @@
       "last_result": {
         "n": 1,
         "index": 0.167,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       }
     },
     {
@@ -6418,7 +6418,7 @@
       "last_result": {
         "n": 1,
         "index": 12.833,
-        "updated": "2026-12-02"
+        "updated": "2026-12-03"
       }
     },
     {
@@ -6442,9 +6442,9 @@
         }
       ],
       "last_result": {
-        "n": 1,
-        "index": 0.167,
-        "updated": "2026-12-02"
+        "n": 2,
+        "index": 2.333,
+        "updated": "2026-12-03"
       }
     },
     {
@@ -6455,7 +6455,7 @@
       "hypothesis": "数字が苦手な層は、2つだけ見る手順に反応する",
       "pain_ids": [],
       "evidence": "講義要点I14（数字が苦手・何がいいか分からない）",
-      "status": "untested",
+      "status": "testing",
       "source": "weekly_scan",
       "posts": [
         {
@@ -6466,7 +6466,12 @@
           "hook": "high",
           "text": "インスタの数字は、全部見なくて大丈夫です。\n店主さんが週1回見るのは、2つだけ。\n\n・保存数\n・プロフィールアクセス\n\n増えた題材を、もう一度出します。\n[COMMENT]\n① 週1回、決めた曜日にインサイトを開く\n② 2つの数字をメモ帳に書く\n③ 伸びた投稿の1行目を変えて出し直す\n\n今日は、見る曜日を決めてください。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 0.667,
+        "updated": "2026-12-03"
+      }
     },
     {
       "id": "IP88",

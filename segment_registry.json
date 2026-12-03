@@ -316,7 +316,7 @@
   "光や音がつらい頭痛がある人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-18",
+    "created": "2026-12-04",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z04_nagaoka"
@@ -863,7 +863,7 @@
   "週に何度も頭痛薬を飲む人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-12",
+    "created": "2026-12-04",
     "acct": "truth",
     "variant": 0
   },
@@ -2183,7 +2183,7 @@
   "リピートの数字を見ていない院長へ。": {
     "segment": "R11",
     "hook": "low",
-    "created": "2026-11-22",
+    "created": "2026-12-04",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -3749,7 +3749,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 3,
-    "created": "2026-10-27",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "【運転が多い人の肩首の習慣6選】": {
@@ -3994,7 +3994,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 10,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "【デスクワークの肩こりチェック項目8選】": {
@@ -5366,7 +5366,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 3,
-    "created": "2026-11-14",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "【マッサージで3日しか持たない人がやめること6選】": {
@@ -6280,7 +6280,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 12,
-    "created": "2026-11-25",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "リールは広告のように作るものだと思っている院長へ質問です。": {
@@ -7545,7 +7545,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 7,
-    "created": "2026-11-26"
+    "created": "2026-12-04"
   },
   "ぶっちゃけ、続かない人は、次に何をやるかが決まっていません。": {
     "segment": "PRESENT_CTA",
@@ -8062,7 +8062,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 13,
-    "created": "2026-11-18",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "気圧アプリを見て、頭が重い日と重なっている人へ。": {
@@ -8428,7 +8428,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 14,
-    "created": "2026-11-22",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "肩が重くなるのは、朝・昼・夕方のどれですか？": {
@@ -8754,7 +8754,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 2,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "立ち上がる前に、まず首の後ろを温めてみて。": {
@@ -8929,7 +8929,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 0,
-    "created": "2026-11-25",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "夜更かしする前に、まず首を温めて深呼吸を3回。": {
@@ -9099,7 +9099,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 22,
-    "created": "2026-11-21",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "湯船につかる前に、まず首の後ろに手をあててみて。": {
@@ -9679,7 +9679,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 34,
-    "created": "2026-11-25",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "お風呂に入る前に、まず首の後ろに蒸しタオルを当ててみて。": {
@@ -9806,7 +9806,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 0,
-    "created": "2026-11-03"
+    "created": "2026-12-04"
   },
   "【インスタの投稿ネタに困らない、記録5選】": {
     "segment": "WIN_HOOK",
@@ -9818,7 +9818,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 15,
-    "created": "2026-11-27"
+    "created": "2026-12-04"
   },
   "【3つだけ】お客様に聞かれたことが、3日分のネタになる。": {
     "segment": "INSTA_EASY",
@@ -12210,7 +12210,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "okome",
     "variant": "S14b",
-    "created": "2026-11-30",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "灯油ストーブの季節": {
@@ -14027,6 +14027,57 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "ai-caption-A",
+    "created": "2026-12-04",
+    "acct": "masa"
+  },
+  "見附市で肩こりに悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-kata-b-mitsuke",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "柏崎市で頭痛に悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-zutsu-a-kashiwazaki",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-b-ojiya",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "三条市で肩こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kata-a-sanjo",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "長岡市で肩こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-w40-kata-b",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "インスタは、完成してから出すと止まります。": {
+    "segment": "I17",
+    "hook": "high",
+    "created": "2026-12-04",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP89"
+  },
+  "ハイライトが押される名前の付け方は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "highlight-cover-B",
     "created": "2026-12-04",
     "acct": "masa"
   }

@@ -1,14 +1,14 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-04 19:51",
+  "updated_at": "2026-12-04 21:32",
   "total_posts": 200,
   "total_likes": 84,
-  "total_views": 26974,
-  "total_replies": 150,
+  "total_views": 27040,
+  "total_replies": 154,
   "avg_likes": 0.42,
-  "avg_views": 134.87,
-  "recent_7days_count": 75,
-  "recent_7days_avg_likes": 0.65,
+  "avg_views": 135.2,
+  "recent_7days_count": 77,
+  "recent_7days_avg_likes": 0.64,
   "top10_by_likes": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
@@ -120,7 +120,7 @@
     },
     {
       "text": "12月の忙しい時期は、\n予約を断ったお客さんの名前と希望日を控えてください。",
-      "views": 212,
+      "views": 213,
       "likes": 0,
       "date": "2026-12-03"
     },
@@ -196,15 +196,15 @@
     }
   ],
   "performance_by_length": {
-    "〜50字": {
-      "count": 19,
-      "avg_likes": 1.47,
-      "avg_views": 1175.26
-    },
     "50〜100字": {
       "count": 46,
       "avg_likes": 0.24,
-      "avg_views": 28.22
+      "avg_views": 29.22
+    },
+    "〜50字": {
+      "count": 20,
+      "avg_likes": 1.4,
+      "avg_views": 1117.75
     },
     "150字以上": {
       "count": 82,
@@ -212,9 +212,9 @@
       "avg_views": 31.09
     },
     "100〜150字": {
-      "count": 53,
-      "avg_likes": 0.28,
-      "avg_views": 15.04
+      "count": 52,
+      "avg_likes": 0.29,
+      "avg_views": 15.23
     }
   }
 }

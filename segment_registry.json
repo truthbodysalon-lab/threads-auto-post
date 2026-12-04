@@ -284,7 +284,7 @@
   "月に何度も頭痛薬を飲む人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-18",
+    "created": "2026-12-04",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z05_truth"
@@ -431,7 +431,7 @@
   "朝からこめかみが重い人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z06_nagaoka"
@@ -4504,7 +4504,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 17,
-    "created": "2026-11-27",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "【肩こりを悪化させるNG行動7選】": {
@@ -4777,7 +4777,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 18,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "インスタで、任せる人がいなくて、一人で抱えている院長へ。": {
@@ -5532,7 +5532,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 28,
-    "created": "2026-11-15",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "『目の奥がズーンと重い』という声を、よく聞きます。": {
@@ -5916,7 +5916,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 0,
-    "created": "2026-10-14",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "『同じ姿勢のあと、次の動きに移る瞬間がつらい』という声を、よく聞きます。": {
@@ -6597,7 +6597,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 14,
-    "created": "2026-11-24"
+    "created": "2026-12-04"
   },
   "困っていることは、黙っていない。": {
     "segment": "HAKASE",
@@ -8284,7 +8284,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 11,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "首を左右に回して、引っかかる方向はありますか？": {
@@ -8538,7 +8538,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 13,
-    "created": "2026-11-21",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず目を閉じて首をゆっくり回してみて。": {
@@ -8971,7 +8971,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 12,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "「いつものこと」と流す前に、まず頭の重さが出る日の共通点を探してみて。": {
@@ -9120,7 +9120,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 15,
-    "created": "2026-11-23",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "我慢する前に、まず首の後ろを触ってみて。": {
@@ -9270,7 +9270,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 2,
-    "created": "2026-11-19",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "スタッフ向けのマニュアルを、白紙から書く必要はありません。": {
@@ -9707,7 +9707,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 40,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "スマホを置く前に、まず首をゆっくり左右に倒してみて。": {
@@ -12161,7 +12161,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N27",
-    "created": "2026-11-27",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるデスクワークの方へ": {
@@ -12336,7 +12336,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O03",
-    "created": "2026-11-27",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "長岡市で、スマホを見ている時間が長い人": {
@@ -12567,7 +12567,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N48",
-    "created": "2026-11-28",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "長岡市で肩こり専門の整体院をしていますが": {
@@ -12917,7 +12917,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-kubi-a-kashiwazaki",
-    "created": "2026-11-29",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいる40代の女性必見": {
@@ -13619,7 +13619,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N15",
-    "created": "2026-12-01",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "長岡市で雪道を運転したあと": {
@@ -14148,6 +14148,48 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "caption-last-a",
+    "created": "2026-12-04",
+    "acct": "masa"
+  },
+  "三条市で肩こりに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kata-a-sanjo",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいる介護のお仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-zutsu-b-mitsuke",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-zutsu-b-ojiya",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "お客様アンケートの自由記述が、読まれないまま溜まっていませんか。": {
+    "segment": "PRESENT_CTA",
+    "hook": "present",
+    "present_key": "jitan_guide",
+    "variant": 6,
+    "created": "2026-12-04"
+  },
+  "インスタで保存される投稿の最後の1枚は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "hozon-B",
+    "created": "2026-12-04",
+    "acct": "masa"
+  },
+  "ストーリーズから予約を取りたいなら、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "story-link-a",
     "created": "2026-12-04",
     "acct": "masa"
   }

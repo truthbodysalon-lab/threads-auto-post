@@ -1,13 +1,13 @@
 {
   "updated_at": "2026-12-04",
   "pattern_weights": {
-    "keisei_target": 3,
+    "keisei_target": 1,
     "keisei_risk": 5,
-    "keisei_kyokan": 6,
+    "keisei_kyokan": 8,
     "keisei_casual": 1,
     "quote_empathy": 2,
     "insight": 12,
-    "education": 3,
+    "education": 1,
     "story": 2,
     "ranking": 1,
     "question": 2,
@@ -16,23 +16,24 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "insight": 0.39,
-    "quote_empathy": -1.96,
-    "keisei_casual": -2.21,
-    "keisei_kyokan": 1.52,
-    "story": -0.75,
-    "ranking": -1.61,
-    "keisei_target": -1.74
+    "insight": 0.46,
+    "story": -0.84,
+    "quote_empathy": -1.75,
+    "ranking": -1.34,
+    "education": -2.86,
+    "keisei_casual": -2.08,
+    "keisei_kyokan": 2.3,
+    "keisei_target": -2.91
   },
   "follower_scores": {
     "insight": 3.0,
     "keisei_kyokan": -0.54,
-    "education": -0.73,
-    "quote_empathy": 0.29,
+    "education": -0.72,
+    "quote_empathy": 0.28,
     "ranking": -0.54,
     "keisei_casual": -0.66,
-    "keisei_target": -0.22,
-    "story": 0.14,
+    "keisei_target": -0.21,
+    "story": 0.12,
     "question": -0.74
   },
   "line_scores": {}

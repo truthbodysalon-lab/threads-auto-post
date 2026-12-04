@@ -1,7 +1,7 @@
 {
   "updated_at": "2026-12-04",
   "pattern_weights": {
-    "quote_empathy": 11,
+    "quote_empathy": 8,
     "insight": 11,
     "education": 1,
     "story": 5,
@@ -13,12 +13,12 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "insight": -0.05,
-    "quote_empathy": 2.02,
-    "education": -2.72,
-    "selfcare_casual": -0.5,
-    "story": 0.35,
-    "ranking": -1.3
+    "insight": 0.01,
+    "quote_empathy": 0.72,
+    "selfcare_casual": -0.37,
+    "education": -2.71,
+    "story": 0.48,
+    "ranking": -1.24
   },
   "follower_scores": {
     "insight": 3.0,

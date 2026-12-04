@@ -944,7 +944,7 @@
   "頭痛薬が手放せない人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-12",
+    "created": "2026-12-04",
     "acct": "truth",
     "variant": 1
   },
@@ -2436,7 +2436,7 @@
   "頭が重い日がときどきある人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-18",
+    "created": "2026-12-04",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "ZC02_nagaoka"
@@ -2709,7 +2709,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 19,
-    "created": "2026-11-25",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "インスタで、ハッシュタグと投稿時間で伸ばそうとしている院長へ。": {
@@ -3504,7 +3504,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 8,
-    "created": "2026-10-25",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "『週末に出かけると、週明けに体が重い』という声を、よく聞きます。": {
@@ -5380,7 +5380,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-11-27",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "【首が前に出る人が見直すこと6選】": {
@@ -5737,7 +5737,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 17,
-    "created": "2026-11-25",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "【冷たい飲み物ばかり選ぶ人が見直すこと5選】": {
@@ -6781,7 +6781,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 8,
-    "created": "2026-11-27"
+    "created": "2026-12-04"
   },
   "フォロワーを増やすだけが、集客じゃない。": {
     "segment": "HAKASE",
@@ -8090,7 +8090,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 16,
-    "created": "2026-11-23",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "天気が崩れる前日から、肩が重い人は少なくありません。": {
@@ -8104,7 +8104,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 20,
-    "created": "2026-11-19",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "肩こりを我慢する前に、まず「どの動きがつらいか」を探してみて。": {
@@ -8400,7 +8400,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 12,
-    "created": "2026-11-21",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "肩を回す前に、まず息をゆっくり吐いてみて。": {
@@ -8500,7 +8500,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 5,
-    "created": "2026-11-27"
+    "created": "2026-12-04"
   },
   "インスタのプロフィールに書くのは、たった3つ。": {
     "segment": "WIN_HOOK",
@@ -8733,7 +8733,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 3,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "気圧が下がる日の朝、起きた瞬間に頭が重い人いますか？": {
@@ -9006,7 +9006,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 7,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "出かける前に、まず空を見て、天気をメモしてみて。": {
@@ -9278,7 +9278,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 4,
-    "created": "2026-11-01"
+    "created": "2026-12-04"
   },
   "数字を絞れば、見る時間も短くなる。": {
     "segment": "INSTA_EASY",
@@ -9454,7 +9454,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 32,
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "頭痛薬の箱を開ける前に、まず窓の外を30秒見てみて。": {
@@ -11894,7 +11894,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-zutsu-a-kashiwazaki",
-    "created": "2026-11-26",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "見附市で肩こりに悩んでいる介護のお仕事の方へ": {
@@ -12315,7 +12315,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N37",
-    "created": "2026-11-27",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいる保育士さんへ": {
@@ -12665,7 +12665,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N33",
-    "created": "2026-11-28",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいる看護師さん必見": {
@@ -12707,7 +12707,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-desk-kubi-b-sanjo",
-    "created": "2026-11-28",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "長岡市で肩こりに悩んでいる立ち仕事の方必見": {
@@ -12791,7 +12791,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "okome",
     "variant": "S14a",
-    "created": "2026-11-28",
+    "created": "2026-12-04",
     "acct": "nagaoka"
   },
   "栃尾の油揚げ、何で食べる派ですか？": {
@@ -13526,7 +13526,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N19",
-    "created": "2026-12-01",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "見附市で頭痛に悩んでいる立ち仕事の方へ": {
@@ -13605,7 +13605,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N06",
-    "created": "2026-12-01",
+    "created": "2026-12-04",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいる介護のお仕事の方へ": {
@@ -14078,6 +14078,76 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "highlight-cover-B",
+    "created": "2026-12-04",
+    "acct": "masa"
+  },
+  "見附市で肩こりに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kata-a-mitsuke",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-zutsu-a-ojiya",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "頭痛薬を出す前に、まず今日の頭痛が何時ごろ始まったか思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "「月曜の朝になると、決まって頭が痛い」": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "【休みの日に頭痛を持ち込まない過ごし方5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-04",
+    "acct": "truth"
+  },
+  "冬の雷が鳴る日の長岡、頭が重くなる派と首が重くなる派、どちらですか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-04",
+    "acct": "nagaoka"
+  },
+  "朝ごはんを作る前に、まず肩を一度ストンと落としてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-04",
+    "acct": "nagaoka"
+  },
+  "「首と肩がつらい夜は、子どもの話を聞く余裕がない」": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-04",
+    "acct": "nagaoka"
+  },
+  "音を出さずに見てもらえるリールの字幕は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "reel-jimaku-b",
+    "created": "2026-12-04",
+    "acct": "masa"
+  },
+  "インスタのキャプションの最後は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "caption-last-a",
     "created": "2026-12-04",
     "acct": "masa"
   }

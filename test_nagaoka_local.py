@@ -75,6 +75,15 @@ for _ in range(3):
     if not any("長岡駅" in p for p in posts):
         fails.append("アクセスの案内が前半から押し出された")
 
+# 台帳登録（生成のたびに付く created）は使用済みに数えない＝全原稿が登録済みでも10本出る（2026-12-04）
+_orig_load = g._load_segment_registry
+g._load_segment_registry = lambda: {g._segment_registry_key(t): {"segment": "NAGAOKA_LOCAL", "created": g.TODAY, "acct": "truth"}
+                                    for _, _, t in ALL}
+_n = sum(n.is_local_post(p) for p in g._insert_nagaoka_local_posts([], "truth", g.TODAY))
+g._load_segment_registry = _orig_load
+if _n < 10:
+    fails.append(f"台帳登録だけで原稿が使用済みになっている: {_n}本")
+
 # nagaoka アカウントは今回の変更の対象外（地域ネタ型を入れない）
 if any(n.is_local_post(p) for p in g.generate_40_nagaoka_posts()):
     fails.append("nagaokaに地域ネタ型が入った（対象はtruthだけ）")

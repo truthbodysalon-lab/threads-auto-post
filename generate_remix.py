@@ -2008,17 +2008,10 @@ def _insert_nagaoka_local_posts(posts: list[str], acct: str, today: str) -> list
         today_date = date.today()
     total = min(NAGAOKA_LOCAL_PER_DAY, len(NAGAOKA_LOCAL_ANCHORS))
     registry = _load_segment_registry()
-    recent_keys = set()
-    for key, entry in registry.items():
-        if not isinstance(entry, dict) or entry.get("segment") != "NAGAOKA_LOCAL":
-            continue
-        try:
-            if (today_date - date.fromisoformat(entry.get("created", ""))).days < NAGAOKA_LOCAL_REUSE_DAYS:
-                recent_keys.add(key)
-        except Exception:
-            continue
+    # 使用済みの判定は「実際に投稿した分」だけ（投稿台帳）。segment_registry の created は生成のたびに付くため、
+    # 判定に使うと1日に何度も生成するぶん原稿が消費され、長岡市の投稿が目安の10本を割る（2026-12-04修正・11/29の店舗側と同じ原因）。
     try:
-        recent_first = _get_recent_first_lines(acct, days=NAGAOKA_LOCAL_REUSE_DAYS)
+        recent_first = _get_recent_first_lines(acct, days=NAGAOKA_LOCAL_REUSE_DAYS - 1)   # 今日を含む8日
     except Exception:
         recent_first = set()
     used_keys = {_segment_registry_key(p) for p in posts}
@@ -2038,7 +2031,7 @@ def _insert_nagaoka_local_posts(posts: list[str], acct: str, today: str) -> list
             city = vid.split("-")[-1] if kind == "near" else None            # 周辺の市向けは各市1日1本
             if (who and who in used_who) or (city and city in used_city):
                 continue
-            if (k in recent_keys or k in used_keys or text.split("\n")[0].strip() in recent_first
+            if (k in used_keys or text.split("\n")[0].strip() in recent_first
                     or _nagaoka_local.validate(text, kind) or _is_ng(text)
                     or not _inspect_ok(text, acct, pattern_name="nagaoka_" + kind, log=False)):
                 continue

@@ -10,6 +10,10 @@ concurrency:
   group: threads-insights
   cancel-in-progress: false
 
+# 2026-12-04: リポジトリ既定のワークフロー権限が read になり、結果の push が403で失敗していた（11/29〜）。push するのでこのワークフローだけ書き込みを許可する
+permissions:
+  contents: write
+
 jobs:
   insights:
     runs-on: ubuntu-latest

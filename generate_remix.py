@@ -2010,8 +2010,9 @@ def _insert_nagaoka_local_posts(posts: list[str], acct: str, today: str) -> list
     registry = _load_segment_registry()
     # 使用済みの判定は「実際に投稿した分」だけ（投稿台帳）。segment_registry の created は生成のたびに付くため、
     # 判定に使うと1日に何度も生成するぶん原稿が消費され、長岡市の投稿が目安の10本を割る（2026-12-04修正・11/29の店舗側と同じ原因）。
+    # 期間は全期間: auto_post は投稿済みの原稿を二度と出さないので、8日超の投稿済みを入れてもキューで空振りになる。
     try:
-        recent_first = _get_recent_first_lines(acct, days=NAGAOKA_LOCAL_REUSE_DAYS - 1)   # 今日を含む8日
+        recent_first = _get_recent_first_lines(acct, days=3650)
     except Exception:
         recent_first = set()
     used_keys = {_segment_registry_key(p) for p in posts}

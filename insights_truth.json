@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-05 11:56",
+  "updated_at": "2026-12-05 12:06",
   "total_posts": 200,
   "total_likes": 34,
-  "total_views": 14464,
+  "total_views": 14535,
   "total_replies": 345,
   "avg_likes": 0.17,
-  "avg_views": 72.32,
+  "avg_views": 72.67,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.17,
   "top10_by_likes": [
@@ -145,6 +145,11 @@
   ],
   "worst10_by_views": [
     {
+      "text": "雪の朝は、肩に力が入りやすいです。\n布団から出る前に、首をゆっくり倒してみてください。",
+      "views": 7,
+      "date": "2026-12-03"
+    },
+    {
       "text": "【今週の空き状況】\n\n◎ 12/3（木） 15:20〜16:30\n△ 12/4（金） 9:00・11:00〜11:30\n× 12/5（土） 空きなし\n× 12/",
       "views": 7,
       "date": "2026-12-03"
@@ -188,23 +193,18 @@
       "text": "仕事終わりの21時でも間に合う整体院です。\n夜22時まで受付・土日祝も営業。長岡駅から車で5分・専用駐車場あり。",
       "views": 3,
       "date": "2026-11-28"
-    },
-    {
-      "text": "頭痛薬を飲む前に、まずゆうべ寝た時刻を思い出してみて。\n休みの前の夜ふかしで起きる時間がずれると、朝から首や頭が重くなることがあります。",
-      "views": 0,
-      "date": "2026-12-05"
     }
   ],
   "performance_by_length": {
     "50〜100字": {
       "count": 70,
       "avg_likes": 0.36,
-      "avg_views": 99.94
+      "avg_views": 100.84
     },
     "〜50字": {
       "count": 122,
       "avg_likes": 0.07,
-      "avg_views": 56.96
+      "avg_views": 57.02
     },
     "100〜150字": {
       "count": 6,

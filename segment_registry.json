@@ -3763,7 +3763,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 22,
-    "created": "2026-11-27",
+    "created": "2026-12-05",
     "acct": "nagaoka"
   },
   "インスタ運用で、他店のアカウントと比べて、怖くなる院長へ質問です。": {
@@ -5373,7 +5373,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 35,
-    "created": "2026-10-24",
+    "created": "2026-12-05",
     "acct": "truth"
   },
   "『検査では問題ないと言われたのに、つらさが続く』という声を、よく聞きます。": {
@@ -6182,7 +6182,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 7,
-    "created": "2026-11-28",
+    "created": "2026-12-05",
     "acct": "truth"
   },
   "【巻き肩の人が見直すこと6選】": {
@@ -7266,7 +7266,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 3,
-    "created": "2026-12-01"
+    "created": "2026-12-05"
   },
   "1週間で結果が出ないのは、普通です。": {
     "segment": "HAKASE",
@@ -10957,7 +10957,7 @@
   "低気圧の日は頭が痛くなる人へ。": {
     "segment": "T2",
     "hook": "high",
-    "created": "2026-11-27",
+    "created": "2026-12-05",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z06_nagaoka"
@@ -11370,7 +11370,7 @@
   "頭痛薬の量が増えている人へ。": {
     "segment": "T2",
     "hook": "high",
-    "created": "2026-11-19",
+    "created": "2026-12-05",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z09_truth"
@@ -12553,7 +12553,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N14",
-    "created": "2026-11-28",
+    "created": "2026-12-05",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいる40代の女性必見": {
@@ -12630,7 +12630,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N26",
-    "created": "2026-11-28",
+    "created": "2026-12-05",
     "acct": "truth"
   },
   "三条市で肩こりに悩んでいる保育士さんへ": {
@@ -12742,7 +12742,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O06",
-    "created": "2026-11-28",
+    "created": "2026-12-05",
     "acct": "truth"
   },
   "長岡市で、寝る直前まで": {
@@ -14162,7 +14162,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-zutsu-b-mitsuke",
-    "created": "2026-12-04",
+    "created": "2026-12-05",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいるスマホをよく見る方へ": {
@@ -14442,6 +14442,62 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 37,
+    "created": "2026-12-05",
+    "acct": "nagaoka"
+  },
+  "夜食を選ぶ前に、まず今日の夕食の時刻を思い出してみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 42,
+    "created": "2026-12-05",
+    "acct": "truth"
+  },
+  "頭痛薬を持って出かける朝が増えていませんか？": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 55,
+    "created": "2026-12-05",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず部屋の空気を入れ替えてみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 51,
+    "created": "2026-12-05",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいるママさんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-kata-b-ojiya",
+    "created": "2026-12-05",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kubi-a-kashiwazaki",
+    "created": "2026-12-05",
+    "acct": "truth"
+  },
+  "子どもの支度を手伝う前に、まず膝を曲げる意識をしてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 48,
+    "created": "2026-12-05",
+    "acct": "nagaoka"
+  },
+  "年末が近づくと、肩の重さが増える人いますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 23,
+    "created": "2026-12-05",
+    "acct": "nagaoka"
+  },
+  "冬の晴れ間の朝、冷え込みで首が固まる人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 32,
     "created": "2026-12-05",
     "acct": "nagaoka"
   }

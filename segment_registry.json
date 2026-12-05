@@ -292,7 +292,7 @@
   "産後、体の痛みを我慢するママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z11_truth"
@@ -2444,7 +2444,7 @@
   "子育て中で肩や腰がつらいママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-20",
+    "created": "2026-12-06",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "ZC03_nagaoka"
@@ -4742,7 +4742,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 48,
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "【朝起きた瞬間から首が重い人の習慣7選】": {
@@ -5401,7 +5401,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 8,
-    "created": "2026-11-27",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "インスタで、これでいいのかと迷って出せない院長へ質問です。": {
@@ -5727,7 +5727,7 @@
   "説明が長くて、次回の話ができない院長へ。": {
     "segment": "R01",
     "hook": "low",
-    "created": "2026-11-12",
+    "created": "2026-12-06",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -5758,7 +5758,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 36,
-    "created": "2026-11-26",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "【座った後に腰が伸びない人の習慣6選】": {
@@ -5856,7 +5856,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 19,
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "【在宅ワークの肩こり対策チェック項目8選】": {
@@ -6500,7 +6500,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 44,
-    "created": "2026-11-07"
+    "created": "2026-12-06"
   },
   "数えるのは、フォロワーじゃない。": {
     "segment": "INSTA_EASY",
@@ -7111,7 +7111,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 9,
-    "created": "2026-11-28"
+    "created": "2026-12-06"
   },
   "【今日のストーリーズ、4枚の空欄埋め】": {
     "segment": "PRESENT_CTA",
@@ -8671,7 +8671,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 7,
-    "created": "2026-11-29"
+    "created": "2026-12-06"
   },
   "寝る前に頭痛薬を飲む日が増えたら、夕方の姿勢を振り返ってみて。": {
     "segment": "ZUTSUYAKU",
@@ -8838,7 +8838,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 18,
-    "created": "2026-11-29"
+    "created": "2026-12-06"
   },
   "【3ステップ】年齢より、悩みへの答え。": {
     "segment": "INSTA_EASY",
@@ -9953,7 +9953,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 7,
-    "created": "2026-12-02"
+    "created": "2026-12-06"
   },
   "曇りの日に、朝から頭が重い人いますか？": {
     "segment": "WEATHER",
@@ -12077,14 +12077,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nishikigoi",
     "variant": "S11b",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "お祝いの赤飯は、小豆の赤？": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sekihan",
     "variant": "S05b",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "タイヤ交換、自分でやる派ですか？": {
@@ -12161,7 +12161,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N27",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるデスクワークの方へ": {
@@ -12343,7 +12343,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N41",
-    "created": "2026-11-27",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市で、朝起きたときから": {
@@ -12476,21 +12476,21 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "katsudon",
     "variant": "S03a",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "長岡の道の駅で、野菜を": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "michinoeki",
     "variant": "S31a",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "「米百俵」の話、子どもの頃に": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kome100",
     "variant": "S07a",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "山古志は錦鯉の発祥の地と言われています。": {
@@ -12574,7 +12574,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O05",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "鎮痛剤を飲む前に、まず今日いすから立った回数を思い出してみて。": {
@@ -12665,7 +12665,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N33",
-    "created": "2026-12-04",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいる看護師さん必見": {
@@ -12735,7 +12735,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N50",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市で整体師として毎日体をみていますが": {
@@ -13619,7 +13619,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N15",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市で雪道を運転したあと": {
@@ -13654,7 +13654,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-hoiku-kubi-b-mitsuke",
-    "created": "2026-12-01",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "キャッチコピーは、AIに10案出させて選ぶ。": {
@@ -14500,5 +14500,135 @@
     "variant": 32,
     "created": "2026-12-05",
     "acct": "nagaoka"
+  },
+  "洗い物の前に、まず足を一歩前後に開いてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 48,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "頭痛薬に手を伸ばす前に、まず画面を見ていた時間を数えてみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 49,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "頭痛薬を飲んだ曜日、続けて書いたことはありますか？": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 53,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-kata-a-ojiya",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-zutsu-b-sanjo",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-kubi-a-kashiwazaki",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "暖房の前で丸まる前に、まず胸を一度ひらいてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 41,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "雷の鳴る夜に、頭が重くなる人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 31,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "湯船の中で、肩の力は抜けていますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 22,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "【投稿ネタを拾う3ステップ】": {
+    "segment": "I03",
+    "hook": "low",
+    "created": "2026-12-06",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP80"
+  },
+  "【顔を出さないインスタ撮影3ステップ】": {
+    "segment": "I04",
+    "hook": "low",
+    "created": "2026-12-06",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP81"
+  },
+  "動画広告に、撮影の機材は要りません。": {
+    "segment": "MASA_OWNER_TOPIC",
+    "hook": "douga_koukoku",
+    "variant": "DK01",
+    "created": "2026-12-06",
+    "acct": "masa"
+  },
+  "予約が入るプロフィールの3行は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "profile-B",
+    "created": "2026-12-06",
+    "acct": "masa"
+  },
+  "年末年始の営業時間は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "map-eigyo-A",
+    "created": "2026-12-06",
+    "acct": "masa"
+  },
+  "通い続けてもらえる、通う間隔の伝え方は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "kayoikata-B",
+    "created": "2026-12-06",
+    "acct": "masa"
+  },
+  "インスタのキャプションは、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "caption-A",
+    "created": "2026-12-06",
+    "acct": "masa"
+  },
+  "Googleの口コミを書いてもらえる頼み方は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "kuchikomi-B",
+    "created": "2026-12-06",
+    "acct": "masa"
+  },
+  "インスタのDMの問い合わせは、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "dm-A",
+    "created": "2026-12-06",
+    "acct": "masa"
   }
 }

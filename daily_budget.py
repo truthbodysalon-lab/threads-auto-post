@@ -29,7 +29,7 @@
 | 合計                         |  20   |   20    |  20  |
 
 - masa は Threads API 実測(Buffer 約10枠を含む)を合計に数える＝自動分は約10本＋Buffer。
-- nagaoka は外部ツール(約20本/日)を数えない＝台帳(自前投稿)だけで20本。
+- nagaoka は台帳(自前投稿)だけで数える（以前は外部ツール約20本/日が別に動いていた。2026-12-05 本人確認で外部ツールは停止済み。本人の手動投稿を自動分の本数に混ぜないため台帳基準は残す）。
 - 生成側のキューは「前半 FRONT_N(=20)本」に導線アンカーを収め、その後ろは予備(少量)だけ。
 """
 from __future__ import annotations
@@ -53,7 +53,8 @@ LEDGER_ONLY_ACCTS = tuple(a for a in os.environ.get("LEDGER_ONLY_ACCTS", "nagaok
 # 増えた10本は長岡市の投稿（generate_remix._insert_nagaoka_local_posts）。20本化は11/26開始で未実施のまま30本に置き換える。
 # 【2026-11-26 nagaoka 30本】masa指示「（@truth_nagaokaの自動投稿は）全体は30本、うち5本〜10本は地域ネタ」。
 # 地域ネタ＝本業外の地元の話題5本（generate_remix._insert_nagaoka_store_local_posts）＋長岡市の相談型2本。導線は各1本のまま。
-# nagaoka は外部ツールの投稿を数えない（LEDGER_ONLY_ACCTS）ので、この30本は自前の台帳の本数。
+# nagaoka は台帳基準（LEDGER_ONLY_ACCTS）なので、この30本は自前の台帳の本数。外部ツールは2026-12-05本人確認で停止済み＝実際の投稿もほぼこの30本
+# （本人の手動投稿は数えない）。型の配分（前に、まず4・天気3・問いかけ2・お客様の声3）は generate_remix.TYPE_DAILY_PLAN。
 DAILY_POSTS_BY_ACCT = {"truth": int(os.environ.get("DAILY_TARGET_TRUTH", "30")),
                        "nagaoka": int(os.environ.get("DAILY_TARGET_NAGAOKA", "30"))}
 # 切り替え日（JSTの日付）。指示が出た11/25夜に当日分の目標が10→20へ跳ねると、22時台に不足10本を一気に出してしまう。

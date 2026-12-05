@@ -531,6 +531,17 @@ def check_nagaoka_local():
             f"truth前半に決まり文句（同じ相談が多いです等）が{len(filler)}本（位置{filler}）")
     except Exception as e:
         add("nagaoka_local:truth", "B.ルール反映", "WARN", f"検査失敗: {type(e).__name__}: {e}")
+    # 2026-12-05 本人指示: nagaoka も決まり文句（長岡市での施術でも同じことを感じます 等）の付け足しNG
+    try:
+        import generate_remix as _g
+        from daily_budget import front_n as _front_n
+        nposts = _g.generate_40_nagaoka_posts()[:_front_n("nagaoka")]
+        nfill = [i for i, t in enumerate(nposts) if any(ph in t for ph in _g.NAGAOKA_PHRASES)]
+        add("nagaoka_filler:nagaoka", "B.ルール反映", "PASS" if not nfill else "FAIL",
+            "nagaokaに長岡市の決まり文句の差し込みなし" if not nfill else
+            f"nagaoka前半に決まり文句（長岡市での施術でも同じことを感じます等）が{len(nfill)}本（位置{nfill}）")
+    except Exception as e:
+        add("nagaoka_filler:nagaoka", "B.ルール反映", "WARN", f"検査失敗: {type(e).__name__}: {e}")
 
 
 def check_nagaoka_store_local():
@@ -802,7 +813,7 @@ def check_execution_gaps():
         _api_count_cache[acct] = n
         return n
 
-    # C8: 1日50投稿の遵守（昨日の実績）。ユーザー必須ルール。
+    # C8: 1日の本数（daily_budget.py。2026-12-05時点 truth/nagaoka 30本）の遵守（昨日の実績）。旧称「1日50投稿」の名残でIDはexec:daily50のまま。
     # 2026-07-13改修: ローカルログはCIコミット経由の不完全ミラーで過少カウント（偽FAIL）を
     # 出すため、外形API実測（C10と同じ_yesterday_posts_api）を正とし、API不可時のみログで代替。
     yesterday = (date.today() - timedelta(days=1)).strftime("%Y-%m-%d")

@@ -90,7 +90,7 @@ def verify_line_listin(account):
     }
 
 def verify_nagaoka_mention(account):
-    """長岡市言及率の検証"""
+    """長岡市の決まり文句の付け足しがないかの検証（2026-12-05 本人指示で「長岡市25%」から置き換え）"""
     if account != "nagaoka":
         return None
 
@@ -98,19 +98,18 @@ def verify_nagaoka_mention(account):
     if not posts:
         return None
 
-    # feedback.json ルール: 25% (3-4投稿に1回)
-    nagaoka_posts = sum(1 for p in posts if "長岡" in p.get("text", ""))
-    actual_rate = nagaoka_posts / len(posts) if posts else 0
-
-    expected_min, expected_max = 0.20, 0.30  # 20-30%の範囲を許容
-    status = "✅反映" if expected_min <= actual_rate <= expected_max else "❌未反映"
+    phrases = ("長岡市で整体院を兄妹で運営しています", "長岡市での施術でも同じことを感じます",
+               "長岡市でよく聞く悩みです", "長岡市の整体院でも同じ相談が多いです")
+    recent = posts[-30:]
+    hit = sum(1 for p in recent if any(ph in p.get("text", "") for ph in phrases))
+    status = "✅反映" if hit == 0 else "❌未反映"
 
     return {
-        "rule": "長岡市言及率",
+        "rule": "長岡市の決まり文句の付け足しなし",
         "status": status,
-        "expected": "25% (3-4投稿に1回)",
-        "actual": f"{actual_rate*100:.0f}%（{nagaoka_posts}/{len(posts)}）",
-        "reason": "言及率が高すぎる・低すぎる" if "❌" in status else "OK"
+        "expected": "0件",
+        "actual": f"{hit}件（直近{len(recent)}件中）",
+        "reason": "決まり文句が付け足されている" if hit else "OK"
     }
 
 def verify_first_line_hooks(account):
@@ -121,6 +120,9 @@ def verify_first_line_hooks(account):
 
     # NG パターン: 長岡市/実績/自己紹介で始まる
     ng_patterns = ["長岡", "整体", "施術", "改善", "当店", "当院", "私は", "あなたは"]
+    if account in ("truth", "nagaoka"):
+        # 2026-11-25(truth)/2026-12-05(nagaoka) 本人指示: 地域ネタ・相談型は「長岡〜」で始めてよい
+        ng_patterns = [ng for ng in ng_patterns if ng != "長岡"]
 
     ng_count = 0
     for post in posts[-30:]:  # 直近30件をサンプル（ログは古い→新しい順に追記されるため末尾を採る）

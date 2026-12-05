@@ -122,6 +122,11 @@ CAPTIONS_NAGAOKA = {
 }
 # truth側に「天気」画像が置かれた場合の汎用キャプション
 CAPTIONS["天気"] = CAPTIONS_NAGAOKA["天気"]
+# 「不安」カード（不安_<id>.png）の本文は anxiety_relief_templates.py の同じidの文を付ける（絵と文が1対1）。
+# 下は、idが台帳から消えていた時だけ使う予備の文（2026-12-05 masa指示: 初めての方の不安を解消する投稿）。
+CAPTIONS["不安"] = [
+    "はじめての方からよく聞く不安に、ひとつずつ答えています。\n気になることは、最初に遠慮なく聞いてください。",
+]
 # 天気画像は絵に合う文だけを使う（雨の絵に雪の文を付けない）。ファイル名: 天気_<雨|曇り|雪|寒い>_NN.png
 WEATHER_CAPTION_IDX_BY_TAG = {"雨": [0, 1, 5], "曇り": [3], "雪": [4], "寒い": [2]}
 
@@ -196,8 +201,8 @@ def recycle_candidates(st, acct: str, min_days: float = RECYCLE_DAYS) -> list[tu
 def pick_recycle_category(default_cat: str, last_cat: str | None) -> str:
     """再利用時は前回と別のキャプションを選ぶ。写真内容と無関係なカテゴリ
     （内装写真に図解用など）を当てると不自然なため、振替先は「汎用」に限定する。"""
-    # 図解・天気は絵の内容と文が対応するため汎用に振り替えない（4〜6本のキャプションを順に使う）
-    if default_cat in ("図解", "天気"):
+    # 図解・天気・不安は絵の内容と文が対応するため汎用に振り替えない
+    if default_cat in ("図解", "天気", "不安"):
         return default_cat
     if last_cat and default_cat == last_cat and default_cat != "汎用":
         return "汎用"
@@ -225,7 +230,7 @@ def notify_stock_empty(st) -> bool:
 
 
 def category_of(name: str) -> str:
-    for k in ("外観", "内装", "施術", "駐車場", "カウンセリング", "図解", "天気"):
+    for k in ("外観", "内装", "施術", "駐車場", "カウンセリング", "図解", "天気", "不安"):
         if name.startswith(k):
             return k
     return "汎用"
@@ -244,6 +249,16 @@ def used_captions(acct: str) -> set:
 
 
 def pick_caption(acct: str, cat: str, name: str = "") -> str:
+    if cat == "不安":
+        # カードの質問と本文は同じidの組で出す（別の質問の文を付けない）
+        try:
+            import anxiety_relief_templates as _art
+            post = _art.post_for_filename(acct, name)
+        except Exception as e:
+            log(f"{acct}: 不安カードの本文を読めない: {e}")
+            post = None
+        if post:
+            return post["text"]
     used = used_captions(acct)
     src = CAPTIONS_NAGAOKA.get(cat) if acct == "nagaoka" and CAPTIONS_NAGAOKA.get(cat) else CAPTIONS.get(cat) or CAPTIONS["汎用"]
     if cat == "天気":
@@ -258,6 +273,54 @@ def pick_caption(acct: str, cat: str, name: str = "") -> str:
             and not CAPTIONS_NAGAOKA.get(cat):
         cap += NAGAOKA_EXTRA
     return cap
+
+
+def _last_image_category(st, acct: str) -> str | None:
+    """直近に投稿した画像のカテゴリ（使用記録の中で最も新しいもの）。無ければ None。"""
+    best = None
+    for name, e in st.get("used_log", {}).get(acct, {}).items():
+        try:
+            t = datetime.fromisoformat(e.get("used_at", ""))
+        except Exception:
+            continue
+        if best is None or t > best[0]:
+            best = (t, category_of(name))
+    return best[1] if best else None
+
+
+def choose_source(st, acct: str, imgs: list) -> tuple[Path, bool, str | None] | None:
+    """今回投稿する画像を選ぶ。戻り値 (画像, リサイクルか, 前回のカテゴリ)。使える画像が無ければ None。
+
+    基本は「新しい画像が先・無ければ使用済みを古い順」。
+    ただし「不安」カードは2日続けない（2026-12-05）: 12枚を一度に置くと12日間Q&Aカードだけになり、
+    天気・院内の写真が止まるため。直前が不安なら、不安以外の新規→不安以外の使用済みの順で探し、
+    どちらも無い時だけ不安を出す。"""
+    prev_anxiety = _last_image_category(st, acct) == "不安"
+    if imgs:
+        first = imgs[0]
+        if not (prev_anxiety and category_of(first.name) == "不安"):
+            return first, False, None
+        for p in imgs:
+            if category_of(p.name) != "不安":
+                return p, False, None
+    candidates = recycle_candidates(st, acct)
+    if not candidates:
+        # クールダウン適格が無くても止めない: 前日以前に使った中で最も古いものを再利用
+        candidates = recycle_candidates(st, acct, min_days=1)
+    if prev_anxiety:
+        others = [c for c in candidates if category_of(c[1].name) != "不安"]
+        if not others:
+            others = [c for c in recycle_candidates(st, acct, min_days=1)
+                      if category_of(c[1].name) != "不安"]
+        if others:
+            _used_at, src, last_cat = others[0]
+            return src, True, last_cat
+    if imgs:
+        return imgs[0], False, None
+    if not candidates:
+        return None
+    _used_at, src, last_cat = candidates[0]
+    return src, True, last_cat
 
 
 def prepare_image(src: Path, acct: str) -> Path | None:
@@ -367,22 +430,13 @@ def main():
         imgs = sorted([p for p in folder.iterdir()
                        if p.suffix.lower() in IMG_EXTS and not p.name.startswith(".")])
 
-        recycled = False
-        last_cat = None
-        if imgs:
-            src = imgs[0]
-        else:
-            # 在庫0 → 使用済み/ のリサイクル候補（最も古い使用から）を常設ローテーション利用
-            candidates = recycle_candidates(st, acct)
-            if not candidates:
-                # クールダウン適格が無くても止めない: 前日以前に使った中で最も古いものを再利用
-                candidates = recycle_candidates(st, acct, min_days=1)
-            if not candidates:
-                log(f"{acct}: 使える画像が1枚も無い（新規在庫0・使用済みも空/本日使用のみ）")
-                exhausted.append(acct)
-                continue
-            _used_at, src, last_cat = candidates[0]
-            recycled = True
+        # 新規が先・無ければ使用済みを古い順（不安カードは2日続けない。choose_source 参照）
+        chosen = choose_source(st, acct, imgs)
+        if chosen is None:
+            log(f"{acct}: 使える画像が1枚も無い（新規在庫0・使用済みも空/本日使用のみ）")
+            exhausted.append(acct)
+            continue
+        src, recycled, last_cat = chosen
 
         cat = category_of(src.name)
         cap_cat = pick_recycle_category(cat, last_cat) if recycled else cat

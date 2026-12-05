@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""「不安に答える」画像つき投稿の検査（python3 test_image_anxiety.py）。2026-12-05
+
+見るもの:
+- 原稿（anxiety_relief_templates.py）が既存の検品を通る
+- カード画像を描ける（1080x1350）
+- image_post.py が 不安_<id>.png に同じidの本文を付ける（別の質問の文を付けない）
+- 不安カードを2日続けない
+投稿・通信・状態ファイルへの書き込みはしない。
+"""
+import os
+import sys
+import tempfile
+from datetime import datetime, timedelta
+from pathlib import Path
+
+os.environ.setdefault("SEGMENT_REGISTRY_DRY", "1")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import anxiety_relief_templates as art
+import generate_remix as g
+import image_post as ip
+import inspector
+
+fails = []
+
+
+def check(cond, msg):
+    if not cond:
+        fails.append(msg)
+
+
+# 1. 原稿の形と内容
+check(not art.validate(), f"validate: {art.validate()}")
+for acct, posts in art.ANXIETY_POSTS.items():
+    check(len(posts) >= 12, f"{acct}: 原稿が12本未満（{len(posts)}本）")
+    for pid, p in posts.items():
+        t = p["text"]
+        tag = f"{acct}/{pid}"
+        check(not g._is_ng(t), f"{tag}: _is_ng")
+        check(not g._is_seitai_reserve_violation(t), f"{tag}: 予約誘導ルール違反")
+        res = inspector.inspect_post(t, acct)
+        ok = res[0] if isinstance(res, tuple) else bool(res)   # inspect_post は (合否, 理由の一覧) を返す
+        check(ok, f"{tag}: inspector NG {res}")
+        check("http" not in t, f"{tag}: URLが入っている")
+        # 確認が取れていない運用（支払い・キャンセル・子連れ・当日予約）は書かない
+        for w in ("クレジット", "PayPay", "キャンセル料", "お子さま連れ", "子連れ", "当日予約", "返金"):
+            check(w not in t and all(w not in x for x in p["points"]), f"{tag}: 未確認の内容「{w}」")
+        # 効果を約束しない
+        for w in ("必ず治", "完治", "絶対に", "100%", "治ります"):
+            check(w not in t and w not in p["q"] and all(w not in x for x in p["points"]), f"{tag}: 効果の約束「{w}」")
+
+# 2. カードを描ける
+with tempfile.TemporaryDirectory() as td:
+    from PIL import Image
+    for acct in ("truth", "nagaoka"):
+        pid, p = next(iter(art.ANXIETY_POSTS[acct].items()))
+        out = art.render_card(p, Path(td) / f"不安_{pid}.png")
+        check(out.exists() and Image.open(out).size == (1080, 1350), f"{acct}: カードの大きさ")
+
+# 3. 本文はカードと同じid
+check(ip.category_of("不安_t01.png") == "不安", "category_of が不安を見分けない")
+check(ip.pick_recycle_category("不安", "不安") == "不安", "不安が汎用に振り替えられる")
+for acct, posts in art.ANXIETY_POSTS.items():
+    for pid, p in posts.items():
+        check(ip.pick_caption(acct, "不安", f"不安_{pid}.png") == p["text"], f"{acct}/{pid}: 本文がカードと合わない")
+check(ip.pick_caption("truth", "不安", "不安_zz99.png") in ip.CAPTIONS["不安"], "台帳に無いidの予備文")
+
+# 4. 不安カードを2日続けない（一時フォルダで確かめる）
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    orig = ip.SRC
+    ip.SRC = root
+    try:
+        new = root / "truth"
+        used = root / "使用済み" / "truth"
+        new.mkdir(parents=True)
+        used.mkdir(parents=True)
+        for n in ("不安_t01.png", "不安_t02.png"):
+            (new / n).write_bytes(b"x")
+        for n in ("天気_雨_t01.png", "不安_t03.png"):
+            (used / n).write_bytes(b"x")
+        now = datetime.now()
+
+        def st_with(last_name):
+            return {"used_log": {"truth": {
+                "天気_雨_t01.png": {"used_at": (now - timedelta(days=9)).isoformat(), "category": "天気"},
+                "不安_t03.png": {"used_at": (now - timedelta(days=8)).isoformat(), "category": "不安"},
+                last_name: {"used_at": (now - timedelta(days=1)).isoformat(),
+                            "category": ip.category_of(last_name)},
+            }}}
+
+        imgs = sorted(new.iterdir())
+        # 直前が不安以外 → 新しい不安カードを出す
+        src, recycled, _ = ip.choose_source(st_with("外観_a.jpg"), "truth", imgs)
+        check(src.name == "不安_t01.png" and not recycled, f"直前が写真の日: {src.name}")
+        # 直前が不安 → 使用済みの不安以外を出す
+        src, recycled, _ = ip.choose_source(st_with("不安_t09.png"), "truth", imgs)
+        check(src.name == "天気_雨_t01.png" and recycled, f"直前が不安の日: {src.name}")
+        # 直前が不安・新規に写真あり → その写真を出す
+        (new / "内装_new.jpg").write_bytes(b"x")
+        src, recycled, _ = ip.choose_source(st_with("不安_t09.png"), "truth", sorted(new.iterdir()))
+        check(src.name == "内装_new.jpg" and not recycled, f"新しい写真を優先: {src.name}")
+        (new / "内装_new.jpg").unlink()
+        # 不安しか残っていなければ止めずに不安を出す
+        (used / "天気_雨_t01.png").unlink()
+        src, recycled, _ = ip.choose_source(st_with("不安_t09.png"), "truth", imgs)
+        check(src.name == "不安_t01.png", f"不安しか無い日: {src.name}")
+        # 新規が空・使用済みだけ（直前が不安）→ 不安以外があればそれ
+        for p in new.iterdir():
+            p.unlink()
+        (used / "外観_b.jpg").write_bytes(b"x")
+        st = st_with("不安_t09.png")
+        st["used_log"]["truth"]["外観_b.jpg"] = {"used_at": (now - timedelta(days=3)).isoformat(), "category": "外観"}
+        src, recycled, _ = ip.choose_source(st, "truth", [])
+        check(src.name == "外観_b.jpg" and recycled, f"使用済みだけの日: {src.name}")
+        # 何も無ければ None
+        for p in used.iterdir():
+            p.unlink()
+        check(ip.choose_source({}, "truth", []) is None, "画像なしで None にならない")
+    finally:
+        ip.SRC = orig
+
+print("OK" if not fails else "\n".join(fails))
+sys.exit(1 if fails else 0)

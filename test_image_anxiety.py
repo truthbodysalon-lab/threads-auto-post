@@ -42,9 +42,16 @@ for acct, posts in art.ANXIETY_POSTS.items():
         ok = res[0] if isinstance(res, tuple) else bool(res)   # inspect_post は (合否, 理由の一覧) を返す
         check(ok, f"{tag}: inspector NG {res}")
         check("http" not in t, f"{tag}: URLが入っている")
-        # 確認が取れていない運用（支払い・キャンセル・子連れ・当日予約）は書かない
-        for w in ("クレジット", "PayPay", "キャンセル料", "お子さま連れ", "子連れ", "当日予約", "返金"):
+        # 確認が取れていない運用（支払い・キャンセル・設備・着替えの中身）は書かない
+        # 2026-12-05 masa回答で、子連れ（来院できる）・着替え（用意がある）・当日予約（枠が空いていれば）は書いてよくなった
+        for w in ("クレジット", "PayPay", "キャンセル料", "返金", "分割", "キッズスペース", "おもちゃ", "ベビーカー", "託児",
+                  "手ぶら", "無料で貸"):
             check(w not in t and all(w not in x for x in p["points"]), f"{tag}: 未確認の内容「{w}」")
+        # 当日の予約は「枠が空いていれば」を必ず付ける（いつでも当日に入れる、と読める書き方をしない）
+        blob = t + " " + " ".join(p["points"])
+        if "当日" in blob:
+            check("空いていれば" in t and any("空いていれば" in x for x in p["points"]), f"{tag}: 当日予約に「空いていれば」が無い")
+            check("お断り" in t, f"{tag}: 当日予約の原稿に「その場しのぎはお断り」が無い")
         # 効果を約束しない
         for w in ("必ず治", "完治", "絶対に", "100%", "治ります"):
             check(w not in t and w not in p["q"] and all(w not in x for x in p["points"]), f"{tag}: 効果の約束「{w}」")

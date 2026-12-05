@@ -2068,14 +2068,17 @@ except Exception:   # 読めなくても既存生成は止めない
 # 1日あたりの型の本数（置換で入れる分）。voice_extra=お客様の声の追加分（既存アンカー1本に上乗せ）
 TYPE_DAILY_PLAN = {
     "truth":   [("ZUTSUYAKU", 2), ("MAE_MAZU", 1)],                     # 2026-11-11 1日20本化: 9→5本／2026-11-14 10本化: 5→3本
-    "nagaoka": [("MAE_MAZU", 1), ("WEATHER", 1), ("QUESTION", 1)],     # 2026-11-11 1日20本化: 11→6本／2026-11-14 10本化: 6→3本
+    # 2026-12-05 本人指示「型の配分を最新の内容に」: 1日30本体制に合わせ、2026-10-24の配分（前に、まず4・天気3・問いかけ2・お客様の声3）へ戻す。
+    # お客様の声は固定アンカー1本（_insert_customer_voice_post）＋ここで2本＝計3本。
+    "nagaoka": [("MAE_MAZU", 4), ("WEATHER", 3), ("QUESTION", 2), ("CUSTOMER_VOICE", 2)],
 }
 # 上限を数える／型を置換する先頭範囲（ベースリスト）。導線・テスト・ヒーロー等のアンカーが約26〜28本ベースの間に入るため、
 # 実投稿される前半50本に載るベースは先頭約22〜24本。ここを広げると前半50本に効かなくなる（2026-10-24実測）。
+NAGAOKA_TYPE_WINDOW = int(os.environ.get("NAGAOKA_TYPE_WINDOW", "14"))
 _TYPE_WINDOW = 12   # 2026-11-11 1日20本化: 23→12（前半20本に載るベースは約12本）
-# nagaokaは長岡市相談型など固定アンカーが多く前半50本に載るベースが少ない。さらに外部ツール併用で自動投稿は約30本/日に
-# 抑制される(project_nagaoka_external_poster)ため、型は前寄せ（先頭約13本のベース＝実投稿の先頭約40位まで）に置く
-_TYPE_WINDOW_BY_ACCT = {"truth": 3, "nagaoka": 3}   # 2026-11-14 1日10本化: 12/7→3/3（前半10本はアンカーが多く、ベースの先頭3本だけが確実に前半に残る＝実測5回中5回）
+# nagaokaは長岡市相談型・地域ネタなど固定アンカーが多く、前半30本に載るベースが少ないため型は前寄せに置く。
+# （外部ツールの併用は2026-12-05本人確認で停止済み。nagaokaの投稿はこのシステムの30本だけ）
+_TYPE_WINDOW_BY_ACCT = {"truth": 3, "nagaoka": NAGAOKA_TYPE_WINDOW}   # 2026-11-14 1日10本化: 12/7→3/3。2026-12-05 nagaoka 30本体制で型11本を入れるため広げる（値は模擬で確認）
 _RE_DESK = re.compile(r"デスク|スマホ|パソコン|PC|画面")
 _RE_MASSAGE = re.compile(r"マッサージ|揉")
 _RE_YAKU = re.compile(r"薬|鎮痛|痛み止め")
@@ -2703,27 +2706,20 @@ def generate_40_nagaoka_posts() -> list[str]:
     # _enforce_diversity()の直後に別枠でアンカー配置するため、ここではweighted plan
     # には含めない（フォーマット重複キャップに巻き込まれ出現率が安定しない対策）。
     # 1文目NG・末尾単独追加NGルール厳守のため、中盤・本文内に挿入
-    # 2026-11-26: 地域ネタ型5本＋相談型2本が長岡を含むため、通常投稿への差し込みは10%に下げる（全体で3〜4投稿に1回）
-    target_nagaoka_count = max(1, len(plan) // 10)
-    nagaoka_count = 0
+    # 2026-11-26: 地域ネタ型5本＋相談型2本が長岡を含むため、通常投稿への差し込みは10%に下げた
+    # 2026-12-05: 通常投稿への差し込み自体を廃止（本人指示・決まり文句の付け足しNG）
 
     for pk in plan:
         for _ in range(50):
-            post = generate_nagaoka_post(pk)
+            # 2026-12-05 本人指示: nagaoka も「長岡市での施術でも同じことを感じます」等の決まり文句(NAGAOKA_PHRASES)の
+            # 付け足しはNG（truthは2026-11-25から）。_ensure_nagaoka での差し込みをやめ、テンプレ直書き分も取り除く。
+            # 長岡の話は地域ネタ型5本・相談型2本・兄妹/来院エリアの投稿で入る。
+            post = _drop_nagaoka_phrases(generate_nagaoka_post(pk))
             key = post[:100]
             # 1文目NG・NGワード・重複チェック
             if (key not in seen and not _is_ng(post) and _is_valid_first_line(post, "nagaoka", pattern_name=pk)
                     and _inspect_ok(post, "nagaoka", pattern_name=pk, log=False)):
                 seen.add(key)
-                # テンプレ自体に「長岡」が含まれる場合は目標カウントに算入する
-                # （ベースで含むぶんを数えないと、_ensure_nagaoka が25%を上乗せして
-                #  実投稿の長岡市率が40%超に膨らむ＝基準25%から乖離する）
-                if "長岡" in post:
-                    nagaoka_count += 1
-                # 目標に達していなければ長岡市を追加（1文目NGルール守る）
-                elif nagaoka_count < target_nagaoka_count:
-                    post = _ensure_nagaoka(post, ratio=1.0, prepend=False)
-                    nagaoka_count += 1
                 posts.append(post)
                 break
 
@@ -2733,7 +2729,7 @@ def generate_40_nagaoka_posts() -> list[str]:
     # feedback の追加テンプレを先頭に差し込む（1文目startswith NGのみフィルター）
     for tmpl in _load_extra_templates("nagaoka"):
         try:
-            filled = fill(tmpl)
+            filled = _drop_nagaoka_phrases(fill(tmpl))   # 2026-12-05 決まり文句を除く
             # 2026-11-26 masa指示で書き出しを固定で禁止しない（反応が悪かった書き出しは inspector の dead_openings_auto で止まる）
             if _inspect_ok(filled, "nagaoka", log=False):
                 posts.insert(0, filled)
@@ -2871,6 +2867,8 @@ def generate_40_nagaoka_posts() -> list[str]:
     final_posts = _insert_nagaoka_store_local_posts(final_posts, TODAY)   # 2026-11-26 地域ネタ型（本業外）1日5本
     final_posts = _insert_customer_voice_post(final_posts, "nagaoka", TODAY)
     final_posts = _insert_hero_posts(final_posts, "nagaoka")   # 全挿入の最後
+    # 2026-12-05 本人指示: 決まり文句の付け足しNG。アンカー・ヒーロー等どの経路から来ても最後に取り除く（URL・導線の行は対象外）
+    final_posts = [_drop_nagaoka_phrases(p) for p in final_posts]
     return final_posts
 
 

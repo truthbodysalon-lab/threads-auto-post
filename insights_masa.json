@@ -1,19 +1,19 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-04 21:32",
+  "updated_at": "2026-12-05 11:58",
   "total_posts": 200,
-  "total_likes": 84,
-  "total_views": 27040,
-  "total_replies": 154,
-  "avg_likes": 0.42,
-  "avg_views": 135.2,
-  "recent_7days_count": 77,
-  "recent_7days_avg_likes": 0.64,
+  "total_likes": 83,
+  "total_views": 27133,
+  "total_replies": 165,
+  "avg_likes": 0.41,
+  "avg_views": 135.66,
+  "recent_7days_count": 71,
+  "recent_7days_avg_likes": 0.63,
   "top10_by_likes": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
       "likes": 23,
-      "views": 20955,
+      "views": 20958,
       "replies": 5,
       "date": "2026-12-03"
     },
@@ -84,7 +84,7 @@
   "top10_by_views": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
-      "views": 20955,
+      "views": 20958,
       "likes": 23,
       "date": "2026-12-03"
     },
@@ -120,7 +120,7 @@
     },
     {
       "text": "12月の忙しい時期は、\n予約を断ったお客さんの名前と希望日を控えてください。",
-      "views": 213,
+      "views": 214,
       "likes": 0,
       "date": "2026-12-03"
     },
@@ -138,21 +138,21 @@
     },
     {
       "text": "12/20 9:00〜\n名古屋でリアル勉強会やります！\n\n店舗集客について\nInstagram\nHPB\nクロージング\nチラシ\nAI活用\n\nこれ1日で学べます。\n参加フォームはこちらです",
-      "views": 165,
+      "views": 167,
       "likes": 0,
       "date": "2026-11-29"
     }
   ],
   "worst10_by_views": [
     {
+      "text": "集客がうまくいかない原因は、お店ごとに違います。\nまず3つの質問に答えてください。選ぶだけで1分です。\n公式LINEで『診断』と送ると始まります。",
+      "views": 2,
+      "date": "2026-11-17"
+    },
+    {
       "text": "ぶっちゃけ、投稿文はゼロから書くより、直す方が速い。\nサロンオーナー向けに、AIに直してもらう頼み方を3本そろえました。\n\n1行目の書き換え。\n文字数を減らす。",
       "views": 1,
       "date": "2026-12-01"
-    },
-    {
-      "text": "フォロワーを増やす前に、直す場所があります。\n店主さんのプロフィールの入口です。\n\n・誰向けか\n・何ができるか\n・どこで予約か\n\n迷わない入口が、予約につながり",
-      "views": 1,
-      "date": "2026-11-29"
     },
     {
       "text": "顔を出さなくても、動画広告は作れます。\n顔出しが苦手なサロンオーナーへ。\n\n撮る→手元・道具・準備の様子\n話す→声だけで悩みの一言\n入れる→字幕を大きく\n\n見て",
@@ -196,25 +196,25 @@
     }
   ],
   "performance_by_length": {
+    "〜50字": {
+      "count": 23,
+      "avg_likes": 1.22,
+      "avg_views": 978.52
+    },
     "50〜100字": {
       "count": 46,
       "avg_likes": 0.24,
-      "avg_views": 29.22
-    },
-    "〜50字": {
-      "count": 20,
-      "avg_likes": 1.4,
-      "avg_views": 1117.75
+      "avg_views": 30.07
     },
     "150字以上": {
-      "count": 82,
-      "avg_likes": 0.37,
-      "avg_views": 31.09
+      "count": 80,
+      "avg_likes": 0.36,
+      "avg_views": 30.9
     },
     "100〜150字": {
-      "count": 52,
+      "count": 51,
       "avg_likes": 0.29,
-      "avg_views": 15.23
+      "avg_views": 15.14
     }
   }
 }

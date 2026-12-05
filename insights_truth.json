@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-04 21:28",
+  "updated_at": "2026-12-05 11:56",
   "total_posts": 200,
-  "total_likes": 35,
-  "total_views": 14117,
-  "total_replies": 347,
+  "total_likes": 34,
+  "total_views": 14464,
+  "total_replies": 345,
   "avg_likes": 0.17,
-  "avg_views": 70.58,
+  "avg_views": 72.32,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.17,
   "top10_by_likes": [
@@ -20,14 +20,14 @@
     {
       "text": "長岡市で肩こりと頭痛をみている整体師ですが\n枕より先に、寝る前の過ごし方が大事です。",
       "likes": 1,
-      "views": 24,
+      "views": 25,
       "replies": 2,
       "date": "2026-12-04"
     },
     {
       "text": "長岡市で、頭痛薬をかばんに入れてから\n出かけている人いませんか？",
       "likes": 1,
-      "views": 19,
+      "views": 21,
       "replies": 2,
       "date": "2026-12-04"
     },
@@ -132,7 +132,7 @@
     },
     {
       "text": "頭痛薬を出す前に、まず今日の頭痛が何時ごろ始まったか思い出してみて。\n朝からの日と夕方からの日では、見直す生活の場面が違うことがあります。",
-      "views": 266,
+      "views": 268,
       "likes": 0,
       "date": "2026-12-04"
     },
@@ -190,26 +190,26 @@
       "date": "2026-11-28"
     },
     {
-      "text": "週末に頭痛が出る人と、夕方に出る人。\n対策は同じではありません。10問・60秒でタイプがわかります。",
+      "text": "頭痛薬を飲む前に、まずゆうべ寝た時刻を思い出してみて。\n休みの前の夜ふかしで起きる時間がずれると、朝から首や頭が重くなることがあります。",
       "views": 0,
-      "date": "2026-12-04"
+      "date": "2026-12-05"
     }
   ],
   "performance_by_length": {
     "50〜100字": {
-      "count": 69,
+      "count": 70,
       "avg_likes": 0.36,
-      "avg_views": 96.74
+      "avg_views": 99.94
     },
     "〜50字": {
-      "count": 121,
+      "count": 122,
       "avg_likes": 0.07,
-      "avg_views": 55.92
+      "avg_views": 56.96
     },
     "100〜150字": {
-      "count": 8,
-      "avg_likes": 0.12,
-      "avg_views": 82.75
+      "count": 6,
+      "avg_likes": 0.0,
+      "avg_views": 84.17
     },
     "150字以上": {
       "count": 2,

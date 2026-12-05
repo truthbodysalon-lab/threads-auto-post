@@ -1,23 +1,23 @@
 {
  "account": "truth",
- "generated": "2026-12-01",
+ "generated": "2026-12-05",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3812,
- "own_posts": 59,
+ "fetched_posts": 3748,
+ "own_posts": 60,
  "classification": {
-  "exact_body80": 3727,
-  "OWN": 59,
+  "exact_body80": 3662,
+  "OWN": 60,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 38.0,
- "winner_threshold": 57.0,
+ "account_median_views": 32.0,
+ "winner_threshold": 48.0,
  "winners": [
   {
    "id": "18125202077514991",
-   "views": 1944,
+   "views": 1945,
    "date": "2026-11-05",
    "media": "TEXT_POST",
    "first_line": "長岡市でランチ行くなら",
@@ -40,6 +40,31 @@
    ],
    "repeats_in_window": 1,
    "text": "見た目は元気だけど\n頭痛で悩んでいる人いますか？"
+  },
+  {
+   "id": "18079460255781794",
+   "views": 461,
+   "date": "2026-12-01",
+   "media": "TEXT_POST",
+   "first_line": "尾崎豆さん亡くなってたんですね。",
+   "labels": [],
+   "repeats_in_window": 1,
+   "text": "尾崎豆さん亡くなってたんですね。\n僕の青春時代に沢山笑わせてもらいました。\nご冥福をお祈りします"
+  },
+  {
+   "id": "18119930216600498",
+   "views": 442,
+   "date": "2026-11-30",
+   "media": "IMAGE",
+   "first_line": "本日34歳を無事に迎えることができました！",
+   "labels": [
+    "画像・動画つき",
+    "日常動作の指示",
+    "日常・ご報告",
+    "4行以上"
+   ],
+   "repeats_in_window": 1,
+   "text": "本日34歳を無事に迎えることができました！\n朝からお祝いのメッセージやら\nプレゼントやらありがとうございます！\n\nちなみに初めましての方も\n今ならお祝いのコメントお待ちしてます！"
   },
   {
    "id": "18083213264686860",
@@ -324,6 +349,40 @@
    ],
    "repeats_in_window": 1,
    "text": "昨日お世話になりました。\n今までにない感覚で施術あとは\n首や肩の違和感がなく今でも動きがいいです！\n\nありがとうございました😭"
+  },
+  {
+   "id": "18188000680421479",
+   "views": 50,
+   "date": "2026-11-11",
+   "media": "TEXT_POST",
+   "first_line": "これはショックだった、、、",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "これはショックだった、、、"
+  },
+  {
+   "id": "18121304530938455",
+   "views": 50,
+   "date": "2026-10-02",
+   "media": "TEXT_POST",
+   "first_line": "久保選手と福原遥さんの結婚が",
+   "labels": [],
+   "repeats_in_window": 1,
+   "text": "久保選手と福原遥さんの結婚が\nびっくりしすぎて動揺してる。。。。。\n\nとりあえずおめでとう御座います。"
+  },
+  {
+   "id": "18243040363319841",
+   "views": 49,
+   "date": "2026-11-11",
+   "media": "TEXT_POST",
+   "first_line": "本日もお疲れ様でした！",
+   "labels": [
+    "地名・出来事"
+   ],
+   "repeats_in_window": 1,
+   "text": "本日もお疲れ様でした！\n当院は長岡市で唯一\n〜22:00まで営業してます！"
   }
  ]
 }

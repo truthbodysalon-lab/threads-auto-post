@@ -758,7 +758,23 @@ def _masa_line_subject(text: str) -> bool:
     _masa_line_overrate と hero_check.py の共通実装。"""
     if not _LINE_MENTION_RE.search(text or ""):
         return False
-    return not (_is_line_listin(text) or _is_shindan(text) or "『AI』" in text or _is_present_cta(text))
+    return not (_is_line_listin(text) or _is_shindan(text) or "『AI』" in text or _is_present_cta(text)
+                or _is_clear_present_cta(text))
+
+
+def _is_clear_present_cta(text: str) -> bool:
+    """本文で『公式LINEで『キーワード』と送ると』とプレゼントの受け取り方を言い切った原稿か（2026-12-05）。
+    固定テンプレ(_is_present_cta)に無い書き下ろし（ヒーロー等）も、はっきりした導線(1日3本まで)として数える
+    （2026-11-26 masa指示）。キーワードは順番表 present_calendar.json のものだけ。"""
+    body = (text or "").split("[COMMENT]")[0]
+    if "公式LINE" not in body:
+        return False
+    try:
+        from present_calendar import load_calendar
+        kws = [str(p.get("keyword") or "") for p in load_calendar().get("presents", [])]
+    except Exception:
+        return False
+    return any(k and re.search("[『「]" + re.escape(k) + "[』」]と(送|入力)", body) for k in kws)
 
 def _masa_line_daily_max() -> int:
     """masaのLINE言及の1日上限＝1日の本数の10%（verify rule:line_rate と同じ式）。"""

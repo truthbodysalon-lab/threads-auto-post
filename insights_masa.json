@@ -1,12 +1,12 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-06 11:24",
+  "updated_at": "2026-12-06 11:48",
   "total_posts": 200,
   "total_likes": 80,
-  "total_views": 26761,
+  "total_views": 26815,
   "total_replies": 195,
   "avg_likes": 0.4,
-  "avg_views": 133.81,
+  "avg_views": 134.07,
   "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.55,
   "top10_by_likes": [
@@ -90,7 +90,7 @@
     },
     {
       "text": "ストーリーズが毎日続く1日の出し方は、これです。",
-      "views": 643,
+      "views": 647,
       "likes": 0,
       "date": "2026-12-05"
     },
@@ -199,7 +199,7 @@
     "〜50字": {
       "count": 28,
       "avg_likes": 1.0,
-      "avg_views": 830.25
+      "avg_views": 832.18
     },
     "50〜100字": {
       "count": 46,

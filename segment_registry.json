@@ -550,7 +550,7 @@
   "抱っこ・授乳で背中が丸くなるママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -2695,7 +2695,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 38,
-    "created": "2026-11-22",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "【肩が上がりやすい人の習慣6選】": {
@@ -5137,7 +5137,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 2,
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "インスタ運用で、プロフィールに自信がない院長へ。": {
@@ -6175,7 +6175,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 8,
-    "created": "2026-11-17",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "『朝起きると、顎がこわばっている』という声を、よく聞きます。": {
@@ -6966,7 +6966,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 13,
-    "created": "2026-12-01"
+    "created": "2026-12-06"
   },
   "【出した投稿を、AIに直してもらう3本】": {
     "segment": "PRESENT_CTA",
@@ -9410,7 +9410,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 3,
-    "created": "2026-12-05"
+    "created": "2026-12-06"
   },
   "【3つだけ】他店は、1日1分見れば足ります。": {
     "segment": "INSTA_EASY",
@@ -12630,7 +12630,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N26",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "三条市で肩こりに悩んでいる保育士さんへ": {
@@ -12644,7 +12644,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O01",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "柏崎市で頭痛に悩んでいる介護のお仕事の方へ": {
@@ -12749,7 +12749,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N46",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市で、渋滞にはまると": {
@@ -12966,7 +12966,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-zutsu-a-ojiya",
-    "created": "2026-11-29",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいるデスクワークの方へ": {
@@ -13533,7 +13533,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-zutsu-b-mitsuke",
-    "created": "2026-12-01",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず奥歯が当たっていないか確かめてみて。": {
@@ -13591,7 +13591,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-mama-kubi-b-kashiwazaki",
-    "created": "2026-12-01",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいる看護師さん必見": {
@@ -14899,6 +14899,55 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 60,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "頭痛薬を飲んだ日は、その時刻だけ残してみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 64,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "夕食を抜いて寝る前に、まず豆腐や卵を一つ口にしてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 60,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "休日の朝に頭痛薬を飲むことが多い人へ。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 66,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-kubi-b-sanjo",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "首の重さを、誰かに話したことはありますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 29,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "年末の買い出しの前に、まず荷物を持つ手を決めずに分けてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 44,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "冬の曇り空が続くと、体が重い人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 49,
     "created": "2026-12-06",
     "acct": "nagaoka"
   }

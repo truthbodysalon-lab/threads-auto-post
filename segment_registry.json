@@ -324,7 +324,7 @@
   "育児中に自分の体を後回しにするママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z10_nagaoka"
@@ -408,7 +408,7 @@
   "産後の腰痛や骨盤に悩むママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth",
     "variant": 0
   },
@@ -439,7 +439,7 @@
   "子育てで腰を痛めたママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z12_nagaoka"
@@ -521,7 +521,7 @@
   "抱っこ疲れで腰が痛いママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth",
     "variant": 1
   },
@@ -2702,7 +2702,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 22,
-    "created": "2026-10-15",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "『原因を、ちゃんと説明してほしい』という声を、よく聞きます。": {
@@ -3039,7 +3039,7 @@
   "コースの話を切り出せない院長へ。": {
     "segment": "R01",
     "hook": "low",
-    "created": "2026-11-24",
+    "created": "2026-12-06",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -4239,7 +4239,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 0,
-    "created": "2026-11-21",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "『雨が降る前に、必ず頭が痛くなる』という声を、よく聞きます。": {
@@ -4267,7 +4267,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 0,
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "インスタで、外注を怖がっている院長へ。": {
@@ -5230,7 +5230,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 1,
-    "created": "2026-11-29",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "【デスクワークの人が1時間ごとにやること6選】": {
@@ -5877,7 +5877,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 4,
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "インスタ運用で、気分に左右されて続かない院長へ。": {
@@ -6168,7 +6168,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 10,
-    "created": "2026-11-23",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "【頭痛の人の入浴の習慣5選】": {
@@ -6603,7 +6603,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 11,
-    "created": "2026-12-02"
+    "created": "2026-12-06"
   },
   "ストーリーズは、空欄を埋めれば4枚できる。": {
     "segment": "PRESENT_CTA",
@@ -6767,7 +6767,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 41,
-    "created": "2026-10-31",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "【湯船から遠ざかっている人が始める習慣6選】": {
@@ -6960,7 +6960,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 16,
-    "created": "2026-11-29"
+    "created": "2026-12-06"
   },
   "投稿は、出して終わりにしない。": {
     "segment": "HAKASE",
@@ -9278,7 +9278,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 4,
-    "created": "2026-12-04"
+    "created": "2026-12-06"
   },
   "数字を絞れば、見る時間も短くなる。": {
     "segment": "INSTA_EASY",
@@ -12175,7 +12175,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-kata-b-kashiwazaki",
-    "created": "2026-11-27",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "長岡市でデスクワークをしている人": {
@@ -12497,7 +12497,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nishikigoi",
     "variant": "S11a",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "nagaoka"
   },
   "広告の動画は、スマホのメモ1行から作れます。": {
@@ -12553,7 +12553,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N14",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいる40代の女性必見": {
@@ -12679,7 +12679,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N42",
-    "created": "2026-11-28",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "見附市で頭痛に悩んでいるスマホをよく見る方必見": {
@@ -13526,7 +13526,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N19",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "見附市で頭痛に悩んでいる立ち仕事の方へ": {
@@ -14177,7 +14177,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 6,
-    "created": "2026-12-04"
+    "created": "2026-12-06"
   },
   "インスタで保存される投稿の最後の1枚は、これです。": {
     "segment": "MASA_DIAGNOSIS",
@@ -14470,7 +14470,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-mama-kata-b-ojiya",
-    "created": "2026-12-05",
+    "created": "2026-12-06",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいるデスクワークの方必見": {
@@ -14775,5 +14775,131 @@
     "variant": "jikai-mata-A",
     "created": "2026-12-06",
     "acct": "masa"
+  },
+  "鎮痛剤を飲んだ日は、前の晩の過ごし方も書いてみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 50,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず甘い飲み物の本数を数えてみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 56,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "年賀状に向かう前に、まず机と目の距離を見てみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 47,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-kubi-a-sanjo",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "見附市で首こりに悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-kubi-a-mitsuke",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "小千谷市で首こりに悩んでいる50代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-kubi-a-ojiya",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "みぞれの朝に、肩がすくんだまま動く人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 30,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "朝の洗顔のとき、首が下を向きすぎる人いますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 27,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "車の雪を払う前に、まず足の置き場を決めてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 40,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "頭痛薬を飲むか迷ったら、まず痛む場所を指で一つ選んでみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 69,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "年末の予定を入れる前に、まず休む半日を先に決めてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 54,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "頭痛薬の前に、まず朝ごはんを食べたかを思い出してみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 59,
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-zutsu-a-mitsuke",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-kubi-b-kashiwazaki",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいる保育士さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-kubi-a-sanjo",
+    "created": "2026-12-06",
+    "acct": "truth"
+  },
+  "曇り続きの週に、体が起きにくい人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 35,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "湯船につかる日は、週に何日ありますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 40,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
+  },
+  "買い物袋を一度で運ぶ前に、まず二回に分けてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 60,
+    "created": "2026-12-06",
+    "acct": "nagaoka"
   }
 }

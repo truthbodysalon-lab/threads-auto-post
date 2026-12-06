@@ -6,6 +6,7 @@
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -76,9 +77,15 @@ def verify_line_listin(account):
     )
     actual_rate = line_posts / len(posts) if posts else 0
 
-    status = "✅反映" if expected_min <= actual_rate <= expected_max else "❌未反映"
-    if expected_min <= actual_rate <= (expected_max * 1.2):
+    # 2026-12-06修正: masaは「10%未満」で下限は無い（1%を❌と誤判定していた）
+    if account == "masa":
+        expected_min = 0.0
+    if expected_min <= actual_rate <= expected_max:
+        status = "✅反映"
+    elif expected_min <= actual_rate <= (expected_max * 1.2):
         status = "⚠️部分的"  # 20%の余裕を許容
+    else:
+        status = "❌未反映"
 
     reason = "期待値範囲内" if "✅" in status else "期待値を超過"
     return {
@@ -119,13 +126,17 @@ def verify_first_line_hooks(account):
     if not posts:
         return None
 
-    # NG パターン: 長岡市/実績/自己紹介で始まる
-    ng_patterns = ["長岡", "整体", "施術", "改善", "当店", "当院", "私は", "あなたは"]
+    # 2026-12-06修正: 固定の語リストではなく feedback.json の dead_openings（正本）で判定する。
+    # truth/nagaoka の「地域名・実績・自己紹介で始めない」は 2026-11-25/26 の本人指示で廃止済み。
+    fb = load_feedback()
+    dead = fb.get("dead_openings", {})
+    patterns = list(dead.get("all", [])) + list(dead.get(account, []))
+    patterns += [d["regex"] for d in fb.get("dead_openings_auto", {}).get(account, [])]
 
     ng_count = 0
     for post in posts[-30:]:  # 直近30件をサンプル（ログは古い→新しい順に追記されるため末尾を採る）
         first_line = post.get("text", "").split("\n")[0].strip()
-        if any(ng in first_line[:10] for ng in ng_patterns):
+        if any(re.search(rx, first_line) for rx in patterns):
             ng_count += 1
 
     status = "✅反映" if ng_count == 0 else ("⚠️部分的" if ng_count <= 2 else "❌未反映")
@@ -135,7 +146,7 @@ def verify_first_line_hooks(account):
         "status": status,
         "expected": "0件",
         "actual": f"{ng_count}件（直近30件中）",
-        "reason": "1文目が実績・地域名で始まっている"
+        "reason": "1文目が dead_openings に該当"
     }
 
 def verify_implementation_errors():

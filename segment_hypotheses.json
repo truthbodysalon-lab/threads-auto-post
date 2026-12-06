@@ -2344,8 +2344,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 8.571,
-        "updated": "2026-12-05"
+        "index": 8.06,
+        "updated": "2026-12-06"
       }
     },
     {
@@ -2372,8 +2372,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 1.905,
-        "updated": "2026-12-05"
+        "index": 1.791,
+        "updated": "2026-12-06"
       }
     },
     {
@@ -2938,8 +2938,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 2.041,
-        "updated": "2026-12-05"
+        "index": 1.923,
+        "updated": "2026-12-06"
       }
     },
     {
@@ -5032,7 +5032,7 @@
       "last_result": {
         "n": 1,
         "index": 4.6,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       },
       "evidence": "会計時の次回の話を客に任せてしまう(根拠5件・中)。出典: CNS / G0326/HYP P023 / G0501/HYP P020 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5240,7 +5240,7 @@
       "last_result": {
         "n": 1,
         "index": 0.5,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       },
       "evidence": "縛り・まとめ払いを嫌がる人への出し方が分からない(根拠4件・中)。出典: CNS / HYP ST61 / HYP ST63 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5344,7 +5344,7 @@
       "last_result": {
         "n": 1,
         "index": 5.1,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       },
       "evidence": "2回目以降で来なくなる・途中で離脱する(根拠5件・中)。出典: B2212(受講生の悩み) / G0403 / G0501 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5500,7 +5500,7 @@
       "last_result": {
         "n": 1,
         "index": 0.9,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       },
       "evidence": "口コミ・紹介が自然に生まれない(根拠4件・中)。出典: HYP P070 / HYP P072 / L0307N / L0428（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5552,7 +5552,7 @@
       "last_result": {
         "n": 1,
         "index": 0.7,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       },
       "evidence": "リピート率・次回予約率の見方が分からない(根拠4件・強)。出典: G0326 / HYP P010/VM323 / HYP P026 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -6391,8 +6391,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 0.1,
-        "updated": "2026-12-05"
+        "index": 0.2,
+        "updated": "2026-12-06"
       }
     },
     {
@@ -6418,7 +6418,7 @@
       "last_result": {
         "n": 1,
         "index": 7.8,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       }
     },
     {
@@ -6444,7 +6444,7 @@
       "last_result": {
         "n": 2,
         "index": 1.8,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       }
     },
     {
@@ -6470,7 +6470,7 @@
       "last_result": {
         "n": 1,
         "index": 2.2,
-        "updated": "2026-12-05"
+        "updated": "2026-12-06"
       }
     },
     {
@@ -6536,9 +6536,9 @@
         }
       ],
       "last_result": {
-        "n": 1,
-        "index": 4.825,
-        "updated": "2026-12-05"
+        "n": 2,
+        "index": 4.91,
+        "updated": "2026-12-06"
       }
     },
     {

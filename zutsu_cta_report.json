@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 23:23",
+  "updated_at": "2026-12-06 23:25",
   "days": 14,
   "by_cta": {
     "F1": {
@@ -9,20 +9,26 @@
       "text": "長岡の天気と頭痛の話を、毎日書いています。フォローしておくと流れてきます"
     },
     "F2": {
-      "posts": 6,
-      "avg_views": 21.0,
+      "posts": 8,
+      "avg_views": 15.9,
       "median_views": 1.0,
       "text": "頭が重くなりやすい季節の話も続けます。気になる方はフォローを"
     },
+    "L4": {
+      "posts": 1,
+      "avg_views": 1.0,
+      "median_views": 1,
+      "text": "『診断』の2文字を、公式LINE（@561yryuk）に送ってください"
+    },
     "S1": {
-      "posts": 6,
-      "avg_views": 20.2,
-      "median_views": 1.0,
+      "posts": 7,
+      "avg_views": 17.3,
+      "median_views": 1,
       "text": "頭が重い日に見返せるように、保存しておいてください"
     },
     "なし": {
-      "posts": 131,
-      "avg_views": 8.3,
+      "posts": 127,
+      "avg_views": 9.0,
       "median_views": 2,
       "text": "締めなし"
     }

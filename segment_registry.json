@@ -623,7 +623,7 @@
   "立ち仕事で脚がパンパンな人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-11-21",
+    "created": "2026-12-07",
     "acct": "truth",
     "variant": 0
   },
@@ -651,7 +651,7 @@
   "立ちっぱなしで脚がパンパンな人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-11-11",
+    "created": "2026-12-07",
     "acct": "nagaoka",
     "variant": 1
   },
@@ -2778,7 +2778,7 @@
   "コースだから来てくれると思っている院長へ。": {
     "segment": "R02",
     "hook": "high",
-    "created": "2026-11-25",
+    "created": "2026-12-07",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -5667,7 +5667,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 16,
-    "created": "2026-11-29",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "インスタ運用で、反応がなくて止めようとしている院長へ。": {
@@ -6091,7 +6091,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 4,
-    "created": "2026-11-30",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "『運動を始めたいのに、体がだるい日が続く』という声を、よく聞きます。": {
@@ -6512,7 +6512,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 18,
-    "created": "2026-11-14"
+    "created": "2026-12-07"
   },
   "ネタ帳アプリは、いりません。": {
     "segment": "INSTA_EASY",
@@ -6760,7 +6760,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 16,
-    "created": "2026-11-30",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "【腕が耳まで上がらない人が確認すること6選】": {
@@ -6787,7 +6787,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 10,
-    "created": "2026-11-30"
+    "created": "2026-12-07"
   },
   "ハイライトを、後回しにしない。": {
     "segment": "PRESENT_CTA",
@@ -7557,7 +7557,7 @@
   "写真3枚を並べるだけで、リールになります。": {
     "segment": "I05",
     "hook": "high",
-    "created": "2026-11-27",
+    "created": "2026-12-07",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -9183,7 +9183,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 1,
-    "created": "2026-11-30"
+    "created": "2026-12-07"
   },
   "【3ステップ】怖いうちは、見られない場所で練習。": {
     "segment": "INSTA_EASY",
@@ -9812,7 +9812,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 13,
-    "created": "2026-11-30"
+    "created": "2026-12-07"
   },
   "【ストーリーズで出していい、お店の日常5選】": {
     "segment": "WIN_HOOK",
@@ -9988,7 +9988,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 9,
-    "created": "2026-12-03"
+    "created": "2026-12-07"
   },
   "【初めての人が予約前に見る、インスタのプロフィール4選】": {
     "segment": "WIN_HOOK",
@@ -12077,14 +12077,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nishikigoi",
     "variant": "S11b",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "お祝いの赤飯は、小豆の赤？": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sekihan",
     "variant": "S05b",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "タイヤ交換、自分でやる派ですか？": {
@@ -12147,7 +12147,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N18",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "三条市で頭痛に悩んでいる保育士さんへ": {
@@ -12301,7 +12301,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-kata-b-mitsuke",
-    "created": "2026-11-27",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "長岡市で肩こりに悩んでいる立ち仕事の方へ": {
@@ -12490,7 +12490,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kome100",
     "variant": "S07a",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "山古志は錦鯉の発祥の地と言われています。": {
@@ -12553,7 +12553,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N14",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいる40代の女性必見": {
@@ -12679,7 +12679,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N42",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "見附市で頭痛に悩んでいるスマホをよく見る方必見": {
@@ -12742,7 +12742,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O06",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "長岡市で、寝る直前まで": {
@@ -12896,14 +12896,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nagaokakyo",
     "variant": "S30a",
-    "created": "2026-11-29",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "長岡駅から、アオーレまでの道": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aore",
     "variant": "S10b",
-    "created": "2026-11-29",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "キャッチコピーは、数字を1つ入れると止まります。": {
@@ -12917,7 +12917,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-kubi-a-kashiwazaki",
-    "created": "2026-12-04",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいる40代の女性必見": {
@@ -13526,7 +13526,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N19",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "見附市で頭痛に悩んでいる立ち仕事の方へ": {
@@ -13647,7 +13647,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N03",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいる保育士さんへ": {
@@ -14950,5 +14950,119 @@
     "variant": 49,
     "created": "2026-12-06",
     "acct": "nagaoka"
+  },
+  "頭痛薬を手に取る前に、まず肩が上がっていないか見てみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 62,
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "痛み止めを探す前に、まず首の付け根を手で温めてみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 52,
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "大掃除を始める前に、まず肩を後ろへ大きく回してみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 53,
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kubi-a-sanjo",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-kata-a-ojiya",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "天気が崩れる日に、家族への返事が短くなる人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 51,
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "かばんの中に、頭痛の薬はいつから入っていますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 43,
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "車の窓の雪を払う前に、まず肩を大きく回してみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 56,
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "インスタが続かないのは、意志の弱さではありません。": {
+    "segment": "I06",
+    "hook": "high",
+    "created": "2026-12-07",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP82"
+  },
+  "プロフィールの1行目は、店名から始めない。": {
+    "segment": "MASA_OWNER_TOPIC",
+    "hook": "catch_copy",
+    "variant": "CC05",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "予約につながるハイライトは、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "highlight-A",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "初回のお客さんが安心して帰る説明の順番は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "shokai-B",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "インスタから予約を増やしたいなら、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "profile-A",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "Googleマップの「最新情報」で読まれる書き出しは、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "map-saishin-B",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "ストーリーズで反応を増やしたいなら、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "story-stamp-A",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "初めてのお客さんが2回目に来やすくなるお礼のDMは、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "dm-orei-b",
+    "created": "2026-12-07",
+    "acct": "masa"
   }
 }

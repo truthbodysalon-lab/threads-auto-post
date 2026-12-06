@@ -380,6 +380,8 @@ def mark_posted(acct: str, today: str, index: int, post_id: str, text: str = "",
         # 実障害。例: truthの同一テンプレが09-05/09-08/09-10と7日以内に3回連続投稿）。
         # 判定結果をログ自体に残し、_recent_listin_firstlines 側で再利用する。
         entry["is_line"] = True
+    if _is_hpb_cta(orig_text):
+        entry["is_hpb"] = True   # 2026-12-06: HPB予約案内の1日1本判定に使う（台帳本文はURL除去後）
     if is_shindan:
         # 2026-09-22修正: is_lineと同型の障害。判定結果をログに残し、
         # _last_post_had_visible_url 側でclean_textの再判定を不要にする。
@@ -529,6 +531,31 @@ def _shindan_anchor_ok(acct: str, today: str, text: str) -> bool:
         if t.split("\n")[0].strip() == first:
             return False  # 本日すでに同一テンプレ使用済み
     return True
+
+
+def _guide_done_today(acct: str, today: str, text: str, all_posts: list) -> bool:
+    """truth/nagaoka: ホットペッパー予約案内・頭痛タイプ診断は各1日1本（2026-11-25/26 本人指示「案内は各1日1本」）。
+    2026-12-06追加: 当日重複の判定が「同じ1文目」だけで、別の原稿なら2本目が出ていた
+    （12/02〜12/04 truth 診断2本、12/05 nagaoka HPB2本・診断2本）。種類ごとに数える。
+    台帳の本文はURL除去後なので、is_hpb/is_shindan の印か、キュー内の同じ種類の原稿の1文目で照合する。"""
+    if acct not in ("truth", "nagaoka"):
+        return False
+    kinds = [(flag, fn) for flag, fn in (("is_hpb", _is_hpb_cta), ("is_shindan", _is_shindan)) if fn(text)]
+    pfile = ACCOUNTS[acct]["posted"]
+    if not kinds or not pfile.exists():
+        return False
+    pools = {flag: {_firstline_key(t) for t in all_posts if fn(t)} for flag, fn in kinds}
+    for line in pfile.read_text(encoding="utf-8").splitlines():
+        try:
+            e = json.loads(line)
+        except Exception:
+            continue
+        if (e.get("date") or "")[:10] != today:
+            continue
+        key = _firstline_key(e.get("text") or "")
+        if any(e.get(flag) or key in pools[flag] for flag, _ in kinds):
+            return True
+    return False
 
 
 def _is_store_access(text: str) -> bool:
@@ -1139,6 +1166,8 @@ def get_next_post(acct: str, today: str, avoid_url: bool = False):
         )
         if _is_seitai_line(text) and not _seitai_line_anchor_ok(acct, today, text):
             continue   # 整体LINEは1日1本まで・直近3日の同一原稿は回避（初出の原稿にも適用）
+        if _guide_done_today(acct, today, text, all_posts):
+            continue   # HPB予約案内・診断は各1日1本（初出の原稿にも適用・2026-12-06）
         if already_posted_ever and not is_anchor_pool_type:
             continue
         if is_anchor_pool_type and _firstline_key(text) in today_first_keys:

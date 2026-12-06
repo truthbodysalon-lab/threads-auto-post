@@ -243,7 +243,8 @@ class Fix1LedgerKey(_QueueFixture):
         """対照: pk 無し（旧台帳）＋1文目ガード無し＋API窓外 → 診断アンカーが再選択される＝修正前の不具合。"""
         self.queue([SHINDAN_Q, NORMAL_A])
         self.ledger(dict(LEDGER_1023, date=self.DAY))
-        with mock.patch.object(ap, "_today_ledger_firstline_keys", lambda a, t: set()):
+        with mock.patch.object(ap, "_today_ledger_firstline_keys", lambda a, t: set()), \
+                mock.patch.object(ap, "_guide_done_today", lambda *a: False):   # 2026-12-06の1日1本ガードも外して対照にする
             t, _ = ap.get_next_post("truth", self.DAY)
         self.assertEqual(t, SHINDAN_Q)
 

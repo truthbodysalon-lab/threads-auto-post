@@ -76,3 +76,5 @@ C20（台帳整合）が「台帳の検査IDが実コードに実在するか」
 - 2026-12-04追記: verify `nagaoka_local:truth` がWARN（前半30本中5〜7本・目安10本）。原因=truthの長岡市の投稿 `_insert_nagaoka_local_posts` が segment_registry の created（生成のたびに付く）を使用済みと数えており、地域ネタは49本中47本・院長型は10本中9本が「使用済み」になっていた（実投稿は25本・5本）。11/29の店舗側と同じ原因の直し漏れ。修正: 使用済みの判定を投稿台帳（実投稿・全期間。auto_post が投稿済み原稿を二度と出さないのに合わせる）に変更。検査: verify `nagaoka_local:truth`・test_nagaoka_local.py に「生成を繰り返しても台帳登録だけでは原稿が減らない」検査を追加。
 
 - 2026-12-05追記: C26 `hero_posted:masa` がWARN（12/04のヒーロー1本が未投稿）。原因=書き下ろしの原稿「公式LINEで『時短ガイド』と送ると…」が固定テンプレではないため `_masa_line_subject` で付随的なLINE言及扱い（上限1本）になり、同日にLINE導線が1本出た後の12/04 20:20に投稿直前で見送られた（shared_posted_guard に PENDING が残る）。11/26指示の「はっきりした導線は1日3本まで」と食い違い。修正: auto_post.py に `_is_clear_present_cta`（本文の『公式LINEで『順番表のキーワード』と送ると』）を追加し導線として数える。見送りで残ったPENDINGは台帳を触らない。検査: verify C26(`hero_posted`)・test_masa_line_cta.py。
+
+- 2026-12-06追記: HPB予約案内・頭痛タイプ診断が1日2本出ていた（12/02〜12/04 truth 診断2本、12/05 nagaoka HPB2本・診断2本。予備位置の原稿まで投稿）。原因=当日重複の判定が「同じ1文目」だけで、別の原稿は通った。`auto_post._guide_done_today` で truth/nagaoka は種類ごとに1日1本にし（2026-11-25/26の本人指示「案内は各1日1本」）、台帳に is_hpb を記録。検査=test_guide_daily.py。

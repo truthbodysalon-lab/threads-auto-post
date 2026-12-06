@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3748,
+ "fetched_posts": 3721,
  "own_posts": 60,
  "classification": {
-  "exact_body80": 3662,
+  "exact_body80": 3635,
   "OWN": 60,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 32.0,
- "winner_threshold": 48.0,
+ "account_median_views": 33.5,
+ "winner_threshold": 50.25,
  "winners": [
   {
    "id": "18125202077514991",
@@ -349,40 +349,6 @@
    ],
    "repeats_in_window": 1,
    "text": "昨日お世話になりました。\n今までにない感覚で施術あとは\n首や肩の違和感がなく今でも動きがいいです！\n\nありがとうございました😭"
-  },
-  {
-   "id": "18188000680421479",
-   "views": 50,
-   "date": "2026-11-11",
-   "media": "TEXT_POST",
-   "first_line": "これはショックだった、、、",
-   "labels": [
-    "短文"
-   ],
-   "repeats_in_window": 1,
-   "text": "これはショックだった、、、"
-  },
-  {
-   "id": "18121304530938455",
-   "views": 50,
-   "date": "2026-10-02",
-   "media": "TEXT_POST",
-   "first_line": "久保選手と福原遥さんの結婚が",
-   "labels": [],
-   "repeats_in_window": 1,
-   "text": "久保選手と福原遥さんの結婚が\nびっくりしすぎて動揺してる。。。。。\n\nとりあえずおめでとう御座います。"
-  },
-  {
-   "id": "18243040363319841",
-   "views": 49,
-   "date": "2026-11-11",
-   "media": "TEXT_POST",
-   "first_line": "本日もお疲れ様でした！",
-   "labels": [
-    "地名・出来事"
-   ],
-   "repeats_in_window": 1,
-   "text": "本日もお疲れ様でした！\n当院は長岡市で唯一\n〜22:00まで営業してます！"
   }
  ]
 }

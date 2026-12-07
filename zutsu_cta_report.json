@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 23:25",
+  "updated_at": "2026-12-07 23:21",
   "days": 14,
   "by_cta": {
     "F1": {
@@ -28,7 +28,7 @@
     },
     "なし": {
       "posts": 127,
-      "avg_views": 9.0,
+      "avg_views": 8.6,
       "median_views": 2,
       "text": "締めなし"
     }

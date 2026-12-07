@@ -90,7 +90,7 @@
   "夜勤続きで腰が重い人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-11-21",
+    "created": "2026-12-07",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z14_nagaoka"
@@ -724,7 +724,7 @@
   "介護の抱え上げで腰を痛めた人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-11-21",
+    "created": "2026-12-07",
     "acct": "truth",
     "variant": 1
   },
@@ -2688,7 +2688,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 8,
-    "created": "2026-11-30",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "【抱っこで肩がつらいママの習慣6選】": {
@@ -3987,7 +3987,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 44,
-    "created": "2026-11-21",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "『頭痛が続く週は、夕方になると話す元気がなくなる』という声を、よく聞きます。": {
@@ -5553,7 +5553,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-11-29",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "インスタ運用で、成果が出ず、意味を感じなくなった院長へ質問です。": {
@@ -5622,7 +5622,7 @@
   "痛みが消えた日に、お客様が来なくなる院長へ。": {
     "segment": "R02",
     "hook": "high",
-    "created": "2026-11-25",
+    "created": "2026-12-07",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6960,7 +6960,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 16,
-    "created": "2026-12-06"
+    "created": "2026-12-07"
   },
   "投稿は、出して終わりにしない。": {
     "segment": "HAKASE",
@@ -7086,7 +7086,7 @@
   "日々の10秒とAIの台本で足ります。": {
     "segment": "I05",
     "hook": "high",
-    "created": "2026-11-27",
+    "created": "2026-12-07",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -8665,7 +8665,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 17,
-    "created": "2026-11-30"
+    "created": "2026-12-07"
   },
   "ハイライトに入れるのは、たった3つだけ。": {
     "segment": "WIN_HOOK",
@@ -12476,14 +12476,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "katsudon",
     "variant": "S03a",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "長岡の道の駅で、野菜を": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "michinoeki",
     "variant": "S31a",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "「米百俵」の話、子どもの頃に": {
@@ -12630,7 +12630,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N26",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "三条市で肩こりに悩んでいる保育士さんへ": {
@@ -12644,7 +12644,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O01",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "柏崎市で頭痛に悩んでいる介護のお仕事の方へ": {
@@ -12749,7 +12749,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N46",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "長岡市で、渋滞にはまると": {
@@ -12875,7 +12875,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kuruma",
     "variant": "S09b",
-    "created": "2026-11-29",
+    "created": "2026-12-07",
     "acct": "nagaoka"
   },
   "長岡は酒蔵が多いまち。": {
@@ -13605,7 +13605,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N06",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいる介護のお仕事の方へ": {
@@ -13626,7 +13626,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N05",
-    "created": "2026-12-06",
+    "created": "2026-12-07",
     "acct": "truth"
   },
   "長岡市で頭痛に悩んでいるスマホをよく見る方必見": {
@@ -13820,7 +13820,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 8,
-    "created": "2026-12-03"
+    "created": "2026-12-07"
   },
   "キャッチコピーは、1案に決めなくていい。": {
     "segment": "MASA_OWNER_TOPIC",
@@ -15062,6 +15062,127 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "dm-orei-b",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "枕を高くする前に、まず横になったときのあごの向きを見てみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 56,
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "鎮痛剤を飲む日が決まってきたら、曜日を書き出してみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 61,
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "鎮痛剤の箱が早く減る月は、暮らしも一緒に振り返ってみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 57,
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "見附市で首こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kubi-b-mitsuke",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいる介護のお仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kata-b-ojiya",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-zutsu-a-sanjo",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-kubi-a-kashiwazaki",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "「休みの日は疲れて寝込むだけで終わってしまう」": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "【休み明けの月曜に頭痛を持ち越さない夜習慣6選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-07",
+    "acct": "truth"
+  },
+  "夕飯のあと、肩が耳に近づいている人いますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 28,
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "寝る前に明日の心配を数える前に、まず首の後ろを手で温めてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 59,
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "吹雪の運転のあと、首がガチガチになる人へ。": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 50,
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "雪が降る前の日に、頭が重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "夕方になると、家族への返事が短くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-07",
+    "acct": "nagaoka"
+  },
+  "【インスタを続ける3ステップ】": {
+    "segment": "I06",
+    "hook": "low",
+    "created": "2026-12-07",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP82"
+  },
+  "インスタの固定投稿は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "kotei-A",
+    "created": "2026-12-07",
+    "acct": "masa"
+  },
+  "インスタで最後まで見てもらえる投稿の1枚目は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "insta-1st-B",
     "created": "2026-12-07",
     "acct": "masa"
   }

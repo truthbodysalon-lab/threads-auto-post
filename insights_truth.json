@@ -1,19 +1,19 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-07 11:36",
+  "updated_at": "2026-12-07 11:54",
   "total_posts": 200,
-  "total_likes": 17,
-  "total_views": 17073,
+  "total_likes": 16,
+  "total_views": 17074,
   "total_replies": 321,
-  "avg_likes": 0.09,
-  "avg_views": 85.36,
+  "avg_likes": 0.08,
+  "avg_views": 85.37,
   "recent_7days_count": 200,
-  "recent_7days_avg_likes": 0.09,
+  "recent_7days_avg_likes": 0.08,
   "top10_by_likes": [
     {
       "text": "頭痛薬に手を伸ばす前に、まず今日のたんぱく質を思い出してみて。\n姿勢を支える筋肉の材料が足りない日は、首や肩ばかりが頑張って張ることがあります。",
       "likes": 1,
-      "views": 0,
+      "views": 50,
       "replies": 0,
       "date": "2026-12-07"
     },
@@ -90,13 +90,13 @@
     },
     {
       "text": "頭痛薬を手に取る前に、まず肩が上がっていないか見てみて。",
-      "views": 576,
+      "views": 578,
       "likes": 0,
       "date": "2026-12-06"
     },
     {
       "text": "痛み止めを探す前に、まず首の付け根を手で温めてみて。",
-      "views": 571,
+      "views": 573,
       "likes": 0,
       "date": "2026-12-07"
     },
@@ -190,26 +190,26 @@
       "date": "2026-12-01"
     },
     {
-      "text": "頭痛薬に手を伸ばす前に、まず今日のたんぱく質を思い出してみて。\n姿勢を支える筋肉の材料が足りない日は、首や肩ばかりが頑張って張ることがあります。",
+      "text": "長岡市で、車の雪下ろしのあと\n腕が上がりにくくなる人いませんか？",
       "views": 0,
       "date": "2026-12-07"
     }
   ],
   "performance_by_length": {
-    "50〜100字": {
-      "count": 72,
-      "avg_likes": 0.11,
-      "avg_views": 95.96
-    },
     "〜50字": {
-      "count": 120,
+      "count": 121,
       "avg_likes": 0.07,
-      "avg_views": 80.15
+      "avg_views": 79.52
+    },
+    "50〜100字": {
+      "count": 71,
+      "avg_likes": 0.1,
+      "avg_views": 97.25
     },
     "100〜150字": {
       "count": 6,
       "avg_likes": 0.17,
-      "avg_views": 88.67
+      "avg_views": 88.83
     },
     "150字以上": {
       "count": 2,

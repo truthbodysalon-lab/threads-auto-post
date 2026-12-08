@@ -2674,7 +2674,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 39,
-    "created": "2026-11-27",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "【頭痛を遠ざける水分と食事の習慣7選】": {
@@ -3210,7 +3210,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-01",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "『仕事の後半になると、足腰がきつい』という声を、よく聞きます。": {
@@ -5123,7 +5123,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 47,
-    "created": "2026-10-25",
+    "created": "2026-12-08",
     "acct": "nagaoka"
   },
   "【長時間座る人の習慣9選】": {
@@ -5772,7 +5772,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 7,
-    "created": "2026-11-30",
+    "created": "2026-12-08",
     "acct": "nagaoka"
   },
   "インスタで、気分で投稿している院長へ質問です。": {
@@ -6065,7 +6065,7 @@
   "次回の予約を「あとでネットから」で終える院長へ。": {
     "segment": "R03",
     "hook": "low",
-    "created": "2026-11-26",
+    "created": "2026-12-08",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -7105,7 +7105,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 0,
-    "created": "2026-12-04"
+    "created": "2026-12-08"
   },
   "売り先は、1つに絞らない。": {
     "segment": "HAKASE",
@@ -8187,7 +8187,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 19,
-    "created": "2026-12-01"
+    "created": "2026-12-08"
   },
   "鎮痛剤の回数が増えてきたら、体からのサインです。": {
     "segment": "ZUTSUYAKU",
@@ -9177,7 +9177,7 @@
     "hook": "present",
     "present_key": "jitan_guide",
     "variant": 1,
-    "created": "2026-12-05"
+    "created": "2026-12-08"
   },
   "予約が入らない店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -11578,13 +11578,12 @@
     "hook": "low",
     "created": "2026-12-08",
     "acct": "truth",
-    "variant": null,
-    "hypothesis_id": "ZC05_truth"
+    "variant": 0
   },
   "睡眠の質が落ちたと感じる人へ。": {
     "segment": "T5",
     "hook": "low",
-    "created": "2026-11-22",
+    "created": "2026-12-08",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z18_nagaoka"
@@ -12085,7 +12084,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sekihan",
     "variant": "S05b",
-    "created": "2026-12-07",
+    "created": "2026-12-08",
     "acct": "nagaoka"
   },
   "タイヤ交換、自分でやる派ですか？": {
@@ -12218,14 +12217,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "touyu",
     "variant": "S27a",
-    "created": "2026-11-30",
+    "created": "2026-12-08",
     "acct": "nagaoka"
   },
   "大手通を歩くの、最近は": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ekimae",
     "variant": "S12b",
-    "created": "2026-11-30",
+    "created": "2026-12-08",
     "acct": "nagaoka"
   },
   "長岡の人って、油揚げの大きさで": {
@@ -12673,7 +12672,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-nurse-kubi-a",
-    "created": "2026-11-28",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "長岡市で、マッサージに行っても": {
@@ -12925,7 +12924,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-w40-kubi-a",
-    "created": "2026-11-29",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "長岡市で頭痛に悩んでいるママさん必見": {
@@ -13037,7 +13036,7 @@
   "インスタのタグを増やしても、1枚目は変わりません。": {
     "segment": "I08",
     "hook": "high",
-    "created": "2026-11-29",
+    "created": "2026-12-08",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -13213,7 +13212,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-hoiku-zutsu-a",
-    "created": "2026-11-30",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "眠りの質に悩む人へ。": {
@@ -13266,7 +13265,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-stand-kubi-b",
-    "created": "2026-11-30",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいるスマホをよく見る方へ": {
@@ -13280,7 +13279,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-car-kubi-b",
-    "created": "2026-11-30",
+    "created": "2026-12-08",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいるデスクワークの方へ": {
@@ -15291,6 +15290,104 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "kuchikomi-A",
+    "created": "2026-12-08",
+    "acct": "masa"
+  },
+  "年末の予定を入れる前に、まず休む半日を一つ決めてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 39,
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "子どもの行事の前に、頭痛薬の残りを数えていませんか？": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 68,
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "痛み止めを持ち歩くのが当たり前になっている人へ。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 63,
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいるスマホをよく見る方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-kubi-a-sanjo",
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-zutsu-b-mitsuke",
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "柏崎市で頭痛に悩んでいる50代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-zutsu-a-kashiwazaki",
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "小千谷市で首こりに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-kubi-a-ojiya",
+    "created": "2026-12-08",
+    "acct": "truth"
+  },
+  "低気圧が来る日は、予定を一つ減らしてもいい。": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 47,
+    "created": "2026-12-08",
+    "acct": "nagaoka"
+  },
+  "子どもを抱き上げる前に、まず膝を曲げてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 53,
+    "created": "2026-12-08",
+    "acct": "nagaoka"
+  },
+  "年内に片づけたい体の悩みはありますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 42,
+    "created": "2026-12-08",
+    "acct": "nagaoka"
+  },
+  "初回のお客さんが書きやすい問診票の質問は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "monshin-B",
+    "created": "2026-12-08",
+    "acct": "masa"
+  },
+  "厳しいGoogleの口コミには、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "kuchikomi-kibishii-A",
+    "created": "2026-12-08",
+    "acct": "masa"
+  },
+  "週1回の作業でインスタを止めない予約投稿のやり方は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "yoyaku-toko-b",
+    "created": "2026-12-08",
+    "acct": "masa"
+  },
+  "インスタの名前欄には、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "profile-name-A",
     "created": "2026-12-08",
     "acct": "masa"
   }

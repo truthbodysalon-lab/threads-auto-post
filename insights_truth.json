@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-08 16:08",
+  "updated_at": "2026-12-08 16:19",
   "total_posts": 200,
   "total_likes": 17,
-  "total_views": 17402,
+  "total_views": 17282,
   "total_replies": 317,
   "avg_likes": 0.09,
-  "avg_views": 87.01,
+  "avg_views": 86.41,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.09,
   "top10_by_likes": [
@@ -185,26 +185,26 @@
       "date": "2026-12-04"
     },
     {
-      "text": "長岡市で雪道を運転したあと\n肩がガチガチになる人いませんか？",
+      "text": "小千谷市で頭痛に悩んでいる看護師さん必見\nその頭痛、首と肩から来ているかもしれません。",
       "views": 5,
       "date": "2026-12-08"
     },
     {
-      "text": "小千谷市で頭痛に悩んでいる看護師さん必見\nその頭痛、首と肩から来ているかもしれません。",
-      "views": 5,
+      "text": "長岡市で、どこへ行くにも車という人\n1日に何歩あるいていますか？",
+      "views": 0,
       "date": "2026-12-08"
     }
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 118,
+      "count": 119,
       "avg_likes": 0.07,
-      "avg_views": 81.44
+      "avg_views": 81.66
     },
     "50〜100字": {
-      "count": 74,
-      "avg_likes": 0.09,
-      "avg_views": 95.69
+      "count": 73,
+      "avg_likes": 0.1,
+      "avg_views": 93.88
     },
     "150字以上": {
       "count": 2,

@@ -665,7 +665,7 @@
   "揉んでもすぐ戻ると感じる人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-11-23",
+    "created": "2026-12-09",
     "acct": "nagaoka",
     "variant": 1
   },
@@ -3316,7 +3316,7 @@
   "「考えます」を断りと受け取る院長へ。": {
     "segment": "R04",
     "hook": "high",
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -5744,7 +5744,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 43,
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "『冷たい飲み物を、つい一気に飲んでしまう』という声を、よく聞きます。": {
@@ -6196,7 +6196,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 20,
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "インスタで、AIをどこから使えばいいか分からない院長へ質問です。": {
@@ -6266,7 +6266,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 12,
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "【重い荷物をよく持つ人の習慣5選】": {
@@ -6836,7 +6836,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 74,
-    "created": "2026-11-08"
+    "created": "2026-12-09"
   },
   "同じ投稿は、何度出してもいい。": {
     "segment": "INSTA_EASY",
@@ -7456,7 +7456,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 17,
-    "created": "2026-12-05"
+    "created": "2026-12-09"
   },
   "【ハイライトを、今日1つ作る】": {
     "segment": "PRESENT_CTA",
@@ -8386,7 +8386,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 27,
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "運動を始める前に、まず首をゆっくり回して引っかかりを確かめてみて。": {
@@ -8649,7 +8649,7 @@
   "ストーリーズは、作り込むほど、見られなくなります。": {
     "segment": "I09",
     "hook": "high",
-    "created": "2026-11-20",
+    "created": "2026-12-09",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -8659,7 +8659,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 12,
-    "created": "2026-12-02"
+    "created": "2026-12-09"
   },
   "リールを始めるのに、新しい機材は要りません。": {
     "segment": "WIN_HOOK",
@@ -9994,7 +9994,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 14,
-    "created": "2026-12-02"
+    "created": "2026-12-09"
   },
   "仕事の合間に、首を回したのはいつですか？": {
     "segment": "QUESTION",
@@ -10297,7 +10297,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 7,
-    "created": "2026-11-10"
+    "created": "2026-12-09"
   },
   "結論、リールは、写真3枚でも作れる。": {
     "segment": "INSTA_EASY",
@@ -12077,7 +12077,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nishikigoi",
     "variant": "S11b",
-    "created": "2026-12-08",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "お祝いの赤飯は、小豆の赤？": {
@@ -12273,7 +12273,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "catch_copy",
     "variant": "CC07",
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "masa"
   },
   "ネタ出しに、30分も使わなくていい。": {
@@ -12357,7 +12357,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-w50-kubi-b",
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "新米は、まず塩むすび派？": {
@@ -12378,7 +12378,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ramen",
     "variant": "S02a",
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "週末に寺泊まで魚を買いに行く": {
@@ -12476,14 +12476,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "katsudon",
     "variant": "S03a",
-    "created": "2026-12-08",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "長岡の道の駅で、野菜を": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "michinoeki",
     "variant": "S31a",
-    "created": "2026-12-08",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "「米百俵」の話、子どもの頃に": {
@@ -12728,7 +12728,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-nurse-kata-b",
-    "created": "2026-11-28",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で、朝の車が温まるまでのあいだ": {
@@ -12882,7 +12882,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sake",
     "variant": "S13a",
-    "created": "2026-11-29",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "長岡で、川を見ながら": {
@@ -12959,7 +12959,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-phone-zutsu-b",
-    "created": "2026-11-29",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいる車通勤の方必見": {
@@ -13123,7 +13123,7 @@
   "フォロワーを増やす前に、直す場所があります。": {
     "segment": "I10",
     "hook": "high",
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -13251,14 +13251,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-mama-kata-a",
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいる介護のお仕事の方へ": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-kubi-b-sanjo",
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいる立ち仕事の方へ": {
@@ -13279,14 +13279,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-car-kubi-b",
-    "created": "2026-12-08",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいるデスクワークの方へ": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-desk-kubi-b-mitsuke",
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいる看護師さんへ": {
@@ -15389,6 +15389,105 @@
     "hook": "A",
     "variant": "profile-name-A",
     "created": "2026-12-08",
+    "acct": "masa"
+  },
+  "早起きを頑張る前に、まず寝る時刻を決めてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 50,
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず今日お茶やコーヒーだけで過ごしていないか確かめてみて。": {
+    "segment": "ZUTSUYAKU",
+    "hook": "type",
+    "variant": 67,
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "どこへ行っても数日で元に戻る、と感じている方へ。": {
+    "segment": "T6",
+    "hook": "high",
+    "created": "2026-12-09",
+    "acct": "truth",
+    "variant": null,
+    "hypothesis_id": "SN08_truth"
+  },
+  "柏崎市で首こりに悩んでいる保育士さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-kubi-a-kashiwazaki",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "小千谷市で首こりに悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kubi-b-ojiya",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "長岡市で首こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "target",
+    "variant": "T-w40-kubi-b",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "肩を揉んでもらった翌日、重さは戻っていますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 41,
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "雪晴れのまぶしい日に、目から頭が重くなる人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 38,
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "寝室の電気を消す前に、まず枕の高さに首が楽か確かめてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 45,
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "インスタの投稿時間は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "insight-jikan-a",
+    "created": "2026-12-09",
+    "acct": "masa"
+  },
+  "インスタで新しいお客さんに見てもらいたいなら、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "collab-a",
+    "created": "2026-12-09",
+    "acct": "masa"
+  },
+  "Googleマップの写真は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "map-photo-koushin-A",
+    "created": "2026-12-09",
+    "acct": "masa"
+  },
+  "Googleの口コミへの返信は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "kuchikomi-henshin-A",
+    "created": "2026-12-09",
+    "acct": "masa"
+  },
+  "インスタに使う時間は、": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "A",
+    "variant": "sns-time-A",
+    "created": "2026-12-09",
     "acct": "masa"
   }
 }

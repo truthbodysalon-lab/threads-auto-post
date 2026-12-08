@@ -1,19 +1,19 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-07 11:57",
+  "updated_at": "2026-12-08 16:09",
   "total_posts": 200,
-  "total_likes": 78,
-  "total_views": 26909,
-  "total_replies": 217,
-  "avg_likes": 0.39,
-  "avg_views": 134.54,
-  "recent_7days_count": 71,
-  "recent_7days_avg_likes": 0.52,
+  "total_likes": 75,
+  "total_views": 26941,
+  "total_replies": 248,
+  "avg_likes": 0.38,
+  "avg_views": 134.71,
+  "recent_7days_count": 73,
+  "recent_7days_avg_likes": 0.45,
   "top10_by_likes": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
       "likes": 23,
-      "views": 20965,
+      "views": 20967,
       "replies": 5,
       "date": "2026-12-03"
     },
@@ -55,7 +55,7 @@
     {
       "text": "ストーリーズが毎日続く1日の出し方は、これです。",
       "likes": 1,
-      "views": 706,
+      "views": 707,
       "replies": 4,
       "date": "2026-12-05"
     },
@@ -84,13 +84,13 @@
   "top10_by_views": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
-      "views": 20965,
+      "views": 20967,
       "likes": 23,
       "date": "2026-12-03"
     },
     {
       "text": "ストーリーズが毎日続く1日の出し方は、これです。",
-      "views": 706,
+      "views": 707,
       "likes": 1,
       "date": "2026-12-05"
     },
@@ -145,6 +145,11 @@
   ],
   "worst10_by_views": [
     {
+      "text": "【閉店後のインスタ作業を短くするAIへの頼みごと3選】\n・コメントへの返事の下書き\n・キャプションを短くする直し\n・聞かれた質問から投稿ネタ出し\n\n公式LINE",
+      "views": 1,
+      "date": "2026-12-05"
+    },
+    {
       "text": "ぶっちゃけ、投稿文はゼロから書くより、直す方が速い。\nサロンオーナー向けに、AIに直してもらう頼み方を3本そろえました。\n\n1行目の書き換え。\n文字数を減らす。",
       "views": 1,
       "date": "2026-12-01"
@@ -180,11 +185,6 @@
       "date": "2026-11-20"
     },
     {
-      "text": "ラジオ更新しました。\n#14 地域で選ばれる店は何で一番を取っているか\n\n「うちの店、地域で知られているのかな」\nそう思ったとき、日本一ではなく\nお客さんの生活",
-      "views": 0,
-      "date": "2026-12-06"
-    },
-    {
       "text": "「今年も、カレンダーもらえますか？」\n年末が近づくと、お会計のときにそう聞いてくれるお客さまがいるお店もあると思います。\n\nお店の名前が入ったカレンダーが、1年",
       "views": 0,
       "date": "2026-11-23"
@@ -197,24 +197,24 @@
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 32,
-      "avg_likes": 0.91,
-      "avg_views": 733.84
+      "count": 37,
+      "avg_likes": 0.78,
+      "avg_views": 636.97
     },
     "100〜150字": {
       "count": 47,
       "avg_likes": 0.26,
-      "avg_views": 10.04
-    },
-    "50〜100字": {
-      "count": 47,
-      "avg_likes": 0.19,
-      "avg_views": 22.51
+      "avg_views": 9.36
     },
     "150字以上": {
-      "count": 74,
-      "avg_likes": 0.38,
-      "avg_views": 25.62
+      "count": 67,
+      "avg_likes": 0.39,
+      "avg_views": 26.55
+    },
+    "50〜100字": {
+      "count": 49,
+      "avg_likes": 0.16,
+      "avg_views": 23.55
     }
   }
 }

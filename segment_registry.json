@@ -276,7 +276,7 @@
   "在宅勤務で肩こりが悪化した人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-11-16",
+    "created": "2026-12-10",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z01_truth"
@@ -423,7 +423,7 @@
   "1日中パソコンに向かう人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-11-16",
+    "created": "2026-12-10",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z22_nagaoka"
@@ -2348,7 +2348,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 28,
-    "created": "2026-11-16",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "【首こりの人がやめること6選】": {
@@ -2979,7 +2979,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 21,
-    "created": "2026-12-01",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "インスタで、見られないのはアルゴリズムのせいだと思っている院長へ質問です。": {
@@ -3196,7 +3196,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 14,
-    "created": "2026-11-21",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "【こめかみが痛い日の過ごし方6選】": {
@@ -3742,7 +3742,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 16,
-    "created": "2026-12-02",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "【肩こりを遠ざける朝の習慣6選】": {
@@ -3823,7 +3823,7 @@
   "都度払いのお客様が、そのまま離れる院長へ。": {
     "segment": "R05",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6548,7 +6548,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 71,
-    "created": "2026-11-14"
+    "created": "2026-12-10"
   },
   "リールは新しい人に、ストーリーズは知っている人に。": {
     "segment": "INSTA_EASY",
@@ -6884,7 +6884,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 19,
-    "created": "2026-11-09"
+    "created": "2026-12-10"
   },
   "見る数字は、2つだけ。": {
     "segment": "INSTA_EASY",
@@ -7520,7 +7520,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 5,
-    "created": "2026-12-03"
+    "created": "2026-12-10"
   },
   "ネタが尽きたのは、あなたが飽きたから。": {
     "segment": "HAKASE",
@@ -8169,7 +8169,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 8,
-    "created": "2026-12-03"
+    "created": "2026-12-10"
   },
   "フォロワーが増えない店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -8181,7 +8181,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 9,
-    "created": "2026-12-03"
+    "created": "2026-12-10"
   },
   "インスタを続けるのに、新しいネタは要りません。": {
     "segment": "WIN_HOOK",
@@ -8950,7 +8950,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 22,
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず肩の力を抜いて息を長く吐いてみて。": {
@@ -9854,7 +9854,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 38,
-    "created": "2026-11-27",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今日どれだけ水を飲んだか思い出してみて。": {
@@ -10363,7 +10363,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 4,
-    "created": "2026-11-09"
+    "created": "2026-12-10"
   },
   "Googleマップ対策を、今日から始めたい方へ。": {
     "segment": "PRESENT_CTA",
@@ -12077,7 +12077,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nishikigoi",
     "variant": "S11b",
-    "created": "2026-12-09",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "お祝いの赤飯は、小豆の赤？": {
@@ -12140,7 +12140,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-kaigo-kata-a",
-    "created": "2026-12-09",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "長岡市で、寒い朝の洗い物のとき": {
@@ -12224,7 +12224,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ekimae",
     "variant": "S12b",
-    "created": "2026-12-08",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "長岡の人って、油揚げの大きさで": {
@@ -12504,7 +12504,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "douga_koukoku",
     "variant": "DK07",
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "masa"
   },
   "小千谷市で首こりに悩んでいる保育士さん必見": {
@@ -12798,7 +12798,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aburage",
     "variant": "S01a",
-    "created": "2026-12-06",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "見附市で頭痛に悩んでいる40代の女性必見": {
@@ -12875,7 +12875,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kuruma",
     "variant": "S09b",
-    "created": "2026-12-07",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "長岡は酒蔵が多いまち。": {
@@ -12896,7 +12896,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nagaokakyo",
     "variant": "S30a",
-    "created": "2026-12-08",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "長岡駅から、アオーレまでの道": {
@@ -12931,7 +12931,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-mama-zutsu-a",
-    "created": "2026-11-29",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "長岡市で肩こりに悩んでいる保育士さん必見": {
@@ -13132,7 +13132,7 @@
   "役立つインスタ投稿は、それだけでは予約になりません。": {
     "segment": "I11",
     "hook": "high",
-    "created": "2026-11-30",
+    "created": "2026-12-10",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -13244,7 +13244,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-hoiku-kata-b",
-    "created": "2026-11-30",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "長岡市で肩こりに悩んでいるママさん必見": {
@@ -13519,7 +13519,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-desk-kata-a",
-    "created": "2026-12-01",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "長岡市の冬、お風呂上がりの脱衣所で": {
@@ -13533,7 +13533,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-zutsu-b-mitsuke",
-    "created": "2026-12-06",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず奥歯が当たっていないか確かめてみて。": {
@@ -13598,7 +13598,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-kubi-a-sanjo",
-    "created": "2026-12-01",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "長岡市の消雪パイプの季節": {
@@ -13633,7 +13633,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-phone-zutsu-a",
-    "created": "2026-12-09",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "長岡市で、雪の予報が出る前の日": {
@@ -15572,6 +15572,48 @@
     "hook": "adapt",
     "variant": "hero",
     "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "首をぐるぐる回す前に、まず肩をすとんと落としてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 55,
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "柏崎市で肩こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kata-b-kashiwazaki",
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいる50代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-zutsu-b-ojiya",
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "イライラを飲み込む前に、まず肩の高さを確かめてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 54,
+    "created": "2026-12-10",
+    "acct": "nagaoka"
+  },
+  "冷え込む夜に、肩を丸めて寝る人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 39,
+    "created": "2026-12-10",
+    "acct": "nagaoka"
+  },
+  "夕飯の味噌汁、具は何を入れる派ですか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 38,
+    "created": "2026-12-10",
     "acct": "nagaoka"
   }
 }

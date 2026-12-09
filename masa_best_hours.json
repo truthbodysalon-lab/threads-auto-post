@@ -1,68 +1,68 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-09 10:55",
+  "updated_at": "2026-12-09 14:54",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
   "posts_counted": 200,
   "min_posts_per_hour": 5,
   "best_hours": [
     "10時台",
-    "17時台",
-    "21時台"
+    "19時台",
+    "17時台"
   ],
   "weak_hours": [
-    "19時台",
+    "14時台",
     "08時台",
     "07時台"
   ],
   "hours": {
     "06": {
-      "posts": 16,
-      "avg_views": 22.2,
-      "median_views": 16.0
+      "posts": 17,
+      "avg_views": 22.7,
+      "median_views": 19
     },
     "07": {
-      "posts": 15,
-      "avg_views": 5.8,
+      "posts": 13,
+      "avg_views": 6.3,
       "median_views": 4
     },
     "08": {
-      "posts": 15,
-      "avg_views": 12.6,
-      "median_views": 9
+      "posts": 16,
+      "avg_views": 12.1,
+      "median_views": 7.0
     },
     "09": {
       "posts": 3,
-      "avg_views": 6.7,
-      "median_views": 7
+      "avg_views": 8.0,
+      "median_views": 9
     },
     "10": {
-      "posts": 17,
-      "avg_views": 1278.1,
-      "median_views": 15
+      "posts": 18,
+      "avg_views": 1214.8,
+      "median_views": 17.0
     },
     "11": {
-      "posts": 2,
-      "avg_views": 7.5,
-      "median_views": 7.5
+      "posts": 1,
+      "avg_views": 5.0,
+      "median_views": 5
     },
     "12": {
       "posts": 18,
-      "avg_views": 30.3,
-      "median_views": 9.0
+      "avg_views": 28.9,
+      "median_views": 8.5
     },
     "14": {
       "posts": 21,
-      "avg_views": 19.4,
-      "median_views": 10
+      "avg_views": 17.9,
+      "median_views": 9
     },
     "16": {
       "posts": 20,
-      "avg_views": 28.0,
+      "avg_views": 27.9,
       "median_views": 7.5
     },
     "17": {
       "posts": 17,
-      "avg_views": 84.3,
+      "avg_views": 84.2,
       "median_views": 12
     },
     "18": {
@@ -72,18 +72,18 @@
     },
     "19": {
       "posts": 17,
-      "avg_views": 15.6,
+      "avg_views": 109.7,
       "median_views": 11
     },
     "20": {
       "posts": 18,
-      "avg_views": 29.4,
-      "median_views": 10.5
+      "avg_views": 29.8,
+      "median_views": 11.0
     },
     "21": {
       "posts": 14,
-      "avg_views": 44.6,
-      "median_views": 13.0
+      "avg_views": 44.9,
+      "median_views": 14.0
     },
     "22": {
       "posts": 6,

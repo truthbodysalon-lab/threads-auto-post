@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """頭痛Threads(@truth_nagaoka_zutsuu) の締め（CTA）の試し分けを、閲覧数で比べる（2026-11-26 masa指示「→他のCTAで試して」）。
 
-log_zutsu_posted.jsonl の cta_id（L1〜L4=公式LINEの『診断』案内の言い方・F1/F2=フォロー・S1=保存・空=締めなし）ごとに、
+log_zutsu_posted.jsonl の cta_id（P1〜P4=プロフィールのリンク（頭痛診断チェックLP）の案内・2026-12-09〜／旧L1〜L4=公式LINEの『診断』案内の言い方・F1/F2=フォロー・S1=保存・空=締めなし）ごとに、
 直近14日の投稿の閲覧数（Threads API の views）を集め、zutsu_cta_report.json に平均・中央値・本数を書く。
 起動: zutsu_threads.yml の 23:15 枠の最後（1日1回）。手で: python3 zutsu_cta_report.py
 外部通信は Threads API の読み取りだけ（timeout付き・失敗した投稿は数えない）。投稿・削除はしない。

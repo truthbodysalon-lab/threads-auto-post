@@ -61,19 +61,23 @@ MAX_ATTEMPTS = 5          # 2026-11-10 ありきたりな言い回しの検品�
 LLM_FIRST_MODEL = "gemini-3.6-flash"
 
 # 頭痛LINE(@561yryuk)の「診断」は自動応答(id 4 頭痛タイプ診断)が返す案内済みの言葉。自由文の相談には誘導しない(自由文は手動返信のため)
-CTA_TEXT = "自分の頭痛のタイプが気になる方は、公式LINE（@561yryuk）で『診断』と送ってください"
-LINE_CTA_VARIANTS = {   # 公式LINEの『診断』案内の言い方（2026-11-26〜 試し分け。どれも『診断』の自動応答＝頭痛タイプ診断へ）
-    "L1": CTA_TEXT,
-    "L2": "頭痛のタイプを知りたい方は、公式LINE（@561yryuk）に『診断』とだけ送ってください",
-    "L3": "公式LINE（@561yryuk）で『診断』と送ると、頭痛のタイプ診断が返ってきます",
-    "L4": "『診断』の2文字を、公式LINE（@561yryuk）に送ってください",
+# 2026-12-09 masa指示「案内はLINE誘導じゃなくてまずLPで https://s8z75.hp.peraichi.com これを見せて公式LINEに繋げる形でやる」:
+# 締めの案内は公式LINEの『診断』ではなく、プロフィールのリンク（頭痛診断チェックのLP＝s8z75。LPのボタンから公式LINEへ）に誘う。
+# 本文にURLは書かない（Threadsのルール）。旧 L1〜L4（公式LINE『診断』）は使わない。変数名 LINE_CTA_VARIANTS は互換のため残す
+CTA_TEXT = "自分の頭痛のタイプが気になる方は、プロフィールのリンクから頭痛診断チェックをどうぞ"
+LINE_CTA_VARIANTS = {   # 案内の言い方（2026-12-09〜 試し分け。どれもプロフィールのリンク＝頭痛診断チェックLPへ）
+    "P1": CTA_TEXT,
+    "P2": "頭痛のタイプを知りたい方は、プロフィールのリンクの頭痛診断チェックを見てください",
+    "P3": "プロフィールのリンクから、自分の頭痛のタイプがわかるチェックが見られます",
+    "P4": "何年も続く頭痛と本気で向き合いたい方は、プロフィールのリンクからどうぞ",
 }
 OTHER_CTA_VARIANTS = {   # LINE以外の締め（2026-11-26〜 試し分け）
     "F1": "長岡の天気と頭痛の話を、毎日書いています。フォローしておくと流れてきます",
     "F2": "頭が重くなりやすい季節の話も続けます。気になる方はフォローを",
     "S1": "頭が重い日に見返せるように、保存しておいてください",
 }
-CTA_MARK = "@561yryuk"
+CTA_MARK = "プロフィールのリンク"
+CTA_MARKS = ("プロフィールのリンク", "@561yryuk")   # 旧案内（公式LINE）も当日の本数に数える
 # 頭痛を扱う投稿(中くらい・長文)に必ず入れる1行（ig-autopost-cloud guides/headache_facts.md #23）
 SAFETY_LINE = "※突然の激しい頭痛や手足のしびれがある場合は、先に医療機関へ。"
 # 2026-11-10 masa指示「※で同じ文章を毎回上げすぎ」: ※の1行は毎回ではなく、頭痛のタイプを扱う投稿に1日1本まで。
@@ -432,11 +436,11 @@ def cta_status(recent: list[dict], now: datetime) -> tuple[bool, str]:
     n = 0
     for p in rs:
         t = parse_ts(p.get("timestamp", ""))
-        if t and t.strftime("%Y-%m-%d") == today and CTA_MARK in (p.get("text") or ""):
+        if t and t.strftime("%Y-%m-%d") == today and any(m in (p.get("text") or "") for m in CTA_MARKS):
             n += 1
     if n >= CTA_DAILY_MAX:
         return False, f"本日すでに案内つき{n}本(上限{CTA_DAILY_MAX})"
-    if rs and CTA_MARK in (rs[0].get("text") or ""):
+    if rs and any(m in (rs[0].get("text") or "") for m in CTA_MARKS):
         return False, "直前の投稿が案内つき(連続禁止)"
     return True, f"本日の案内つき{n}本"
 
@@ -663,8 +667,11 @@ def inspect_text(text: str, has_cta: bool) -> list[str]:
         elif not any(text.rstrip().endswith(c) for c in used):
             errs.append("案内文が最後の一文になっていない")
     else:
-        if "561yryuk" in t or "公式LINE" in t:
-            errs.append("案内フラグなしなのにLINE案内が入っている")
+        if "プロフィールのリンク" in t or "プロフのリンク" in t:
+            errs.append("案内フラグなしなのにプロフィールの案内が入っている")
+    # 2026-12-09〜 公式LINEへは直接誘わない（LPを見せてからLINEへ）
+    if "561yryuk" in body or "公式LINE" in body:
+        errs.append("公式LINEへ直接誘っている（案内はプロフィールのリンク＝頭痛診断チェックLPへ）")
     return errs
 
 
@@ -725,9 +732,9 @@ def build_prompts(fmt: str, typ: str, slot: str, allow_cta: bool, recent_texts: 
     )
     avoid = "\n".join(f"- {t.strip()[:80].replace(chr(10), ' ')}" for t in recent_texts[:20]) or "(なし)"
     cta_line = (
-        f"公式LINE案内は付けても付けなくてもよい。付ける場合は本文の最後の一文を次の固定文にし、has_ctaをtrueにする（言い方はプログラムが差し替える）: {CTA_TEXT}"
-        if allow_cta else "公式LINE案内は今回は入れない(has_ctaはfalse。@561yryuk や「公式LINE」の語を本文に書かない)。"
-    ) + "フォローや保存のお願いは書かない（必要ならプログラムが最後に付ける）。"
+        f"プロフィールのリンク（頭痛診断チェック）への案内は付けても付けなくてもよい。付ける場合は本文の最後の一文を次の固定文にし、has_ctaをtrueにする（言い方はプログラムが差し替える）: {CTA_TEXT}"
+        if allow_cta else "プロフィールのリンクへの案内は今回は入れない(has_ctaはfalse。「プロフィールのリンク」の語を本文に書かない)。"
+    ) + "公式LINE・@561yryuk・『診断』と送って、は本文に書かない（LINEへはLPから案内する）。" + "フォローや保存のお願いは書かない（必要ならプログラムが最後に付ける）。"
     user = (
         f"投稿枠: {slot} (JST)\n型: {typ}\n" + (f"テーマ: {theme}（このテーマの事実だけを使う）\n" if theme else "")
         + f"長さ: {FORMATS[fmt]}\n{cta_line}\n\n"
@@ -807,7 +814,7 @@ def parse_generated(raw: str | None) -> dict | None:
     return out
 
 
-_CTA_MARKERS = ("公式LINE", "561yryuk", "『診断』と送", "「診断」と送")
+_CTA_MARKERS = ("公式LINE", "561yryuk", "『診断』と送", "「診断」と送", "プロフィールのリンク", "プロフのリンク")
 
 
 def attach_fixed_cta(text: str, cta: str = CTA_TEXT) -> str:

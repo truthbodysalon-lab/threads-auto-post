@@ -120,7 +120,8 @@ class TestInspector(unittest.TestCase):
 
     def test_cta_keyword_is_live_auto_reply(self):
         # 『診断』は頭痛LINEの自動応答(頭痛タイプ診断)の言葉。自由文の相談へ誘導しない
-        self.assertIn("『診断』", D.CTA_TEXT); self.assertNotIn("相談", D.CTA_TEXT)
+        # 2026-12-09〜 案内はプロフィールのリンク（頭痛診断チェックLP）。LINEの『診断』へは直接誘わない
+        self.assertIn("プロフィールのリンク", D.CTA_TEXT); self.assertNotIn("相談", D.CTA_TEXT); self.assertNotIn("561yryuk", D.CTA_TEXT)
 
     def test_empty(self):
         self.ng("")
@@ -640,11 +641,12 @@ class TestRules20261126(Base):
 
     def test_line_cta_variant_least_used(self):
         now = NOW
-        entries = [{"ts": (now - timedelta(days=1)).isoformat(), "cta_id": k} for k in ("L1", "L2", "L3")]
-        self.assertEqual(D.choose_cta_variant("line", entries, now, random.Random(0)), "L4")
+        entries = [{"ts": (now - timedelta(days=1)).isoformat(), "cta_id": k} for k in ("P1", "P2", "P3")]
+        self.assertEqual(D.choose_cta_variant("line", entries, now, random.Random(0)), "P4")
         for v in D.LINE_CTA_VARIANTS.values():
-            self.assertIn("@561yryuk", v); self.assertIn("『診断』", v)
-            self.assertNotIn("相談", v)   # 自由文の相談には誘わない
+            # 2026-12-09〜 案内はプロフィールのリンク（頭痛診断チェックLP）。公式LINEへは直接誘わない
+            self.assertIn("プロフィールのリンク", v); self.assertNotIn("561yryuk", v); self.assertNotIn("公式LINE", v)
+            self.assertNotIn("相談", v)
             self.assertEqual(D.inspect_text("頭痛のタイプ、気になりますね。\n" + v, True), [])
 
     def test_other_cta_attached_and_logged(self):
@@ -669,6 +671,17 @@ class TestRules20261126(Base):
             self.assertIn(th, D.LOCAL_THEMES)
         self.assertTrue(any("長岡駅から車で5分" in x for x in D.LOCAL_THEMES))
         self.assertTrue(any("見附" in x for x in D.LOCAL_THEMES))
+
+
+class TestLpCta20261209(unittest.TestCase):
+    def test_direct_line_is_ng(self):
+        errs = D.inspect_text("頭痛のタイプ、気になりますね。\n公式LINE（@561yryuk）で『診断』と送ってください", False)
+        self.assertTrue(any("公式LINE" in e for e in errs))
+
+    def test_profile_mark_counts(self):
+        rs = [post(10, "x " + D.CTA_TEXT), post(100)]
+        ok, _ = D.cta_status(rs, NOW)
+        self.assertFalse(ok)
 
 
 if __name__ == "__main__":
@@ -734,3 +747,4 @@ class TestImagePosts20261111(Base):
         out = render(self.FIG, Path(self.tmp.name) / "f.png")
         from PIL import Image
         self.assertEqual(Image.open(out).size, (1080, 1350))
+

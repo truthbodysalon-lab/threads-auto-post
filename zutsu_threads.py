@@ -87,6 +87,47 @@ SAFETY_LINES = [
 # 2026-11-26 masa指示「頭痛の種類や対処法などの情報も追加で伝えて」で情報の型を2つ足した（ツリーの投稿はこの2つを多めに使う）
 INFO_TYPES = ["頭痛の種類と見分け方の情報", "頭痛が出たときの対処法の情報"]
 TYPES = ["悩みの言い当て", "よくある勘違いをほどく", "今日からできる小さなコツ", "自分の頭痛のタイプを知る手がかり", "院での見方の紹介"] + INFO_TYPES
+# 2026-12-09 masa指示「truth_nagaokaやtruth_body_salonより高単価の顧客を狙う」＋頭痛の深い悩み（承認欲求・自己実現）の反映。
+# 気持ちの型を足し、割合をプログラムで決める（代弁 約3割・取り戻す毎日 約2.5割・向き合い方 約1割・残り約3.5割は従来の型）
+EMOTION_TYPE_WEIGHTS = {
+    "言えない気持ちの代弁": 0.30,
+    "頭痛が減ったら取り戻せる毎日": 0.25,
+    "本気で頭痛と向き合う人へ": 0.10,
+}
+
+
+EMOTION_THEMES = {
+    "言えない気持ちの代弁": [
+        "休むたびに迷惑をかけていると自分を責める気持ち（事実26）",
+        "「頭痛くらいで」「甘え」と思われるのが怖くて我慢する気持ち（事実27・33）",
+        "頭痛の日に家族や周りにきつく当たって後悔する気持ち（事実28）",
+        "家事や育児がちゃんとできない自分を責める気持ち（事実29）",
+        "頭痛が当たり前になり、どうせ変わらないと諦めかけている気持ち（事実30）",
+        "出かける前にまた痛くなったらと不安になる気持ち（事実32・13）",
+    ],
+    "頭痛が減ったら取り戻せる毎日": [
+        "子どもと全力で遊ぶ週末（事実31）",
+        "旅行や友人との外出を予定どおり楽しむこと（事実31・32）",
+        "続けてきた趣味をまた楽しむこと（事実31）",
+        "仕事で本来の力を出すこと（事実31・27）",
+    ],
+    "本気で頭痛と向き合う人へ": [
+        "1回で終わらせるより、原因を見つけて通いながら整えていく考え方（事実34・3・8）",
+        "何年も続く頭痛ほど、姿勢や動きのクセ・暮らし方まで一緒に見直す（事実35・7）",
+    ],
+}
+
+
+def pick_type(rng: random.Random, base: list[str] | None = None) -> str:
+    """気持ちの型を割合どおりに混ぜて1つ選ぶ。base は従来の型の候補（既定は TYPES）"""
+    base = base or TYPES
+    r = rng.random()
+    acc = 0.0
+    for t, w in EMOTION_TYPE_WEIGHTS.items():
+        acc += w
+        if r < acc:
+            return t
+    return rng.choice(base)
 # テーマは事実ファイル(zutsu_threads_facts.md)の項目に対応させ、同じ日に同じテーマを2回使わない。
 # 2026-11-05 試し生成で5枠すべてが「雨の前に頭が重い」になったため追加
 THEMES = [
@@ -480,7 +521,7 @@ def classify_format(text: str) -> str:  # ツリーの親は短文として数�
 def choose_format_and_type(recent: list[dict], slot: str, rng: random.Random) -> tuple[str, str]:
     """短文と中くらいを半々・同形式3連続禁止。地域の情報の枠は中身を入れるため中くらい寄り、夜は短文寄り"""
     if slot in IMAGE_SLOTS:
-        return "image", rng.choice(TYPES)
+        return "image", pick_type(rng)
     # 2026-11-26: 短文4割・中くらい3割・ツリー3割（長くなる話はツリーへ）
     w = {"short": 0.40, "medium": 0.30, "tree": 0.30}
     if slot in LOCAL_SLOTS:
@@ -494,7 +535,8 @@ def choose_format_and_type(recent: list[dict], slot: str, rng: random.Random) ->
             w = {"short": 0.5, "medium": 0.5}
     fmts, ws = zip(*w.items())
     fmt = rng.choices(fmts, weights=ws)[0]
-    typ = rng.choice(INFO_TYPES) if (fmt == "tree" and rng.random() < 0.7) else rng.choice(TYPES)
+    # ツリーは情報の型を多め（2026-11-26）。2026-12-09 気持ちの型を入れるため 0.7→0.4
+    typ = rng.choice(INFO_TYPES) if (fmt == "tree" and rng.random() < 0.4) else pick_type(rng)
     return fmt, typ
 
 
@@ -628,9 +670,17 @@ def inspect_text(text: str, has_cta: bool) -> list[str]:
 
 # ── 生成 ──────────────────────────────────────────
 
-def choose_theme(entries: list[dict], now: datetime, rng: random.Random, slot: str | None = None) -> str:
+def choose_theme(entries: list[dict], now: datetime, rng: random.Random, slot: str | None = None,
+                 typ: str | None = None) -> str:
     """今日まだ使っていないテーマを選ぶ(自分のログの theme で判定)。全部使っていたら全体から選ぶ。
-    地域の情報の枠(LOCAL_SLOT)は長岡のテーマから選ぶ。急な頭痛の相談先は直近7日に出していれば選ばない"""
+    地域の情報の枠(LOCAL_SLOT)は長岡のテーマから選ぶ。急な頭痛の相談先は直近7日に出していれば選ばない。
+    2026-12-09: 気持ちの型（EMOTION_TYPE_WEIGHTS）は気持ちのテーマ（事実26〜35）から選ぶ"""
+    if typ in EMOTION_THEMES and slot not in LOCAL_SLOTS:
+        pool = EMOTION_THEMES[typ]
+        used2 = {e.get("theme") for e in entries
+                 if (parse_ts(e.get("ts") or "") or now) > now - timedelta(days=2)}
+        rest = [t for t in pool if t not in used2]
+        return rng.choice(rest or pool)
     used = {e.get("theme") for e in today_entries(entries, now)}
     # 2026-11-10: 枕・首の話が3日続いたため、直近2日に使ったテーマもなるべく避ける
     since2 = now - timedelta(days=2)
@@ -937,7 +987,7 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
     log(f"枠{slot} / 案内: {'可' if allow_cta else '不可'}({cta_reason}{'' if slot in CTA_SLOTS else '・この枠は案内なし'})")
 
     fmt, typ = choose_format_and_type(recent, slot, rng)
-    theme = choose_theme(entries, now, rng, slot)
+    theme = choose_theme(entries, now, rng, slot, typ)
     rs = sorted_recent(recent)
     recent_texts = [p.get("text") or "" for p in rs if p.get("text")]
     safety = safety_line_for(fmt if fmt != "tree" else "medium", theme, recent, now)

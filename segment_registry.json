@@ -74,7 +74,7 @@
   "何をしても一時的にしか変わらない人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z20_nagaoka"
@@ -731,7 +731,7 @@
   "他院に通っても改善しない人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-11-23",
+    "created": "2026-12-09",
     "acct": "truth",
     "variant": 1
   },
@@ -2422,7 +2422,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 5,
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "座り仕事で肩が重い人へ。": {
@@ -5632,7 +5632,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 23,
-    "created": "2026-12-02",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "【スマホで頭痛を呼ばないNG行動6選】": {
@@ -5983,7 +5983,7 @@
   "提案が苦手で、話しすぎてしまう院長へ。": {
     "segment": "R04",
     "hook": "high",
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6098,7 +6098,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 10,
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "インスタで、AIは難しい、丸投げは気持ち悪いと思っている院長へ質問です。": {
@@ -6950,7 +6950,7 @@
   "ストーリーズは、1枚で全部言わない。": {
     "segment": "I09",
     "hook": "high",
-    "created": "2026-11-29",
+    "created": "2026-12-09",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -7539,7 +7539,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 4,
-    "created": "2026-12-08"
+    "created": "2026-12-09"
   },
   "良い投稿の前に、プロフィールを直す。": {
     "segment": "HAKASE",
@@ -8351,7 +8351,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 9,
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "頭痛薬の回数をメモしている人は、一歩先に進んでいます。": {
@@ -9721,7 +9721,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 33,
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "帰宅したら、上着を脱ぐ前に、まず首を回してみて。": {
@@ -10343,7 +10343,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 5,
-    "created": "2026-11-10"
+    "created": "2026-12-09"
   },
   "いいねの数は、気にしない。": {
     "segment": "INSTA_EASY",
@@ -11908,7 +11908,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-mama-kubi-a",
-    "created": "2026-11-26",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいる50代の女性必見": {
@@ -11950,7 +11950,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "teradomari",
     "variant": "S06a",
-    "created": "2026-11-30",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "ル レクチエ、贈る派ですか？": {
@@ -12140,7 +12140,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-kaigo-kata-a",
-    "created": "2026-11-27",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で、寒い朝の洗い物のとき": {
@@ -12392,7 +12392,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hiroi",
     "variant": "S32b",
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "長岡市で首こりに悩んでいる50代の女性必見": {
@@ -12490,7 +12490,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kome100",
     "variant": "S07a",
-    "created": "2026-12-07",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "山古志は錦鯉の発祥の地と言われています。": {
@@ -12672,7 +12672,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-nurse-kubi-a",
-    "created": "2026-12-08",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で、マッサージに行っても": {
@@ -12770,7 +12770,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sekihan",
     "variant": "S05a",
-    "created": "2026-12-08",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "柿の種は長岡生まれと言われています。": {
@@ -12938,7 +12938,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-hoiku-kata-a",
-    "created": "2026-11-29",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で肩こりに悩んでいる50代の女性必見": {
@@ -13447,7 +13447,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "noppe",
     "variant": "S24a",
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "nagaoka"
   },
   "インスタのリンクは、多いほど迷われます。": {
@@ -13633,7 +13633,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-phone-zutsu-a",
-    "created": "2026-12-01",
+    "created": "2026-12-09",
     "acct": "truth"
   },
   "長岡市で、雪の予報が出る前の日": {
@@ -15489,5 +15489,89 @@
     "variant": "sns-time-A",
     "created": "2026-12-09",
     "acct": "masa"
+  },
+  "朝の支度を急ぐ前に、まず一度だけ息を吐ききってみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 45,
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kubi-a-kashiwazaki",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいる50代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-kata-b-ojiya",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "見附市で肩こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kata-a-mitsuke",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kubi-a-sanjo",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "「子どもを追いかけるのが、つらくなってきた」": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "【気圧が下がる前日にやっておく習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-09",
+    "acct": "truth"
+  },
+  "雪が雨に変わる日に、こめかみが重い人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 36,
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "年末の片づけをする前に、まず踏み台の場所を決めてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 52,
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "子どもの話を、肩に力を入れたまま聞いていませんか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 35,
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "冬の雷が鳴る夜に、頭が重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-09",
+    "acct": "nagaoka"
+  },
+  "「夕方になると、家族に余裕がなくなってしまう」": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-09",
+    "acct": "nagaoka"
   }
 }

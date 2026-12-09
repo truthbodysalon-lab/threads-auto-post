@@ -1,26 +1,26 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-09 14:52",
+  "updated_at": "2026-12-09 15:11",
   "total_posts": 200,
   "total_likes": 17,
-  "total_views": 18295,
+  "total_views": 18497,
   "total_replies": 317,
   "avg_likes": 0.09,
-  "avg_views": 91.47,
+  "avg_views": 92.48,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.09,
   "top10_by_likes": [
     {
       "text": "子どもと遊んでいる途中で、頭痛薬を探していませんか？\n頭痛の原因は、痛む場所ではなく首や肩の負担にあることがあります。",
       "likes": 1,
-      "views": 12,
+      "views": 192,
       "replies": 2,
       "date": "2026-12-09"
     },
     {
       "text": "長岡市で首こりに悩んでいる車通勤の方へ\n首こりは、回すより位置を戻すのが先です。",
       "likes": 1,
-      "views": 25,
+      "views": 29,
       "replies": 2,
       "date": "2026-12-09"
     },
@@ -84,7 +84,7 @@
   "top10_by_views": [
     {
       "text": "頭痛薬を飲む前に、まず今日お茶やコーヒーだけで過ごしていないか確かめてみて。",
-      "views": 1080,
+      "views": 1092,
       "likes": 0,
       "date": "2026-12-09"
     },
@@ -126,7 +126,7 @@
     },
     {
       "text": "頭痛薬の箱を開ける前に、まず奥歯が噛み合っていないか確かめてみて。\n気づかないうちに食いしばっていると、こめかみから頭にかけて重くなることがあります。",
-      "views": 276,
+      "views": 278,
       "likes": 0,
       "date": "2026-12-09"
     },
@@ -199,12 +199,12 @@
     "〜50字": {
       "count": 116,
       "avg_likes": 0.06,
-      "avg_views": 85.33
+      "avg_views": 85.49
     },
     "50〜100字": {
       "count": 77,
       "avg_likes": 0.1,
-      "avg_views": 99.95
+      "avg_views": 102.32
     },
     "150字以上": {
       "count": 2,

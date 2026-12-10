@@ -2344,8 +2344,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 7.941,
-        "updated": "2026-12-07"
+        "index": 6.207,
+        "updated": "2026-12-10"
       }
     },
     {
@@ -2372,8 +2372,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 1.765,
-        "updated": "2026-12-07"
+        "index": 1.379,
+        "updated": "2026-12-10"
       }
     },
     {
@@ -2854,8 +2854,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 0.163,
-        "updated": "2026-09-27"
+        "index": 5.408,
+        "updated": "2026-12-10"
       }
     },
     {
@@ -5032,7 +5032,7 @@
       "last_result": {
         "n": 1,
         "index": 4.6,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       },
       "evidence": "会計時の次回の話を客に任せてしまう(根拠5件・中)。出典: CNS / G0326/HYP P023 / G0501/HYP P020 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5240,7 +5240,7 @@
       "last_result": {
         "n": 1,
         "index": 0.5,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       },
       "evidence": "縛り・まとめ払いを嫌がる人への出し方が分からない(根拠4件・中)。出典: CNS / HYP ST61 / HYP ST63 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5344,7 +5344,7 @@
       "last_result": {
         "n": 1,
         "index": 5.1,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       },
       "evidence": "2回目以降で来なくなる・途中で離脱する(根拠5件・中)。出典: B2212(受講生の悩み) / G0403 / G0501 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5552,7 +5552,7 @@
       "last_result": {
         "n": 1,
         "index": 0.7,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       },
       "evidence": "リピート率・次回予約率の見方が分からない(根拠4件・強)。出典: G0326 / HYP P010/VM323 / HYP P026 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -6293,7 +6293,7 @@
       "hypothesis": "ネタが出ない層は、お客様の質問をメモする手順に反応する",
       "pain_ids": [],
       "evidence": "自アカ上位（たった3つだけ型）・講義TOP2（悩み×解決策）",
-      "status": "untested",
+      "status": "testing",
       "source": "weekly_scan",
       "posts": [
         {
@@ -6304,7 +6304,12 @@
           "hook": "high",
           "text": "投稿ネタは、考える時間を増やしても増えません。\n店主さんの毎日の会話の中にあります。\n\n・聞かれた質問\n・驚かれた説明\n・断った理由\n\n3つメモすれば、3本になります。\n[COMMENT]\n① 今日の会話から質問を1つメモする\n② 答えた言葉をキャプションの1行目に置く\n③ 手元の写真を足して投稿する\n\n今日は、質問を1つだけ残してください。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 0.6,
+        "updated": "2026-12-10"
+      }
     },
     {
       "id": "IP81",
@@ -6392,7 +6397,7 @@
       "last_result": {
         "n": 1,
         "index": 0.2,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -6418,7 +6423,7 @@
       "last_result": {
         "n": 1,
         "index": 7.8,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -6444,7 +6449,7 @@
       "last_result": {
         "n": 2,
         "index": 1.8,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -6470,7 +6475,7 @@
       "last_result": {
         "n": 1,
         "index": 2.2,
-        "updated": "2026-12-07"
+        "updated": "2026-12-10"
       }
     },
     {
@@ -6537,8 +6542,8 @@
       ],
       "last_result": {
         "n": 2,
-        "index": 4.897,
-        "updated": "2026-12-07"
+        "index": 3.828,
+        "updated": "2026-12-10"
       }
     },
     {
@@ -6581,7 +6586,12 @@
           "hook": "high",
           "text": "どこへ行っても数日で元に戻る、と感じている方へ。\n\n・何日目に戻ったか\n・その日に座っていた時間\n・寝る前の姿勢\n\n3つ書いておくと、相談するときに原因を探しやすくなります。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 0.299,
+        "updated": "2026-12-10"
+      }
     },
     {
       "id": "SN09_nagaoka",
@@ -6602,7 +6612,12 @@
           "hook": "high",
           "text": "預け先がなくて、自分の体は後回しのママへ。\n\n・お子さま連れで来院できます\n・完全予約制の個室です\n・院長と女性整体師の兄妹で運営しています\n\n肩や首の重さを、一人で抱えなくて大丈夫です。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 0.986,
+        "updated": "2026-12-10"
+      }
     },
     {
       "id": "IP90",

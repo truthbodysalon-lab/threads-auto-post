@@ -6256,7 +6256,7 @@
   "最初から大きなコースを出してしまう院長へ。": {
     "segment": "R05",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -7111,7 +7111,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 9,
-    "created": "2026-12-06"
+    "created": "2026-12-10"
   },
   "【今日のストーリーズ、4枚の空欄埋め】": {
     "segment": "PRESENT_CTA",
@@ -10370,7 +10370,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 9,
-    "created": "2026-11-09"
+    "created": "2026-12-10"
   },
   "MEOの登録は、1日1サイトで足ります。": {
     "segment": "PRESENT_CTA",

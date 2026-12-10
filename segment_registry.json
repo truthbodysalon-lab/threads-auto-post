@@ -506,7 +506,7 @@
   "デスクワークで肩や首が重い人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-11-16",
+    "created": "2026-12-10",
     "acct": "truth",
     "variant": 0
   },
@@ -535,7 +535,7 @@
   "スマホ首で悩む人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-11-16",
+    "created": "2026-12-10",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -2965,7 +2965,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 10,
-    "created": "2026-11-10",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "【デスク環境のチェック項目8選】": {
@@ -3476,7 +3476,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 40,
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "【頭痛を遠ざける呼吸の習慣5選】": {
@@ -3490,7 +3490,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 15,
-    "created": "2026-12-03",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "【肩こりの人の休日の過ごし方6選】": {
@@ -6014,7 +6014,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 5,
-    "created": "2026-12-01",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "インスタで、ハイライトに何を入れるか迷っている院長へ質問です。": {
@@ -6149,7 +6149,7 @@
   "回数券を売り込みだと感じる院長へ。": {
     "segment": "R05",
     "hook": "low",
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6433,7 +6433,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 15,
-    "created": "2026-12-03"
+    "created": "2026-12-10"
   },
   "ぶっちゃけ、次に何を出すかの答えは、過去の投稿にあります。": {
     "segment": "PRESENT_CTA",
@@ -9440,7 +9440,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 45,
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "鎮痛剤を飲んだあとも重さが残る日は、水と首の温めをひとつ足してみて。": {
@@ -9700,7 +9700,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 41,
-    "created": "2026-11-28",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "痛み止めを飲む前に、まず肩を3回ゆっくり落としてみて。": {
@@ -10316,7 +10316,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 0,
-    "created": "2026-11-09"
+    "created": "2026-12-10"
   },
   "腕より、場所。": {
     "segment": "INSTA_EASY",
@@ -11908,7 +11908,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-mama-kubi-a",
-    "created": "2026-12-09",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいる50代の女性必見": {
@@ -11943,7 +11943,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-desk-zutsu-a",
-    "created": "2026-11-26",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "寺泊の浜焼き、最後に食べたのは": {
@@ -11957,7 +11957,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "lectier",
     "variant": "S25a",
-    "created": "2026-12-02",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "信濃川の河川敷、散歩やジョギングで": {
@@ -12378,7 +12378,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ramen",
     "variant": "S02a",
-    "created": "2026-12-09",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "週末に寺泊まで魚を買いに行く": {
@@ -12476,7 +12476,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "katsudon",
     "variant": "S03a",
-    "created": "2026-12-09",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "長岡の道の駅で、野菜を": {
@@ -12945,7 +12945,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-w50-kata-a",
-    "created": "2026-11-29",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいる介護のお仕事の方へ": {
@@ -13738,7 +13738,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kumori",
     "variant": "S26a",
-    "created": "2026-12-02",
+    "created": "2026-12-10",
     "acct": "nagaoka"
   },
   "インスタの数字は、全部見なくて大丈夫です。": {
@@ -15104,7 +15104,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-zutsu-a-sanjo",
-    "created": "2026-12-07",
+    "created": "2026-12-10",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいる車通勤の方必見": {
@@ -15613,6 +15613,55 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 38,
+    "created": "2026-12-10",
+    "acct": "nagaoka"
+  },
+  "長い運転に出る前に、まず座席の背もたれの角度を見てみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 61,
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-zutsu-a-ojiya",
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいるスマホをよく見る方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-kubi-a-kashiwazaki",
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいる保育士さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-zutsu-a-mitsuke",
+    "created": "2026-12-10",
+    "acct": "truth"
+  },
+  "こたつで寝落ちする前に、まず首の下にタオルを入れてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 51,
+    "created": "2026-12-10",
+    "acct": "nagaoka"
+  },
+  "晴れ間の翌日に荒れると、頭が重くなる人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 42,
+    "created": "2026-12-10",
+    "acct": "nagaoka"
+  },
+  "お昼ごはん、立ったまま食べる日はありますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 33,
     "created": "2026-12-10",
     "acct": "nagaoka"
   }

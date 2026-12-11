@@ -38,8 +38,11 @@ FRIDAY_WEEKDAY = 2                      # nagaoka の特徴シリーズ曜日（
 FEATURES_WEEKDAY = {"nagaoka": 2, "headache": 2, "diet": 5}   # 2026-11-05: nagaoka を金→水へ（オファーと入替）。アカウント別（nagaoka=水 / headache=水 / diet=土）
 STORY_PLAN_MAX_AGE_HOURS = 36
 # 2026-10-21: diet（ダイエット特化）・headache（頭痛特化）を追加。曜日は既存と同じ種類が重ならないようにずらした
-QA_WEEKDAY = {"nagaoka": 5, "truth": 6, "headache": 4, "diet": 1}
-OFFER_WEEKDAY = {"nagaoka": 4, "truth": 5, "headache": 0, "diet": 3}   # 2026-11-05: nagaoka 水→金 / truth 火→土
+QA_WEEKDAY = {"nagaoka": 5, "truth": 5, "headache": 4, "diet": 1}      # 2026-12-11: truth 日→土（Q&A動画＋予約の案内）
+OFFER_WEEKDAY = {"nagaoka": 4, "truth": 4, "headache": 0, "diet": 3}   # 2026-11-05: nagaoka 水→金 / truth 火→土 → 2026-12-11: truth 土→金
+# 2026-12-11: truth は曜日ごとの型で毎日1つ（truth_weekly.TRUTH_WEEKLY の写し。tests/test_truth_story_weekly.py が一致を検査）。
+#   pool（通常フロー）= 月火水木日。金=オファー・土=Q&A（予約の案内つき）。日付が変わったら前日の未完了planは持ち越さない（truth だけ）。
+TRUTH_WEEKLY = {0: "philosophy_view", 1: "canva", 2: "classic", 3: "philosophy_stance", 4: "offer", 5: "qa", 6: "selfcare"}
 
 # モードごとの対象アカウントと plan.kind（ig-story-*.yml のステップ構成と同じ）
 MODES = {
@@ -135,6 +138,35 @@ def _acct_weekday_flags(acct, wd):
     }
 
 
+def _truth_nothing_happens(mode, plan, now, kind, frames, posted, complete):
+    """truth（曜日ごとの型・2026-12-11）の「必ず何もしない」判定。ig_story_pool.run_truth_weekly / run_qa_cycle / run_offer_cycle の
+    「何もせず終了する条件」だけを写す。判定できない（plan不明・dry_run・日付不正・未知のkind）は呼び出し側で既に False（起動する）。
+      - 今日の型が offer / qa の日は pool を休止、offer / qa 以外の日は offer / qa（新規作成も持ち越しも）を休止（truth は前日の持ち越しをしない）
+      - pool: 今日のplanが完了済みなら何もしない。今日のplanが無い（前日以前のplanは捨てて新規生成）・未完了なら動く
+      - qa / offer: 今日の型がその種類の日で、今日のそのkindのplanが完了済みなら何もしない。planが無い・未完了なら動く
+    """
+    today = now.strftime("%Y-%m-%d")
+    today_kind = TRUTH_WEEKLY[now.weekday()]
+    if mode == "pool":
+        if today_kind in ("offer", "qa"):
+            return True, f"truth: {today_kind}専用日(通常ストーリー休止)"
+        if plan and plan.get("date") == today:
+            if kind in KNOWN_KINDS:
+                return False, f"truth: 本日のplanがkind={kind}（想定外・起動して判断）"
+            if complete:
+                return True, f"truth: 通常ストーリー本日分完了(posted={posted}/{len(frames)})"
+            return False, f"truth: 通常ストーリー未完了(posted={posted})"
+        return False, "truth: 今日のplanが無い(新規生成。前日までの未完了は持ち越さない)"
+    want_kind = MODES[mode]["kind"]
+    if plan and plan.get("date") == today and kind == want_kind:   # 今日のplanの続き（実runも日付が今日なら続ける）
+        if complete:
+            return True, f"truth: {want_kind}本日分完了(posted={posted}/{len(frames)})"
+        return False, f"truth: {want_kind}未完了(posted={posted})"
+    if today_kind != mode:
+        return True, f"truth: 今日は{today_kind}の日で{mode}の新規作成・持ち越しはしない"
+    return False, f"truth: {mode}の日で新規plan作成の可能性"
+
+
 def nothing_happens(mode, acct, plan, now):
     """このアカウント・このモードの実行が「必ず何もせず終了する」なら (True, 理由)、
     投稿・plan生成の可能性が少しでもあれば (False, 理由)。
@@ -164,6 +196,9 @@ def nothing_happens(mode, acct, plan, now):
     frames = plan.get("frames")
     posted = plan.get("posted", 0)
     complete = isinstance(frames, list) and isinstance(posted, int) and posted >= len(frames)
+
+    if acct == "truth" and mode in ("pool", "qa", "offer"):
+        return _truth_nothing_happens(mode, plan, now, kind, frames, posted, complete)
 
     if mode == "pool":
         if valid:

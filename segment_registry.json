@@ -2369,7 +2369,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 17,
-    "created": "2026-12-03",
+    "created": "2026-12-11",
     "acct": "nagaoka"
   },
   "座り仕事で首が詰まる感じがする人へ。": {
@@ -5109,7 +5109,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 11,
-    "created": "2026-11-21",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "『頭痛薬が手放せなくて、外出が不安』という声を、よく聞きます。": {
@@ -5380,7 +5380,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-12-04",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "【首が前に出る人が見直すこと6選】": {
@@ -6247,7 +6247,7 @@
   "通う人の本当の負担を見ていない院長へ。": {
     "segment": "R06",
     "hook": "high",
-    "created": "2026-11-29",
+    "created": "2026-12-11",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6427,7 +6427,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 1,
-    "created": "2026-11-30"
+    "created": "2026-12-11"
   },
   "同じ発信をする人が増えても、困らない。": {
     "segment": "HAKASE",
@@ -8964,7 +8964,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 24,
-    "created": "2026-11-29",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "頭痛薬を買い足す前に、まず頭が重くなる日の共通点を探してみて。": {
@@ -9461,7 +9461,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 39,
-    "created": "2026-11-28",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "薬を探す前に、まずコップ1杯の水を飲んでみて。": {
@@ -9818,7 +9818,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 15,
-    "created": "2026-12-04"
+    "created": "2026-12-11"
   },
   "【3つだけ】お客様に聞かれたことが、3日分のネタになる。": {
     "segment": "INSTA_EASY",
@@ -10329,7 +10329,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 2,
-    "created": "2026-11-10"
+    "created": "2026-12-11"
   },
   "サイトの登録画面は、どれも似た流れで進みます。": {
     "segment": "PRESENT_CTA",
@@ -11690,7 +11690,7 @@
   "肩甲骨まわりが固まった人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-11-25",
+    "created": "2026-12-11",
     "acct": "nagaoka",
     "variant": 1
   },
@@ -11725,7 +11725,7 @@
   "長時間の座り仕事で肩が重い人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-11-25",
+    "created": "2026-12-11",
     "acct": "truth",
     "variant": 1
   },
@@ -11852,7 +11852,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nagaokakyo",
     "variant": "S30b",
-    "created": "2026-12-02",
+    "created": "2026-12-11",
     "acct": "nagaoka"
   },
   "「イライラが家族にうつるのが申し訳ない」": {
@@ -11957,7 +11957,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "lectier",
     "variant": "S25a",
-    "created": "2026-12-10",
+    "created": "2026-12-11",
     "acct": "nagaoka"
   },
   "信濃川の河川敷、散歩やジョギングで": {
@@ -12784,7 +12784,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ekimae",
     "variant": "S12a",
-    "created": "2026-12-03",
+    "created": "2026-12-11",
     "acct": "nagaoka"
   },
   "長岡のお米、家では": {
@@ -13184,7 +13184,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-nurse-zutsu-a",
-    "created": "2026-11-30",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "小千谷市で首こりに悩んでいるスマホをよく見る方へ": {
@@ -13212,7 +13212,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "target",
     "variant": "T-hoiku-zutsu-a",
-    "created": "2026-12-08",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "眠りの質に悩む人へ。": {
@@ -14815,7 +14815,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w50-kubi-a-ojiya",
-    "created": "2026-12-06",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "みぞれの朝に、肩がすくんだまま動く人いますか？": {
@@ -15325,7 +15325,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-desk-zutsu-b-mitsuke",
-    "created": "2026-12-08",
+    "created": "2026-12-11",
     "acct": "truth"
   },
   "柏崎市で頭痛に悩んでいる50代の女性必見": {
@@ -15720,5 +15720,47 @@
     "variant": "X-phone-kata-a-ojiya",
     "created": "2026-12-11",
     "acct": "truth"
+  },
+  "暖房を上げる前に、まず水を一口飲んでみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 46,
+    "created": "2026-12-11",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいるスマホをよく見る方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-zutsu-a-sanjo",
+    "created": "2026-12-11",
+    "acct": "truth"
+  },
+  "柏崎市で肩こりに悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-kata-a-kashiwazaki",
+    "created": "2026-12-11",
+    "acct": "truth"
+  },
+  "甘いパンで昼を済ませる前に、まず卵や汁物を一つ足してみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 55,
+    "created": "2026-12-11",
+    "acct": "nagaoka"
+  },
+  "雷の鳴る朝に、頭が重い人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 40,
+    "created": "2026-12-11",
+    "acct": "nagaoka"
+  },
+  "寝る直前まで、画面を持ち上げて見ていますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 30,
+    "created": "2026-12-11",
+    "acct": "nagaoka"
   }
 }

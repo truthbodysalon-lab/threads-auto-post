@@ -1,6 +1,6 @@
 {
   "acct": "masa",
-  "generated_at": "2026-12-11 12:40",
+  "generated_at": "2026-12-12 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -12,17 +12,17 @@
       30
     ]
   },
-  "registry_loaded": 1117,
-  "log_entries": 8831,
+  "registry_loaded": 1122,
+  "log_entries": 8839,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 65,
-        "median_views": 11,
-        "mean_views": 65.9,
-        "p90_views": 95.0
+        "n": 66,
+        "median_views": 9.5,
+        "mean_views": 64.4,
+        "p90_views": 85.5
       },
-      "unregistered_n": 64,
+      "unregistered_n": 65,
       "segment_hook": {
         "I01__low": {
           "n": 0,
@@ -71,7 +71,7 @@
           "p90_views": 6,
           "like_rate": 0.0,
           "reply_rate": 0.1667,
-          "index": 0.545,
+          "index": 0.632,
           "verdict": "判定保留"
         },
         "I03__high": {
@@ -393,7 +393,7 @@
           "p90_views": 6,
           "like_rate": 0.0,
           "reply_rate": 0.1667,
-          "index": 0.545,
+          "index": 0.632,
           "verdict": "判定保留"
         },
         "I04": {
@@ -611,7 +611,7 @@
           "median_views": 99,
           "mean_views": 99,
           "p90_views": 99,
-          "index": 9.0,
+          "index": 10.421,
           "verdict": "判定保留"
         },
         "転載 全体": {
@@ -619,7 +619,7 @@
           "median_views": 99,
           "mean_views": 99,
           "p90_views": 99,
-          "index": 9.0,
+          "index": 10.421,
           "verdict": "判定保留"
         }
       },
@@ -1501,7 +1501,7 @@
           "segment": "I03",
           "like_rate": 0.0,
           "reply_rate": 0.1667,
-          "index": 0.545,
+          "index": 0.632,
           "verdict": "判定保留"
         },
         "IP81": {
@@ -1651,12 +1651,12 @@
     },
     "14d": {
       "baseline": {
-        "n": 126,
-        "median_views": 10.0,
-        "mean_views": 214.6,
-        "p90_views": 79.0
+        "n": 135,
+        "median_views": 10,
+        "mean_views": 201.9,
+        "p90_views": 75.6
       },
-      "unregistered_n": 120,
+      "unregistered_n": 129,
       "segment_hook": {
         "I01__low": {
           "n": 0,
@@ -3285,12 +3285,12 @@
     },
     "30d": {
       "baseline": {
-        "n": 133,
+        "n": 143,
         "median_views": 10,
-        "mean_views": 204.1,
-        "p90_views": 76.8
+        "mean_views": 191.3,
+        "p90_views": 71.8
       },
-      "unregistered_n": 127,
+      "unregistered_n": 137,
       "segment_hook": {
         "I01__low": {
           "n": 0,

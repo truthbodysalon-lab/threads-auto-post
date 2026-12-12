@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-12 20:12",
+  "updated_at": "2026-12-12 20:31",
   "total_posts": 200,
   "total_likes": 21,
-  "total_views": 16996,
-  "total_replies": 269,
+  "total_views": 16998,
+  "total_replies": 268,
   "avg_likes": 0.1,
-  "avg_views": 84.98,
+  "avg_views": 84.99,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.1,
   "top10_by_likes": [
@@ -190,21 +190,21 @@
       "date": "2026-12-09"
     },
     {
-      "text": "「頭痛くらい」\nって後回しにしてませんか？\n休日の過ごし方を思いっきり楽しめる体に。",
+      "text": "朝一番に立ち上がる前に、まず首を左右にゆっくり向けてみて。",
       "views": 0,
       "date": "2026-12-12"
     }
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 108,
+      "count": 109,
       "avg_likes": 0.13,
-      "avg_views": 99.62
+      "avg_views": 98.85
     },
     "50〜100字": {
-      "count": 87,
+      "count": 86,
       "avg_likes": 0.08,
-      "avg_views": 68.99
+      "avg_views": 69.63
     },
     "100〜150字": {
       "count": 4,

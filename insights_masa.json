@@ -1,13 +1,13 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-12 20:13",
+  "updated_at": "2026-12-12 20:32",
   "total_posts": 200,
   "total_likes": 70,
   "total_views": 29205,
-  "total_replies": 322,
+  "total_replies": 324,
   "avg_likes": 0.35,
   "avg_views": 146.03,
-  "recent_7days_count": 76,
+  "recent_7days_count": 77,
   "recent_7days_avg_likes": 0.05,
   "top10_by_likes": [
     {
@@ -190,26 +190,26 @@
       "date": "2026-11-24"
     },
     {
-      "text": "「今年も、カレンダーもらえますか？」\n年末が近づくと、お会計のときにそう聞いてくれるお客さまがいるお店もあると思います。\n\nお店の名前が入ったカレンダーが、1年",
+      "text": "ネタ切れするお店ほど、毎日、新しいネタを探しています。\n\nネタは、探さなくても出てきます。\n\n・お客さんの悩みを3つ書く\n・悩み1つに、解決策を3つ書く\n・それ",
       "views": 0,
-      "date": "2026-11-23"
+      "date": "2026-12-12"
     }
   ],
   "performance_by_length": {
+    "100〜150字": {
+      "count": 47,
+      "avg_likes": 0.23,
+      "avg_views": 9.98
+    },
     "50〜100字": {
       "count": 51,
       "avg_likes": 0.1,
       "avg_views": 21.67
     },
     "150字以上": {
-      "count": 50,
-      "avg_likes": 0.44,
-      "avg_views": 31.24
-    },
-    "100〜150字": {
-      "count": 46,
-      "avg_likes": 0.24,
-      "avg_views": 10.2
+      "count": 49,
+      "avg_likes": 0.45,
+      "avg_views": 31.88
     },
     "〜50字": {
       "count": 53,

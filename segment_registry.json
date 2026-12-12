@@ -400,7 +400,7 @@
   "頭痛薬が常備品になっている人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-26",
+    "created": "2026-12-12",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z07_truth"
@@ -884,7 +884,7 @@
   "頭痛薬をお守りのように持ち歩く人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-11-26",
+    "created": "2026-12-12",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -3233,7 +3233,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 27,
-    "created": "2026-12-02",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "【かがんだ瞬間に腰が不安な人の習慣6選】": {
@@ -4246,7 +4246,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 2,
-    "created": "2026-12-04",
+    "created": "2026-12-12",
     "acct": "truth"
   },
   "【立ち仕事の後半に腰が持たない人の習慣6選】": {
@@ -4837,7 +4837,7 @@
   "新規を増やしても、売上が安定しない院長へ。": {
     "segment": "R07",
     "hook": "low",
-    "created": "2026-11-30",
+    "created": "2026-12-12",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -4952,7 +4952,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 46,
-    "created": "2026-12-04",
+    "created": "2026-12-12",
     "acct": "truth"
   },
   "【夕方に頭が重くなる人の習慣6選】": {
@@ -6280,7 +6280,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 12,
-    "created": "2026-12-04",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "リールは広告のように作るものだと思っている院長へ質問です。": {
@@ -6818,7 +6818,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 50,
-    "created": "2026-11-09"
+    "created": "2026-12-12"
   },
   "ストーリーズは、3枚で1セット。": {
     "segment": "INSTA_EASY",
@@ -7450,7 +7450,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 6,
-    "created": "2026-12-05"
+    "created": "2026-12-12"
   },
   "感覚より、数字の方が正直です。": {
     "segment": "HAKASE",
@@ -8055,7 +8055,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 28,
-    "created": "2026-11-29",
+    "created": "2026-12-12",
     "acct": "truth"
   },
   "朝が冷える日は、布団から出る前に、まず首元を温めてみて。": {
@@ -8338,13 +8338,13 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 16,
-    "created": "2026-12-04"
+    "created": "2026-12-12"
   },
   "雨の日の頭痛薬は、飲む前に首の後ろを温めておくと楽な人もいます。": {
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 21,
-    "created": "2026-11-29",
+    "created": "2026-12-12",
     "acct": "truth"
   },
   "頭痛薬を飲んだあとは、まず首の後ろを温めてみて。": {
@@ -10377,7 +10377,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 3,
-    "created": "2026-11-10"
+    "created": "2026-12-12"
   },
   "閉店後に作れば、営業中はお客様に集中できる。": {
     "segment": "INSTA_EASY",
@@ -11964,7 +11964,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "shinanogawa",
     "variant": "S08a",
-    "created": "2026-12-11",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "長岡の人なら一度は聞く「米百俵」。": {
@@ -12497,7 +12497,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nishikigoi",
     "variant": "S11a",
-    "created": "2026-12-06",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "広告の動画は、スマホのメモ1行から作れます。": {
@@ -12770,7 +12770,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sekihan",
     "variant": "S05a",
-    "created": "2026-12-09",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "柿の種は長岡生まれと言われています。": {
@@ -12875,7 +12875,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kuruma",
     "variant": "S09b",
-    "created": "2026-12-10",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "長岡は酒蔵が多いまち。": {
@@ -13142,7 +13142,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "douga_koukoku",
     "variant": "DK04",
-    "created": "2026-11-30",
+    "created": "2026-12-12",
     "acct": "masa"
   },
   "長岡市で首こりに悩んでいる介護のお仕事の方へ": {
@@ -13744,7 +13744,7 @@
   "インスタの数字は、全部見なくて大丈夫です。": {
     "segment": "I14",
     "hook": "high",
-    "created": "2026-12-03",
+    "created": "2026-12-12",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -13840,7 +13840,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "shitashii-b",
-    "created": "2026-12-03",
+    "created": "2026-12-12",
     "acct": "masa"
   },
   "12月の忙しい時期は、": {
@@ -13969,7 +13969,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nina",
     "variant": "S23b",
-    "created": "2026-12-04",
+    "created": "2026-12-12",
     "acct": "nagaoka"
   },
   "【インスタに出せない日の3ステップ】": {
@@ -15853,6 +15853,69 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "insta-1st-A",
+    "created": "2026-12-12",
+    "acct": "masa"
+  },
+  "荷物を片手で持つ前に、まず左右に分けられないか考えてみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 59,
+    "created": "2026-12-12",
+    "acct": "truth"
+  },
+  "見附市で肩こりに悩んでいる50代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-kata-a-mitsuke",
+    "created": "2026-12-12",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいる介護のお仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-zutsu-a-sanjo",
+    "created": "2026-12-12",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-kata-b-ojiya",
+    "created": "2026-12-12",
+    "acct": "truth"
+  },
+  "柏崎市で頭痛に悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-zutsu-a-kashiwazaki",
+    "created": "2026-12-12",
+    "acct": "truth"
+  },
+  "雪の予報を見ると、肩に力が入る人いますか？": {
+    "segment": "WEATHER",
+    "hook": "type",
+    "variant": 33,
+    "created": "2026-12-12",
+    "acct": "nagaoka"
+  },
+  "雪道を歩いた日は、肩までこわばる人いますか？": {
+    "segment": "QUESTION",
+    "hook": "type",
+    "variant": 37,
+    "created": "2026-12-12",
+    "acct": "nagaoka"
+  },
+  "朝の味噌汁を作る前に、まずわかめを一つまみ用意してみて。": {
+    "segment": "MAE_MAZU",
+    "hook": "type",
+    "variant": 57,
+    "created": "2026-12-12",
+    "acct": "nagaoka"
+  },
+  "ストーリーズから予約が入る1枚は、これです。": {
+    "segment": "MASA_DIAGNOSIS",
+    "hook": "B",
+    "variant": "story-B",
     "created": "2026-12-12",
     "acct": "masa"
   }

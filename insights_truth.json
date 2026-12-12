@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-12 20:11",
+  "updated_at": "2026-12-12 20:31",
   "total_posts": 200,
   "total_likes": 22,
-  "total_views": 21675,
-  "total_replies": 318,
+  "total_views": 21684,
+  "total_replies": 319,
   "avg_likes": 0.11,
-  "avg_views": 108.38,
+  "avg_views": 108.42,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.11,
   "top10_by_likes": [
@@ -20,14 +20,14 @@
     {
       "text": "長岡市で頭痛に悩んでいる看護師さん必見\nその頭痛、首と肩から来ているかもしれません。",
       "likes": 1,
-      "views": 15,
+      "views": 26,
       "replies": 2,
       "date": "2026-12-12"
     },
     {
       "text": "見附市で肩こりに悩んでいるスマホをよく見る方必見\nその肩こり、もむ前にできることがあります。",
       "likes": 1,
-      "views": 14,
+      "views": 15,
       "replies": 2,
       "date": "2026-12-11"
     },
@@ -190,21 +190,21 @@
       "date": "2026-12-10"
     },
     {
-      "text": "見附市で頭痛に悩んでいる保育士さんへ\n頭痛の日は、首の後ろを見直してみてください。",
+      "text": "長岡市で肩こりに悩んでいる50代の女性必見\nその肩こり、もむ前にできることがあります。",
       "views": 0,
       "date": "2026-12-12"
     }
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 125,
+      "count": 126,
       "avg_likes": 0.08,
-      "avg_views": 103.46
+      "avg_views": 102.97
     },
     "50〜100字": {
-      "count": 69,
-      "avg_likes": 0.14,
-      "avg_views": 122.51
+      "count": 68,
+      "avg_likes": 0.15,
+      "avg_views": 123.82
     },
     "100〜150字": {
       "count": 4,

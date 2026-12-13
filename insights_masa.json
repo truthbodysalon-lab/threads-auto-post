@@ -1,19 +1,19 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-12 20:32",
+  "updated_at": "2026-12-13 18:12",
   "total_posts": 200,
-  "total_likes": 70,
-  "total_views": 29205,
-  "total_replies": 324,
-  "avg_likes": 0.35,
-  "avg_views": 146.03,
-  "recent_7days_count": 77,
-  "recent_7days_avg_likes": 0.05,
+  "total_likes": 68,
+  "total_views": 29057,
+  "total_replies": 340,
+  "avg_likes": 0.34,
+  "avg_views": 145.28,
+  "recent_7days_count": 75,
+  "recent_7days_avg_likes": 0.04,
   "top10_by_likes": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
       "likes": 23,
-      "views": 20975,
+      "views": 20976,
       "replies": 5,
       "date": "2026-12-03"
     },
@@ -84,7 +84,7 @@
   "top10_by_views": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
-      "views": 20975,
+      "views": 20976,
       "likes": 23,
       "date": "2026-12-03"
     },
@@ -145,6 +145,11 @@
   ],
   "worst10_by_views": [
     {
+      "text": "水曜のお昼、料理を待つあいだに、お客さまがちらっと壁の時計を見る。\n\nあれは急かしているというより、残りの休み時間を頭の中で数えているんだろうなと思います。\n\n",
+      "views": 2,
+      "date": "2026-11-25"
+    },
+    {
       "text": "「何から直せばいいか分からない」院長へ。今日で終わりにします。\n3問に答える→僕からアドバイスが届く。それだけです。\n無料診断、プロフィールのリンクから。",
       "views": 1,
       "date": "2026-12-12"
@@ -188,33 +193,28 @@
       "text": "ラジオ更新しました。\n#13 来てほしいお客様に絞ると集客が安定する理由\n\n誰にでも来てほしいお店は、\n結局だれにも選ばれません。\n来てほしいお客様を絞ると、集",
       "views": 1,
       "date": "2026-11-24"
-    },
-    {
-      "text": "ネタ切れするお店ほど、毎日、新しいネタを探しています。\n\nネタは、探さなくても出てきます。\n\n・お客さんの悩みを3つ書く\n・悩み1つに、解決策を3つ書く\n・それ",
-      "views": 0,
-      "date": "2026-12-12"
     }
   ],
   "performance_by_length": {
-    "100〜150字": {
-      "count": 47,
-      "avg_likes": 0.23,
-      "avg_views": 9.98
+    "150字以上": {
+      "count": 46,
+      "avg_likes": 0.43,
+      "avg_views": 30.39
     },
     "50〜100字": {
-      "count": 51,
-      "avg_likes": 0.1,
-      "avg_views": 21.67
-    },
-    "150字以上": {
-      "count": 49,
-      "avg_likes": 0.45,
-      "avg_views": 31.88
+      "count": 53,
+      "avg_likes": 0.09,
+      "avg_views": 21.08
     },
     "〜50字": {
-      "count": 53,
-      "avg_likes": 0.6,
-      "avg_views": 491.87
+      "count": 56,
+      "avg_likes": 0.57,
+      "avg_views": 466.3
+    },
+    "100〜150字": {
+      "count": 45,
+      "avg_likes": 0.24,
+      "avg_views": 9.53
     }
   }
 }

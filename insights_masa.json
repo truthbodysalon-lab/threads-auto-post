@@ -1,12 +1,12 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-13 18:12",
+  "updated_at": "2026-12-13 18:19",
   "total_posts": 200,
   "total_likes": 68,
-  "total_views": 29057,
+  "total_views": 29058,
   "total_replies": 340,
   "avg_likes": 0.34,
-  "avg_views": 145.28,
+  "avg_views": 145.29,
   "recent_7days_count": 75,
   "recent_7days_avg_likes": 0.04,
   "top10_by_likes": [
@@ -199,7 +199,7 @@
     "150字以上": {
       "count": 46,
       "avg_likes": 0.43,
-      "avg_views": 30.39
+      "avg_views": 30.41
     },
     "50〜100字": {
       "count": 53,

@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-13 18:10",
+  "updated_at": "2026-12-13 18:18",
   "total_posts": 200,
   "total_likes": 18,
-  "total_views": 17234,
+  "total_views": 17237,
   "total_replies": 288,
   "avg_likes": 0.09,
-  "avg_views": 86.17,
+  "avg_views": 86.19,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.09,
   "top10_by_likes": [
@@ -27,7 +27,7 @@
     {
       "text": "「揉んでもすぐ戻る」は、体からの手がかりです。\n戻る時間帯をメモすると、水分不足という原因が見えることがあります。",
       "likes": 1,
-      "views": 0,
+      "views": 1,
       "replies": 2,
       "date": "2026-12-13"
     },
@@ -185,21 +185,21 @@
       "date": "2026-12-09"
     },
     {
+      "text": "「揉んでもすぐ戻る」は、体からの手がかりです。\n戻る時間帯をメモすると、水分不足という原因が見えることがあります。",
+      "views": 1,
+      "date": "2026-12-13"
+    },
+    {
       "text": "日常の家事を楽しみたいのに、\n頭の重さがあって気力が出ない。",
       "views": 1,
       "date": "2026-12-09"
-    },
-    {
-      "text": "「揉んでもすぐ戻る」は、体からの手がかりです。\n戻る時間帯をメモすると、水分不足という原因が見えることがあります。",
-      "views": 0,
-      "date": "2026-12-13"
     }
   ],
   "performance_by_length": {
     "50〜100字": {
       "count": 81,
       "avg_likes": 0.05,
-      "avg_views": 68.48
+      "avg_views": 68.51
     },
     "100〜150字": {
       "count": 6,
@@ -209,7 +209,7 @@
     "〜50字": {
       "count": 111,
       "avg_likes": 0.13,
-      "avg_views": 102.6
+      "avg_views": 102.61
     },
     "150字以上": {
       "count": 2,

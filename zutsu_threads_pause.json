@@ -1,0 +1,5 @@
+{
+  "since": "2026-12-14T13:23:32+09:00",
+  "reason": "HTTP 500: {\"error\":{\"message\":\"An unknown error has occurred.\",\"code\":1,\"type\":\"OAuthException\",\"fbtrace_id\":\"APksIGNKpeyyPskldwLGRtr\"}}",
+  "slot": "13:15"
+}

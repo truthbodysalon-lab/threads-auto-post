@@ -439,7 +439,7 @@
   "子育てで腰を痛めたママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-12-06",
+    "created": "2026-12-14",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z12_nagaoka"
@@ -2355,7 +2355,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 1,
-    "created": "2026-11-12",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "『肩こりが頭痛に変わる、いつものパターンがある』という声を、よく聞きます。": {
@@ -4525,7 +4525,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 3,
-    "created": "2026-12-05",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "インスタ運用で、外注すると自分らしさが消えると思っている院長へ質問です。": {
@@ -8118,7 +8118,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 7,
-    "created": "2026-11-21",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "ひじを机に預ける。": {
@@ -9027,7 +9027,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 2,
-    "created": "2026-11-26",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "朝バタバタする前に、まず首を一回だけゆっくり回してみて。": {
@@ -9756,7 +9756,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 20,
-    "created": "2026-11-28",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "車を降りたら、まず肩を耳から遠ざけて落としてみて。": {
@@ -11957,7 +11957,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "lectier",
     "variant": "S25a",
-    "created": "2026-12-11",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "信濃川の河川敷、散歩やジョギングで": {
@@ -12231,7 +12231,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aburage",
     "variant": "S01b",
-    "created": "2026-12-03",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "長岡市って、合併して": {
@@ -12791,7 +12791,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "okome",
     "variant": "S14a",
-    "created": "2026-12-05",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "栃尾の油揚げ、何で食べる派ですか？": {
@@ -13447,7 +13447,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "noppe",
     "variant": "S24a",
-    "created": "2026-12-09",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "インスタのリンクは、多いほど迷われます。": {

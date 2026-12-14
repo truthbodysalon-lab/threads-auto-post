@@ -4987,7 +4987,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-06",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "インスタで、プロフィールが合っているか不安な院長へ質問です。": {
@@ -5216,7 +5216,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 13,
-    "created": "2026-11-24",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "【産後ママの頭痛を遠ざける習慣6選】": {
@@ -7456,7 +7456,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 17,
-    "created": "2026-12-09"
+    "created": "2026-12-14"
   },
   "【ハイライトを、今日1つ作る】": {
     "segment": "PRESENT_CTA",
@@ -7719,7 +7719,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 46,
-    "created": "2026-11-20",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "【写真3枚のリールの3ステップ】": {
@@ -8747,7 +8747,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 21,
-    "created": "2026-11-23",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "頭が重い日が週に何日あるか、数えたことはありますか？": {
@@ -9468,7 +9468,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 34,
-    "created": "2026-11-23",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "薬を飲んだのに夕方また重くなる日は、首の使い方を振り返ってみて。": {
@@ -9812,7 +9812,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 13,
-    "created": "2026-12-07"
+    "created": "2026-12-14"
   },
   "【ストーリーズで出していい、お店の日常5選】": {
     "segment": "WIN_HOOK",
@@ -10343,7 +10343,7 @@
     "hook": "present",
     "present_key": "meo_50",
     "variant": 5,
-    "created": "2026-12-09"
+    "created": "2026-12-14"
   },
   "いいねの数は、気にしない。": {
     "segment": "INSTA_EASY",
@@ -11838,7 +11838,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kuruma",
     "variant": "S09a",
-    "created": "2026-12-13",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "洋風カツ丼、県外の友だちに": {
@@ -11964,7 +11964,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "shinanogawa",
     "variant": "S08a",
-    "created": "2026-12-12",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "長岡の人なら一度は聞く「米百俵」。": {
@@ -12091,7 +12091,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "tire",
     "variant": "S29a",
-    "created": "2026-12-01",
+    "created": "2026-12-14",
     "acct": "nagaoka"
   },
   "雨や雪の日、アオーレ長岡の": {
@@ -14407,7 +14407,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-kata-a-sanjo",
-    "created": "2026-12-05",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいる介護のお仕事の方へ": {
@@ -14871,7 +14871,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-kubi-b-kashiwazaki",
-    "created": "2026-12-13",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいる保育士さん必見": {
@@ -16313,10 +16313,24 @@
     "created": "2026-12-14",
     "acct": "truth"
   },
-  "小千谷市で首こりに悩んでいるデスクワークの方必見": {
+  "長岡市で頭痛の話を聞いていると": {
     "segment": "NAGAOKA_LOCAL",
-    "hook": "near",
-    "variant": "X-desk-kubi-a-ojiya",
+    "hook": "owner",
+    "variant": "O14",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "長岡市の冬タイヤに替えた日の夜": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N52",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "長岡市で、大掃除で床を拭いた翌日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N65",
     "created": "2026-12-14",
     "acct": "truth"
   },
@@ -16327,24 +16341,10 @@
     "created": "2026-12-14",
     "acct": "truth"
   },
-  "長岡市の院でよくお伝えするのは": {
-    "segment": "NAGAOKA_LOCAL",
-    "hook": "owner",
-    "variant": "O16",
-    "created": "2026-12-14",
-    "acct": "truth"
-  },
-  "見附市で首こりに悩んでいる車通勤の方必見": {
+  "見附市で首こりに悩んでいるスマホをよく見る方へ": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
-    "variant": "X-car-kubi-a-mitsuke",
-    "created": "2026-12-14",
-    "acct": "truth"
-  },
-  "長岡市で、大掃除で床を拭いた翌日": {
-    "segment": "NAGAOKA_LOCAL",
-    "hook": "local",
-    "variant": "N65",
+    "variant": "X-phone-kubi-b-mitsuke",
     "created": "2026-12-14",
     "acct": "truth"
   }

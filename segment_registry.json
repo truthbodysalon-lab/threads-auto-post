@@ -408,7 +408,7 @@
   "産後の腰痛や骨盤に悩むママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-12-06",
+    "created": "2026-12-14",
     "acct": "truth",
     "variant": 0
   },
@@ -4966,7 +4966,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 0,
-    "created": "2026-12-06",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "【夜まで肩がガチガチな人の習慣6選】": {
@@ -8358,7 +8358,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 11,
-    "created": "2026-12-01",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "出かける前に、まず首元を冷やさない服を選んでみて。": {
@@ -8552,7 +8552,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 10,
-    "created": "2026-12-01",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "動き出す前に、まず首の後ろを温めてみて。": {
@@ -8580,7 +8580,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 6,
-    "created": "2026-11-22",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "台風が近づくと、頭が重くなる人へ。": {
@@ -10543,7 +10543,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 1,
-    "created": "2026-11-20",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "肩こりで夜に目が覚める人、いますか？": {
@@ -16084,7 +16084,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N55",
-    "created": "2026-12-13",
+    "created": "2026-12-14",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるスマホをよく見る方へ": {
@@ -16270,5 +16270,47 @@
     "variant": "hero",
     "created": "2026-12-14",
     "acct": "nagaoka"
+  },
+  "小千谷市で肩こりに悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-kata-b-ojiya",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "長岡市の日が短い時期の夕方": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N64",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kubi-b-kashiwazaki",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "三条市で首こりに悩んでいるママさんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-kubi-b-sanjo",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "長岡市で体をみる仕事をしていて": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O17",
+    "created": "2026-12-14",
+    "acct": "truth"
+  },
+  "長岡市で年賀状を書いていると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N56",
+    "created": "2026-12-14",
+    "acct": "truth"
   }
 }

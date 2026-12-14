@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3580,
+ "fetched_posts": 3568,
  "own_posts": 62,
  "classification": {
-  "exact_body80": 3492,
+  "exact_body80": 3480,
   "OWN": 62,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 55.0,
- "winner_threshold": 82.5,
+ "account_median_views": 51.5,
+ "winner_threshold": 77.25,
  "winners": [
   {
    "id": "18125202077514991",
@@ -300,6 +300,18 @@
    ],
    "repeats_in_window": 1,
    "text": "今日高校野球の北信越大会\n帝京長岡がんばれ！！"
+  },
+  {
+   "id": "18092106056222070",
+   "views": 82,
+   "date": "2026-10-29",
+   "media": "TEXT_POST",
+   "first_line": "鼻うがいオススメです！",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "鼻うがいオススメです！\nお大事になさってください！"
   }
  ]
 }

@@ -78,3 +78,5 @@ C20（台帳整合）が「台帳の検査IDが実コードに実在するか」
 - 2026-12-05追記: C26 `hero_posted:masa` がWARN（12/04のヒーロー1本が未投稿）。原因=書き下ろしの原稿「公式LINEで『時短ガイド』と送ると…」が固定テンプレではないため `_masa_line_subject` で付随的なLINE言及扱い（上限1本）になり、同日にLINE導線が1本出た後の12/04 20:20に投稿直前で見送られた（shared_posted_guard に PENDING が残る）。11/26指示の「はっきりした導線は1日3本まで」と食い違い。修正: auto_post.py に `_is_clear_present_cta`（本文の『公式LINEで『順番表のキーワード』と送ると』）を追加し導線として数える。見送りで残ったPENDINGは台帳を触らない。検査: verify C26(`hero_posted`)・test_masa_line_cta.py。
 
 - 2026-12-06追記: HPB予約案内・頭痛タイプ診断が1日2本出ていた（12/02〜12/04 truth 診断2本、12/05 nagaoka HPB2本・診断2本。予備位置の原稿まで投稿）。原因=当日重複の判定が「同じ1文目」だけで、別の原稿は通った。`auto_post._guide_done_today` で truth/nagaoka は種類ごとに1日1本にし（2026-11-25/26の本人指示「案内は各1日1本」）、台帳に is_hpb を記録。検査=test_guide_daily.py。
+
+- 2026-12-15追記: C19 `exec:post_interval:masa`（165分）・C41 `alive_stall:masa` がWARN、C26 `hero_posted` が3アカともWARN（12/14のヒーロー計7本が未投稿）。原因=12/14 13:20〜15:10ごろThreads APIが一時エラー(code=1/2)を返し続けた（Actions run 49204660340）。投稿前に書くPENDINGが残るため、失敗した原稿は7日間の重複ガードで再投稿されない（二重投稿防止の仕様。APIエラーでも公開される場合があるためガードは変えない）。外部要因で15:17以降は投稿再開。対処=C26の表示に「重複ガード記録済み」の本数を追加、C11 `exec:watchdog` はstateコミットが無くてもhealth_check.ymlの直近成功でPASSにした（誤WARN）。

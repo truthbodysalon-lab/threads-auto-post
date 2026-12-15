@@ -2854,8 +2854,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 7.222,
-        "updated": "2026-12-14"
+        "index": 7.5,
+        "updated": "2026-12-15"
       }
     },
     {
@@ -5032,7 +5032,7 @@
       "last_result": {
         "n": 1,
         "index": 5.222,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       },
       "evidence": "会計時の次回の話を客に任せてしまう(根拠5件・中)。出典: CNS / G0326/HYP P023 / G0501/HYP P020 / L0307T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5240,7 +5240,7 @@
       "last_result": {
         "n": 1,
         "index": 0.556,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       },
       "evidence": "縛り・まとめ払いを嫌がる人への出し方が分からない(根拠4件・中)。出典: CNS / HYP ST61 / HYP ST63 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5344,7 +5344,7 @@
       "last_result": {
         "n": 1,
         "index": 5.667,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       },
       "evidence": "2回目以降で来なくなる・途中で離脱する(根拠5件・中)。出典: B2212(受講生の悩み) / G0403 / G0501 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5682,8 +5682,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 5.29,
-        "updated": "2026-12-14"
+        "index": 6.083,
+        "updated": "2026-12-15"
       }
     },
     {
@@ -6251,7 +6251,7 @@
       "hypothesis": "何から始めるか分からない層は、最初の1日の動作が3つに決まると反応する",
       "pain_ids": [],
       "evidence": "講義要点I01（始め方の悩み）",
-      "status": "untested",
+      "status": "testing",
       "source": "weekly_scan",
       "posts": [
         {
@@ -6262,7 +6262,12 @@
           "hook": "high",
           "text": "インスタは、研究してから始めると遅くなります。\n何から手をつけるか迷う店主さんへの順番です。\n\n・名前欄に業種\n・入口の写真1枚\n・固定投稿1つ\n\n出してから直す方が、早く進みます。\n[COMMENT]\n① プロフィールの名前欄を開く\n② 店名のあとに業種を1語足す\n③ 入口の写真を投稿して固定する\n\n今日は、1つ目だけやってください。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 0.778,
+        "updated": "2026-12-15"
+      }
     },
     {
       "id": "IP79",
@@ -6308,7 +6313,7 @@
       "last_result": {
         "n": 1,
         "index": 0.667,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       }
     },
     {
@@ -6397,7 +6402,7 @@
       "last_result": {
         "n": 1,
         "index": 0.222,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       }
     },
     {
@@ -6423,7 +6428,7 @@
       "last_result": {
         "n": 1,
         "index": 8.667,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       }
     },
     {
@@ -6449,7 +6454,7 @@
       "last_result": {
         "n": 2,
         "index": 2.0,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       }
     },
     {
@@ -6475,7 +6480,7 @@
       "last_result": {
         "n": 2,
         "index": 1.611,
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       }
     },
     {
@@ -6589,8 +6594,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 0.262,
-        "updated": "2026-12-14"
+        "index": 0.292,
+        "updated": "2026-12-15"
       }
     },
     {

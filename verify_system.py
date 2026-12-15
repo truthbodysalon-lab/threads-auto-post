@@ -444,6 +444,13 @@ def check_hero_posted():
             if age >= 1 and valid:
                 status = "WARN"
                 msgs.append(f"過去日のヒーロー{len(valid)}本が未投稿")
+                try:
+                    from duplicate_guard import is_duplicate, normalize_text
+                    blocked = sum(1 for p in valid if is_duplicate(normalize_text(p), acct))
+                    if blocked:
+                        msgs.append(f"うち{blocked}本は重複ガードに記録済み(投稿API失敗のPENDING等)で7日間出ない・1行目の書き直し要")
+                except Exception:
+                    pass
             if dropped > 0:
                 status = "WARN"
                 msgs.append(f"フィルタ除外で投稿されないヒーロー{dropped}本(書き直し要)")
@@ -893,6 +900,21 @@ def check_execution_gaps():
     if not ts:
         ok = _recent(BASE / "watchdog.log", 1)
         detail = "git履歴取得不可 → 旧watchdog.logで代替判定"
+    # 2026-12-15: stateコミットは差分がある回だけなので、異常が無い日が続くと誤WARNになる
+    # （11/23以降コミット無しでもworkflowは成功し続けていた）。コミットが古い時はActionsの直近成功で判定する。
+    if not ok:
+        try:
+            r = subprocess.run(
+                ["gh", "run", "list", "--workflow", "health_check.yml", "--status", "success",
+                 "--limit", "1", "--json", "createdAt", "-q", ".[0].createdAt"],
+                cwd=BASE, capture_output=True, text=True, timeout=30,
+            )
+            run_at = datetime.fromisoformat(r.stdout.strip().replace("Z", "+00:00")).astimezone()
+            if run_at >= datetime.now().astimezone() - timedelta(hours=48):
+                ok = True
+                detail = f"health_check.yml直近成功 {run_at.strftime('%Y-%m-%d %H:%M')}"
+        except Exception:
+            pass
     add("exec:watchdog", "C.実行ギャップ", "PASS" if ok else "WARN",
         (f"watchdog稼働中（{detail}）" if ok else f"watchdog-ci 48h以上コミットなし・要確認（{detail}）"))
 

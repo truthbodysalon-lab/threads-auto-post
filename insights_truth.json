@@ -1,18 +1,18 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-16 00:28",
+  "updated_at": "2026-12-16 00:44",
   "total_posts": 200,
-  "total_likes": 33,
-  "total_views": 21634,
+  "total_likes": 34,
+  "total_views": 21636,
   "total_replies": 319,
   "avg_likes": 0.17,
-  "avg_views": 108.17,
+  "avg_views": 108.18,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.17,
   "top10_by_likes": [
     {
       "text": "長岡市で、大雪の予報を見るたびに\n気持ちが重くなる人いませんか？",
-      "likes": 7,
+      "likes": 8,
       "views": 284,
       "replies": 2,
       "date": "2026-12-14"
@@ -203,8 +203,8 @@
     },
     "〜50字": {
       "count": 118,
-      "avg_likes": 0.18,
-      "avg_views": 91.14
+      "avg_likes": 0.19,
+      "avg_views": 91.16
     },
     "100〜150字": {
       "count": 5,

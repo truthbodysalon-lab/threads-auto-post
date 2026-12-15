@@ -2183,7 +2183,7 @@
   "リピートの数字を見ていない院長へ。": {
     "segment": "R11",
     "hook": "low",
-    "created": "2026-12-04",
+    "created": "2026-12-16",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -3210,7 +3210,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-08",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "『仕事の後半になると、足腰がきつい』という声を、よく聞きます。": {
@@ -4770,7 +4770,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 6,
-    "created": "2026-10-31",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "『楽になるのに、1週間でまた戻る』という声を、よく聞きます。": {
@@ -5553,7 +5553,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-12-07",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "インスタ運用で、成果が出ず、意味を感じなくなった院長へ質問です。": {
@@ -5842,7 +5842,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 37,
-    "created": "2026-12-05",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "【頭痛の人の仕事中の習慣9選】": {
@@ -7539,7 +7539,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 4,
-    "created": "2026-12-09"
+    "created": "2026-12-16"
   },
   "良い投稿の前に、プロフィールを直す。": {
     "segment": "HAKASE",
@@ -7557,7 +7557,7 @@
   "写真3枚を並べるだけで、リールになります。": {
     "segment": "I05",
     "hook": "high",
-    "created": "2026-12-07",
+    "created": "2026-12-16",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -8228,7 +8228,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 18,
-    "created": "2026-11-25",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "枕を買い替える前に、まず日中の首の力みを見直してみて。": {
@@ -8659,7 +8659,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 12,
-    "created": "2026-12-09"
+    "created": "2026-12-16"
   },
   "リールを始めるのに、新しい機材は要りません。": {
     "segment": "WIN_HOOK",
@@ -8971,7 +8971,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 12,
-    "created": "2026-12-04",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "「いつものこと」と流す前に、まず頭の重さが出る日の共通点を探してみて。": {
@@ -9127,7 +9127,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 0,
-    "created": "2026-11-25",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "痛くなる前に、まず「重い」と感じた日に気づいてみて。": {
@@ -9454,7 +9454,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 32,
-    "created": "2026-12-04",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "頭痛薬の箱を開ける前に、まず窓の外を30秒見てみて。": {
@@ -9742,7 +9742,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 28,
-    "created": "2026-11-28",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "お風呂のあと、肩が軽くなる人はいますか？": {
@@ -9966,7 +9966,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 12,
-    "created": "2026-11-30",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "気温が急に下がった日の朝、肩が上がる人いますか？": {
@@ -9994,7 +9994,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 14,
-    "created": "2026-12-09"
+    "created": "2026-12-16"
   },
   "仕事の合間に、首を回したのはいつですか？": {
     "segment": "QUESTION",
@@ -10879,7 +10879,7 @@
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 7,
-    "created": "2026-11-16"
+    "created": "2026-12-16"
   },
   "1日30分、返事や記録の作業をAIに任せる。": {
     "segment": "PRESENT_CTA",
@@ -11576,9 +11576,10 @@
   "寝ても疲れが取れない人へ。": {
     "segment": "T5",
     "hook": "low",
-    "created": "2026-12-08",
+    "created": "2026-12-16",
     "acct": "truth",
-    "variant": 0
+    "variant": null,
+    "hypothesis_id": "ZC05_truth"
   },
   "睡眠の質が落ちたと感じる人へ。": {
     "segment": "T5",
@@ -11957,7 +11958,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "lectier",
     "variant": "S25a",
-    "created": "2026-12-14",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "信濃川の河川敷、散歩やジョギングで": {
@@ -12091,7 +12092,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "tire",
     "variant": "S29a",
-    "created": "2026-12-14",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "雨や雪の日、アオーレ長岡の": {
@@ -12210,7 +12211,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "okome",
     "variant": "S14b",
-    "created": "2026-12-14",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "灯油ストーブの季節": {
@@ -12903,7 +12904,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aore",
     "variant": "S10b",
-    "created": "2026-12-15",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "キャッチコピーは、数字を1つ入れると止まります。": {
@@ -13115,7 +13116,7 @@
   "朝すっきり起きられない人へ。": {
     "segment": "T5",
     "hook": "low",
-    "created": "2026-11-30",
+    "created": "2026-12-16",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "ZC05_nagaoka"
@@ -14219,7 +14220,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kumori",
     "variant": "S26b",
-    "created": "2026-12-14",
+    "created": "2026-12-16",
     "acct": "nagaoka"
   },
   "インスタは、研究してから始めると遅くなります。": {
@@ -14576,7 +14577,7 @@
   "【顔を出さないインスタ撮影3ステップ】": {
     "segment": "I04",
     "hook": "low",
-    "created": "2026-12-06",
+    "created": "2026-12-16",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -14614,7 +14615,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "caption-A",
-    "created": "2026-12-06",
+    "created": "2026-12-16",
     "acct": "masa"
   },
   "Googleの口コミを書いてもらえる頼み方は、これです。": {
@@ -14815,7 +14816,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w50-kubi-a-ojiya",
-    "created": "2026-12-11",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "みぞれの朝に、肩がすくんだまま動く人いますか？": {
@@ -15034,21 +15035,21 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "shokai-B",
-    "created": "2026-12-07",
+    "created": "2026-12-16",
     "acct": "masa"
   },
   "インスタから予約を増やしたいなら、": {
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "profile-A",
-    "created": "2026-12-07",
+    "created": "2026-12-16",
     "acct": "masa"
   },
   "Googleマップの「最新情報」で読まれる書き出しは、これです。": {
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "map-saishin-B",
-    "created": "2026-12-07",
+    "created": "2026-12-16",
     "acct": "masa"
   },
   "ストーリーズで反応を増やしたいなら、": {
@@ -15367,7 +15368,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "monshin-B",
-    "created": "2026-12-08",
+    "created": "2026-12-16",
     "acct": "masa"
   },
   "厳しいGoogleの口コミには、": {
@@ -15388,7 +15389,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "profile-name-A",
-    "created": "2026-12-08",
+    "created": "2026-12-16",
     "acct": "masa"
   },
   "早起きを頑張る前に、まず寝る時刻を決めてみて。": {
@@ -16063,7 +16064,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N69",
-    "created": "2026-12-15",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "長岡市で、こたつから出るのがつらい日に": {
@@ -16084,7 +16085,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N55",
-    "created": "2026-12-15",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるスマホをよく見る方へ": {
@@ -16140,14 +16141,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N61",
-    "created": "2026-12-15",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "長岡市で仕事納めに向けて": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N60",
-    "created": "2026-12-15",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいる50代の女性必見": {
@@ -16282,7 +16283,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N64",
-    "created": "2026-12-15",
+    "created": "2026-12-16",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいる立ち仕事の方へ": {
@@ -16487,5 +16488,40 @@
     "variant": "X-kaigo-zutsu-a-kashiwazaki",
     "created": "2026-12-15",
     "acct": "truth"
+  },
+  "見附市で首こりに悩んでいる介護のお仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kubi-a-mitsuke",
+    "created": "2026-12-16",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいるスマホをよく見る方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-zutsu-b-sanjo",
+    "created": "2026-12-16",
+    "acct": "truth"
+  },
+  "柏崎市で頭痛に悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-a-kashiwazaki",
+    "created": "2026-12-16",
+    "acct": "truth"
+  },
+  "長岡市の整体師として冬に伝えたいのは": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O12",
+    "created": "2026-12-16",
+    "acct": "truth"
+  },
+  "動画広告は、最初の1秒で見るか決められます。": {
+    "segment": "MASA_OWNER_TOPIC",
+    "hook": "douga_koukoku",
+    "variant": "DK06",
+    "created": "2026-12-16",
+    "acct": "masa"
   }
 }

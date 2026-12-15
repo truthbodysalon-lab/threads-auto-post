@@ -1,6 +1,6 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-14 18:46",
+  "updated_at": "2026-12-16 00:30",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
   "posts_counted": 200,
   "min_posts_per_hour": 5,
@@ -10,25 +10,25 @@
     "17時台"
   ],
   "weak_hours": [
+    "14時台",
     "12時台",
-    "08時台",
-    "07時台"
+    "08時台"
   ],
   "hours": {
     "06": {
       "posts": 19,
-      "avg_views": 25.1,
-      "median_views": 23
+      "avg_views": 23.5,
+      "median_views": 19
     },
     "07": {
-      "posts": 5,
-      "avg_views": 10.6,
-      "median_views": 7
+      "posts": 3,
+      "avg_views": 6.7,
+      "median_views": 4
     },
     "08": {
       "posts": 18,
-      "avg_views": 12.2,
-      "median_views": 9.0
+      "avg_views": 12.9,
+      "median_views": 9.5
     },
     "09": {
       "posts": 2,
@@ -37,32 +37,32 @@
     },
     "10": {
       "posts": 19,
-      "avg_views": 1151.4,
-      "median_views": 10
+      "avg_views": 1160.8,
+      "median_views": 11
     },
     "12": {
       "posts": 20,
-      "avg_views": 12.3,
-      "median_views": 6.0
+      "avg_views": 14.0,
+      "median_views": 7.5
     },
     "14": {
-      "posts": 20,
-      "avg_views": 16.7,
-      "median_views": 8.0
+      "posts": 19,
+      "avg_views": 17.5,
+      "median_views": 9
     },
     "15": {
       "posts": 1,
-      "avg_views": 7.0,
-      "median_views": 7
+      "avg_views": 25.0,
+      "median_views": 25
     },
     "16": {
       "posts": 20,
-      "avg_views": 36.3,
+      "avg_views": 34.8,
       "median_views": 8.5
     },
     "17": {
       "posts": 19,
-      "avg_views": 76.9,
+      "avg_views": 77.6,
       "median_views": 8
     },
     "18": {
@@ -71,24 +71,24 @@
       "median_views": 3
     },
     "19": {
-      "posts": 18,
-      "avg_views": 113.7,
-      "median_views": 10.5
+      "posts": 19,
+      "avg_views": 108.0,
+      "median_views": 10
     },
     "20": {
-      "posts": 21,
-      "avg_views": 30.9,
-      "median_views": 25
+      "posts": 23,
+      "avg_views": 29.0,
+      "median_views": 16
     },
     "21": {
-      "posts": 15,
-      "avg_views": 38.9,
-      "median_views": 9
+      "posts": 16,
+      "avg_views": 38.1,
+      "median_views": 11.0
     },
     "22": {
-      "posts": 2,
-      "avg_views": 17.0,
-      "median_views": 17.0
+      "posts": 1,
+      "avg_views": 32.0,
+      "median_views": 32
     }
   },
   "note": "平均閲覧数の多い順（本数5本以上の時間帯だけ）。masa本人の指示で、時間帯のルールはこのファイルの実測に合わせて随時更新する。"

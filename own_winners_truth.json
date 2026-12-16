@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3558,
+ "fetched_posts": 3524,
  "own_posts": 61,
  "classification": {
-  "exact_body80": 3471,
+  "exact_body80": 3437,
   "OWN": 61,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 54.0,
- "winner_threshold": 81.0,
+ "account_median_views": 47.5,
+ "winner_threshold": 71.25,
  "winners": [
   {
    "id": "18125202077514991",
@@ -312,6 +312,30 @@
    ],
    "repeats_in_window": 1,
    "text": "鼻うがいオススメです！\nお大事になさってください！"
+  },
+  {
+   "id": "17954110782038362",
+   "views": 77,
+   "date": "2026-10-09",
+   "media": "TEXT_POST",
+   "first_line": "【悲報です】",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "【悲報です】\n頭痛を抱えている人ほど60万損してます"
+  },
+  {
+   "id": "18076689296416564",
+   "views": 72,
+   "date": "2026-09-20",
+   "media": "TEXT_POST",
+   "first_line": "誰が会うかーーー",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "誰が会うかーーー"
   }
  ]
 }

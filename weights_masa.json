@@ -11,18 +11,18 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "ranking": -2.92,
-    "insight": -1.98,
+    "insight": -1.96,
     "cta": -2.79,
-    "story": 17.89,
+    "story": 16.88,
+    "ranking": -2.87,
     "education": -2.65
   },
   "follower_scores": {
-    "story": -0.59,
+    "story": -0.58,
     "insight": 3.0,
-    "ranking": -0.95,
-    "education": -0.79,
-    "cta": -0.66
+    "ranking": -0.96,
+    "education": -0.81,
+    "cta": -0.64
   },
   "line_scores": {
     "insight": 3.0,

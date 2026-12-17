@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "pattern_weights": {
     "insight": 18,
     "education": 1,
@@ -11,18 +11,18 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "insight": -1.96,
+    "insight": -1.99,
     "cta": -2.79,
-    "story": 16.88,
+    "story": 17.94,
     "ranking": -2.87,
     "education": -2.65
   },
   "follower_scores": {
-    "story": -0.58,
+    "story": -0.59,
     "insight": 3.0,
-    "ranking": -0.96,
-    "education": -0.81,
-    "cta": -0.64
+    "ranking": -0.97,
+    "education": -0.82,
+    "cta": -0.62
   },
   "line_scores": {
     "insight": 3.0,

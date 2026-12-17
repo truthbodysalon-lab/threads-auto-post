@@ -186,7 +186,7 @@
   "他院で結果が出なかった人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-12-01",
+    "created": "2026-12-17",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z21_truth"
@@ -217,7 +217,7 @@
   "施術で悪化した経験がある人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-12-01",
+    "created": "2026-12-17",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -3742,7 +3742,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 16,
-    "created": "2026-12-10",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "【肩こりを遠ざける朝の習慣6選】": {
@@ -5320,7 +5320,7 @@
   "提案を、怖がっている院長へ。": {
     "segment": "R12",
     "hook": "high",
-    "created": "2026-12-05",
+    "created": "2026-12-17",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6084,7 +6084,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 45,
-    "created": "2026-11-28",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "『休み明けの月曜に、必ず頭が重くなる』という声を、よく聞きます。": {
@@ -6098,7 +6098,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 10,
-    "created": "2026-12-09",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "インスタで、AIは難しい、丸投げは気持ち悪いと思っている院長へ質問です。": {
@@ -6433,7 +6433,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 15,
-    "created": "2026-12-10"
+    "created": "2026-12-17"
   },
   "ぶっちゃけ、次に何を出すかの答えは、過去の投稿にあります。": {
     "segment": "PRESENT_CTA",
@@ -8393,7 +8393,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 16,
-    "created": "2026-11-26",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "眠れない夜に焦る前に、まず息を長く吐いてみて。": {
@@ -8435,7 +8435,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 8,
-    "created": "2026-12-02",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "湿布を貼る前に、まず痛い場所を指で確かめてみて。": {
@@ -8677,7 +8677,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 26,
-    "created": "2026-12-05",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "頭痛薬の箱が空になるのが早くなったら、薬のほかの原因も探すタイミングです。": {
@@ -8768,7 +8768,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 29,
-    "created": "2026-11-26",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "雨の日は、動き出す前に、まず首の後ろを温めてみて。": {
@@ -9552,7 +9552,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 20,
-    "created": "2026-11-29",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "朝晩が冷え込む時期に、肩が重くなる人いますか？": {
@@ -10893,7 +10893,7 @@
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 8,
-    "created": "2026-11-17"
+    "created": "2026-12-17"
   },
   "頭痛薬を切らせない人へ。": {
     "segment": "T2",
@@ -11964,21 +11964,21 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "shinanogawa",
     "variant": "S08a",
-    "created": "2026-12-16",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "長岡の人なら一度は聞く「米百俵」。": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kome100",
     "variant": "S07b",
-    "created": "2026-12-16",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "ラーメンは長岡の生姜醤油派？": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ramen",
     "variant": "S02b",
-    "created": "2026-12-16",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "頭痛薬を飲む日が、週に何日あるか数えてみて。": {
@@ -12238,7 +12238,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hiroi",
     "variant": "S32a",
-    "created": "2026-12-12",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "『肩の重さに、いつの間にか慣れていた』という声を、よく聞きます。": {
@@ -12882,7 +12882,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sake",
     "variant": "S13a",
-    "created": "2026-12-16",
+    "created": "2026-12-17",
     "acct": "nagaoka"
   },
   "長岡で、川を見ながら": {
@@ -14463,7 +14463,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 51,
-    "created": "2026-12-05",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるママさんへ": {
@@ -15166,7 +15166,7 @@
   "【インスタを続ける3ステップ】": {
     "segment": "I06",
     "hook": "low",
-    "created": "2026-12-07",
+    "created": "2026-12-17",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -15269,7 +15269,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "reel-B",
-    "created": "2026-12-08",
+    "created": "2026-12-17",
     "acct": "masa"
   },
   "インスタの投稿は、毎日を目指すより": {
@@ -16205,7 +16205,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N68",
-    "created": "2026-12-16",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "長岡市で整体をしていると、雪の季節は": {
@@ -16296,14 +16296,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-mama-kubi-b-sanjo",
-    "created": "2026-12-15",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "長岡市で体をみる仕事をしていて": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O17",
-    "created": "2026-12-16",
+    "created": "2026-12-17",
     "acct": "truth"
   },
   "長岡市で年賀状を書いていると": {
@@ -16706,5 +16706,61 @@
     "axis": "insta_pain",
     "variant": null,
     "hypothesis_id": "IP90"
+  },
+  "見附市で首こりに悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kubi-a-mitsuke",
+    "created": "2026-12-17",
+    "acct": "truth"
+  },
+  "小千谷市で肩こりに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kata-a-ojiya",
+    "created": "2026-12-17",
+    "acct": "truth"
+  },
+  "柏崎市で頭痛に悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-b-kashiwazaki",
+    "created": "2026-12-17",
+    "acct": "truth"
+  },
+  "頭痛薬に手を伸ばす前に、まず今日いつから頭が重いかを思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-17",
+    "acct": "truth"
+  },
+  "【頭痛で休日をつぶさないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-17",
+    "acct": "truth"
+  },
+  "夕飯の支度の前に、まず水を一杯飲んでみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-17",
+    "acct": "nagaoka"
+  },
+  "気圧が下がる前の日に、首が締め付けられる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-17",
+    "acct": "nagaoka"
+  },
+  "『子どもにイライラしてしまうのが申し訳ない』という声を、よく聞きます。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-17",
+    "acct": "nagaoka"
   }
 }

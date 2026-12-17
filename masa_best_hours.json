@@ -10,25 +10,25 @@
     "17時台"
   ],
   "weak_hours": [
-    "14時台",
+    "21時台",
     "12時台",
     "08時台"
   ],
   "hours": {
     "06": {
       "posts": 20,
-      "avg_views": 22.9,
-      "median_views": 16.0
+      "avg_views": 23.9,
+      "median_views": 21.5
     },
     "07": {
-      "posts": 3,
-      "avg_views": 6.7,
-      "median_views": 4
+      "posts": 2,
+      "avg_views": 8.0,
+      "median_views": 8.0
     },
     "08": {
       "posts": 18,
-      "avg_views": 13.5,
-      "median_views": 10.0
+      "avg_views": 13.4,
+      "median_views": 9.5
     },
     "09": {
       "posts": 2,
@@ -36,13 +36,13 @@
       "median_views": 11.0
     },
     "10": {
-      "posts": 19,
-      "avg_views": 1162.6,
-      "median_views": 14
+      "posts": 20,
+      "avg_views": 1104.8,
+      "median_views": 12.5
     },
     "12": {
       "posts": 20,
-      "avg_views": 14.7,
+      "avg_views": 14.8,
       "median_views": 8.5
     },
     "14": {
@@ -57,13 +57,13 @@
     },
     "16": {
       "posts": 20,
-      "avg_views": 35.1,
+      "avg_views": 35.5,
       "median_views": 8.0
     },
     "17": {
       "posts": 20,
-      "avg_views": 74.7,
-      "median_views": 10.5
+      "avg_views": 77.3,
+      "median_views": 11.5
     },
     "18": {
       "posts": 1,
@@ -76,19 +76,14 @@
       "median_views": 10.5
     },
     "20": {
-      "posts": 22,
-      "avg_views": 30.3,
-      "median_views": 20.5
+      "posts": 23,
+      "avg_views": 30.6,
+      "median_views": 25
     },
     "21": {
       "posts": 16,
-      "avg_views": 38.9,
-      "median_views": 12.5
-    },
-    "22": {
-      "posts": 1,
-      "avg_views": 32.0,
-      "median_views": 32
+      "avg_views": 15.8,
+      "median_views": 10.5
     }
   },
   "note": "平均閲覧数の多い順（本数5本以上の時間帯だけ）。masa本人の指示で、時間帯のルールはこのファイルの実測に合わせて随時更新する。"

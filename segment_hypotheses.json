@@ -5239,8 +5239,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 0.5,
-        "updated": "2026-12-17"
+        "index": 0.455,
+        "updated": "2026-12-18"
       },
       "evidence": "縛り・まとめ払いを嫌がる人への出し方が分からない(根拠4件・中)。出典: CNS / HYP ST61 / HYP ST63 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5343,8 +5343,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 5.1,
-        "updated": "2026-12-17"
+        "index": 4.636,
+        "updated": "2026-12-18"
       },
       "evidence": "2回目以降で来なくなる・途中で離脱する(根拠5件・中)。出典: B2212(受講生の悩み) / G0403 / G0501 / L0910T（出典IDは repeat_pain_categories.json の source_ids 参照）"
     },
@@ -5682,8 +5682,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 6.871,
-        "updated": "2026-12-17"
+        "index": 7.122,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6265,8 +6265,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 2.6,
-        "updated": "2026-12-17"
+        "index": 2.364,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6312,8 +6312,8 @@
       ],
       "last_result": {
         "n": 2,
-        "index": 0.85,
-        "updated": "2026-12-17"
+        "index": 0.773,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6401,8 +6401,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 0.2,
-        "updated": "2026-12-17"
+        "index": 0.182,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6427,8 +6427,8 @@
       ],
       "last_result": {
         "n": 1,
-        "index": 7.8,
-        "updated": "2026-12-17"
+        "index": 7.091,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6453,8 +6453,8 @@
       ],
       "last_result": {
         "n": 2,
-        "index": 1.8,
-        "updated": "2026-12-17"
+        "index": 1.636,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6479,8 +6479,8 @@
       ],
       "last_result": {
         "n": 2,
-        "index": 1.45,
-        "updated": "2026-12-17"
+        "index": 1.318,
+        "updated": "2026-12-18"
       }
     },
     {
@@ -6632,7 +6632,7 @@
       "hypothesis": "返信に時間を取られて続かない層は、返す時間を先に決める手順に反応する",
       "pain_ids": [],
       "evidence": "講義要点L17（コメント返していると長い時間が経つ）",
-      "status": "untested",
+      "status": "testing",
       "source": "weekly_scan",
       "posts": [
         {
@@ -6643,7 +6643,12 @@
           "hook": "high",
           "text": "インスタの返信は、気づくたびに返すほど続かなくなります。\n時間が足りない院長ほど、返す回数を決める。\n\n・開くのは昼と夜\n・同じ質問は型で返す\n・残りの時間は撮る\n\n返す時間を決めた人から、出す時間が戻ります。\n[COMMENT]\n① 直近のコメントとDMを見返す\n② 同じ内容の返事を「保存した返信」に登録する\n③ 返事は昼と夜の2回だけ開く\n\n今日は、返事を1つ登録してください。"
         }
-      ]
+      ],
+      "last_result": {
+        "n": 1,
+        "index": 2.182,
+        "updated": "2026-12-18"
+      }
     },
     {
       "id": "IP91",

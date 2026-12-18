@@ -31,9 +31,9 @@
     "quote_empathy": 0.28,
     "ranking": -0.54,
     "keisei_casual": -0.65,
-    "keisei_target": -0.21,
+    "keisei_target": -0.2,
     "story": 0.1,
-    "question": -0.73
+    "question": -0.74
   },
   "line_scores": {}
 }

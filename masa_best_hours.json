@@ -1,6 +1,6 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-17 11:00",
+  "updated_at": "2026-12-18 09:41",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
   "posts_counted": 200,
   "min_posts_per_hour": 5,
@@ -10,15 +10,15 @@
     "17時台"
   ],
   "weak_hours": [
-    "21時台",
     "12時台",
+    "21時台",
     "08時台"
   ],
   "hours": {
     "06": {
       "posts": 20,
-      "avg_views": 23.9,
-      "median_views": 21.5
+      "avg_views": 25.1,
+      "median_views": 23.5
     },
     "07": {
       "posts": 2,
@@ -28,7 +28,7 @@
     "08": {
       "posts": 18,
       "avg_views": 13.4,
-      "median_views": 9.5
+      "median_views": 10.5
     },
     "09": {
       "posts": 2,
@@ -36,19 +36,19 @@
       "median_views": 11.0
     },
     "10": {
-      "posts": 20,
-      "avg_views": 1104.8,
-      "median_views": 12.5
+      "posts": 19,
+      "avg_views": 1163.7,
+      "median_views": 14
     },
     "12": {
       "posts": 20,
-      "avg_views": 14.8,
-      "median_views": 8.5
+      "avg_views": 15.3,
+      "median_views": 9.5
     },
     "14": {
       "posts": 19,
-      "avg_views": 17.7,
-      "median_views": 9
+      "avg_views": 18.1,
+      "median_views": 11
     },
     "15": {
       "posts": 1,
@@ -57,13 +57,13 @@
     },
     "16": {
       "posts": 20,
-      "avg_views": 35.5,
+      "avg_views": 29.4,
       "median_views": 8.0
     },
     "17": {
       "posts": 20,
       "avg_views": 77.3,
-      "median_views": 11.5
+      "median_views": 10.5
     },
     "18": {
       "posts": 1,
@@ -73,17 +73,17 @@
     "19": {
       "posts": 18,
       "avg_views": 113.5,
-      "median_views": 10.5
+      "median_views": 10.0
     },
     "20": {
       "posts": 23,
-      "avg_views": 30.6,
+      "avg_views": 30.9,
       "median_views": 25
     },
     "21": {
-      "posts": 16,
-      "avg_views": 15.8,
-      "median_views": 10.5
+      "posts": 17,
+      "avg_views": 15.2,
+      "median_views": 9
     }
   },
   "note": "平均閲覧数の多い順（本数5本以上の時間帯だけ）。masa本人の指示で、時間帯のルールはこのファイルの実測に合わせて随時更新する。"

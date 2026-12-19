@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-19 09:34",
+  "updated_at": "2026-12-19 09:55",
   "total_posts": 200,
   "total_likes": 23,
-  "total_views": 17188,
-  "total_replies": 314,
+  "total_views": 17142,
+  "total_replies": 316,
   "avg_likes": 0.12,
-  "avg_views": 85.94,
+  "avg_views": 85.71,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.12,
   "top10_by_likes": [
@@ -145,9 +145,9 @@
   ],
   "worst10_by_views": [
     {
-      "text": "雪の日も通いやすいように、院の前に専用駐車場があります。\n長岡駅から車で5分、1日3名限定の完全予約制です。",
-      "views": 6,
-      "date": "2026-12-18"
+      "text": "子どもの予定を優先して、自分の体はいつも後回し。\nそんな方こそ、まずはLINEで症状を聞かせてください（無料）。",
+      "views": 7,
+      "date": "2026-12-13"
     },
     {
       "text": "デスクワークの長岡市の方へ。\n足元が冷える日は、肩こりの原因が首より下にあることがあります。ひざ掛けを1枚、試してみてください。",
@@ -190,21 +190,21 @@
       "date": "2026-12-17"
     },
     {
-      "text": "子どもとの予定の日に限って、頭が痛くなる。\nあなたの頭痛のタイプと今日からできる対策が、10問でわかります（無料）。",
+      "text": "三条市で肩こりに悩んでいるスマホをよく見る方へ\n肩こりは、毎日の姿勢から見直せます。",
       "views": 0,
       "date": "2026-12-19"
     }
   ],
   "performance_by_length": {
-    "50〜100字": {
-      "count": 86,
-      "avg_likes": 0.07,
-      "avg_views": 104.14
-    },
     "〜50字": {
-      "count": 104,
+      "count": 105,
       "avg_likes": 0.15,
-      "avg_views": 68.85
+      "avg_views": 68.2
+    },
+    "50〜100字": {
+      "count": 85,
+      "avg_likes": 0.07,
+      "avg_views": 104.81
     },
     "100〜150字": {
       "count": 9,

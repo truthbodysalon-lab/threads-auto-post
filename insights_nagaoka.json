@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-19 09:35",
+  "updated_at": "2026-12-19 09:56",
   "total_posts": 200,
   "total_likes": 5,
-  "total_views": 18933,
-  "total_replies": 287,
+  "total_views": 18870,
+  "total_replies": 288,
   "avg_likes": 0.03,
-  "avg_views": 94.67,
+  "avg_views": 94.35,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.03,
   "top10_by_likes": [
@@ -46,16 +46,23 @@
       "date": "2026-12-13"
     },
     {
-      "text": "寝ても取れない肩の重さ、\n実はスマホの見すぎが原因のことがほとんどです。",
+      "text": "頭痛対策が効かないのは、タイプが違うからかもしれません。\n温めるべき頭痛と、冷やすべき頭痛は真逆です。",
       "likes": 0,
       "views": 0,
+      "replies": 2,
+      "date": "2026-12-19"
+    },
+    {
+      "text": "寝ても取れない肩の重さ、\n実はスマホの見すぎが原因のことがほとんどです。",
+      "likes": 0,
+      "views": 2,
       "replies": 3,
       "date": "2026-12-19"
     },
     {
       "text": "オフィスワークで肩が重い人へ。",
       "likes": 0,
-      "views": 10,
+      "views": 14,
       "replies": 1,
       "date": "2026-12-18"
     },
@@ -69,15 +76,8 @@
     {
       "text": "保存して、思い出した時にやってみてください。",
       "likes": 0,
-      "views": 31,
+      "views": 32,
       "replies": 0,
-      "date": "2026-12-18"
-    },
-    {
-      "text": "頭痛の日をカレンダーに丸するだけで、原因が見え始めます。\n天気・寝不足・PC時間…パターンは人それぞれ。",
-      "likes": 0,
-      "views": 76,
-      "replies": 2,
       "date": "2026-12-18"
     }
   ],
@@ -185,7 +185,7 @@
       "date": "2026-12-17"
     },
     {
-      "text": "寝ても取れない肩の重さ、\n実はスマホの見すぎが原因のことがほとんどです。",
+      "text": "頭痛対策が効かないのは、タイプが違うからかもしれません。\n温めるべき頭痛と、冷やすべき頭痛は真逆です。",
       "views": 0,
       "date": "2026-12-19"
     },
@@ -196,15 +196,15 @@
     }
   ],
   "performance_by_length": {
-    "〜50字": {
-      "count": 85,
-      "avg_likes": 0.04,
-      "avg_views": 136.58
-    },
     "50〜100字": {
-      "count": 99,
+      "count": 100,
       "avg_likes": 0.02,
-      "avg_views": 71.86
+      "avg_views": 71.14
+    },
+    "〜50字": {
+      "count": 84,
+      "avg_likes": 0.04,
+      "avg_views": 137.45
     },
     "100〜150字": {
       "count": 13,

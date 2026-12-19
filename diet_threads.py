@@ -275,6 +275,10 @@ def is_pause_error(msg: str) -> bool:
     for c in re.findall(r"\"(?:error_)?(?:sub)?code\"\s*:\s*(\d+)", m):
         if int(c) in PAUSE_CODES or int(c) in PAUSE_SUBCODES:
             return True
+    # 2026-12-19: 5xx は「OAuthException」と書かれていてもMeta側の一時的な不具合。
+    # 12/14に code 1（unknown error）の500で頭痛・ダイエットが5日間止まったため、停止せずその回だけ見送る
+    if mt and mt.group(1).startswith("5"):
+        return False
     if any(w in low for w in PAUSE_WORDS):
         return True
     return False

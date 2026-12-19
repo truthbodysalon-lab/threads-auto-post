@@ -333,7 +333,8 @@ class TestPause(Base):
                   'HTTP 403: you are temporarily blocked', 'HTTP 400: spam detected', 'HTTP 400: policy violation',
                   'HTTP 400: 一時的に制限されています']:
             self.assertTrue(D.is_pause_error(m), m)
-        for m in ['HTTP 500: Internal Server Error', 'HTTP 503: unavailable', '通信エラー: timed out', 'HTTP 400: bad param']:
+        for m in ['HTTP 500: Internal Server Error', 'HTTP 503: unavailable',
+                  'HTTP 500: {"error":{"message":"An unknown error has occurred.","type":"OAuthException","code":1}}', '通信エラー: timed out', 'HTTP 400: bad param']:
             self.assertFalse(D.is_pause_error(m), m)
 
     def test_publish_429_creates_pause_and_notifies_once(self):

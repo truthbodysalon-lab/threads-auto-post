@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-20 08:55",
+  "updated_at": "2026-12-20 09:02",
   "total_posts": 200,
   "total_likes": 4,
-  "total_views": 18187,
+  "total_views": 18201,
   "total_replies": 292,
   "avg_likes": 0.02,
-  "avg_views": 90.94,
+  "avg_views": 91.0,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.02,
   "top10_by_likes": [
@@ -55,7 +55,7 @@
     {
       "text": "寝ても取れない肩の重さ、\n実は寝姿勢の悪さが原因のことがほとんどです。",
       "likes": 0,
-      "views": 135,
+      "views": 149,
       "replies": 3,
       "date": "2026-12-19"
     },
@@ -199,7 +199,7 @@
     "〜50字": {
       "count": 78,
       "avg_likes": 0.04,
-      "avg_views": 143.04
+      "avg_views": 143.22
     },
     "50〜100字": {
       "count": 107,

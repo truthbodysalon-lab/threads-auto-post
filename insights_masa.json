@@ -1,13 +1,13 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-20 08:56",
+  "updated_at": "2026-12-20 09:03",
   "total_posts": 200,
   "total_likes": 48,
-  "total_views": 28524,
-  "total_replies": 429,
+  "total_views": 28518,
+  "total_replies": 426,
   "avg_likes": 0.24,
-  "avg_views": 142.62,
-  "recent_7days_count": 70,
+  "avg_views": 142.59,
+  "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.11,
   "top10_by_likes": [
     {
@@ -145,11 +145,6 @@
   ],
   "worst10_by_views": [
     {
-      "text": "グーグルマップで上に出る工夫は、たった1つだけ、毎日やればいいです。\n\n・今日は1サイトだけ登録する\n・店名・住所・電話は、メモからコピペ\n・登録したサイト名を",
-      "views": 2,
-      "date": "2026-12-11"
-    },
-    {
       "text": "「何から直せばいいか分からない」院長へ。今日で終わりにします。\n3問に答える→僕からアドバイスが届く。それだけです。\n無料診断、プロフィールのリンクから。",
       "views": 2,
       "date": "2026-12-11"
@@ -193,23 +188,28 @@
       "text": "ぶっちゃけ、投稿文はゼロから書くより、直す方が速い。\nサロンオーナー向けに、AIに直してもらう頼み方を3本そろえました。\n\n1行目の書き換え。\n文字数を減らす。",
       "views": 1,
       "date": "2026-12-01"
+    },
+    {
+      "text": "夜行バスで長岡▶︎東京\n新幹線で東京▶︎名古屋\n今日も楽しい1日が始まるので最高です。",
+      "views": 0,
+      "date": "2026-12-19"
     }
   ],
   "performance_by_length": {
+    "〜50字": {
+      "count": 84,
+      "avg_likes": 0.45,
+      "avg_views": 319.68
+    },
     "50〜100字": {
       "count": 67,
       "avg_likes": 0.07,
       "avg_views": 16.78
     },
-    "〜50字": {
-      "count": 83,
-      "avg_likes": 0.46,
-      "avg_views": 323.53
-    },
     "100〜150字": {
-      "count": 38,
-      "avg_likes": 0.13,
-      "avg_views": 11.05
+      "count": 37,
+      "avg_likes": 0.14,
+      "avg_views": 11.19
     },
     "150字以上": {
       "count": 12,

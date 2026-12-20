@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-20 08:54",
+  "updated_at": "2026-12-20 09:02",
   "total_posts": 200,
   "total_likes": 18,
-  "total_views": 16289,
+  "total_views": 16292,
   "total_replies": 322,
   "avg_likes": 0.09,
-  "avg_views": 81.44,
+  "avg_views": 81.46,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.09,
   "top10_by_likes": [
@@ -185,12 +185,12 @@
       "date": "2026-12-17"
     },
     {
-      "text": "整体に行くほどなのか、まだ迷っている方へ。\nいまの症状をLINEで送ってもらえれば、来院が必要かどうかも正直にお答えします。",
-      "views": 0,
+      "text": "柏崎市で首こりに悩んでいるデスクワークの方必見\nその首の重さ、頭の位置から見直せます。",
+      "views": 2,
       "date": "2026-12-19"
     },
     {
-      "text": "柏崎市で首こりに悩んでいるデスクワークの方必見\nその首の重さ、頭の位置から見直せます。",
+      "text": "整体に行くほどなのか、まだ迷っている方へ。\nいまの症状をLINEで送ってもらえれば、来院が必要かどうかも正直にお答えします。",
       "views": 0,
       "date": "2026-12-19"
     }
@@ -204,7 +204,7 @@
     "〜50字": {
       "count": 104,
       "avg_likes": 0.12,
-      "avg_views": 69.7
+      "avg_views": 69.73
     },
     "100〜150字": {
       "count": 10,

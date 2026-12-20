@@ -284,7 +284,7 @@
   "月に何度も頭痛薬を飲む人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-12-04",
+    "created": "2026-12-20",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z05_truth"
@@ -2436,7 +2436,7 @@
   "頭が重い日がときどきある人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-12-04",
+    "created": "2026-12-20",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "ZC02_nagaoka"
@@ -2709,7 +2709,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 19,
-    "created": "2026-12-13",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "インスタで、ハッシュタグと投稿時間で伸ばそうとしている院長へ。": {
@@ -5116,7 +5116,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 3,
-    "created": "2026-12-13",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "【同じ姿勢のあとが一番つらい人の習慣6選】": {
@@ -5223,7 +5223,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 9,
-    "created": "2026-11-21",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "『夕方になると頭がズキズキする』という声を、よく聞きます。": {
@@ -5660,7 +5660,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 48,
-    "created": "2026-11-26",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "『水分は、コーヒーとお茶ばかり』という声を、よく聞きます。": {
@@ -6597,7 +6597,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 14,
-    "created": "2026-12-19"
+    "created": "2026-12-20"
   },
   "困っていることは、黙っていない。": {
     "segment": "HAKASE",
@@ -7526,7 +7526,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 2,
-    "created": "2026-12-13"
+    "created": "2026-12-20"
   },
   "投稿ネタは、考えるものではなく拾うものです。": {
     "segment": "PRESENT_CTA",
@@ -8097,7 +8097,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 1,
-    "created": "2026-12-01",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "歩き出す前に、まず首の後ろを温めてみて。": {
@@ -8256,7 +8256,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 6,
-    "created": "2026-11-28",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "雨が続く週は、頭の重さがたまりやすい人へ。": {
@@ -9693,7 +9693,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 35,
-    "created": "2026-11-28",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "頭痛薬のあとに眠くなる日は、首の後ろを温めて早めに横になってみて。": {
@@ -10795,14 +10795,14 @@
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 0,
-    "created": "2026-12-17"
+    "created": "2026-12-20"
   },
   "AIで時短したい。でも難しそう。": {
     "segment": "PRESENT_CTA",
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 1,
-    "created": "2026-12-16"
+    "created": "2026-12-20"
   },
   "頭痛薬を飲む回数が増えた月は、寝る姿勢も見てみて。": {
     "segment": "own_adapt",
@@ -11901,7 +11901,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-kata-b-mitsuke",
-    "created": "2026-11-26",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "長岡市で首こりに悩んでいるママさん必見": {
@@ -12084,7 +12084,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sekihan",
     "variant": "S05b",
-    "created": "2026-12-08",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "タイヤ交換、自分でやる派ですか？": {
@@ -12217,7 +12217,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "touyu",
     "variant": "S27a",
-    "created": "2026-12-12",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "大手通を歩くの、最近は": {
@@ -12329,7 +12329,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-desk-zutsu-b-kashiwazaki",
-    "created": "2026-11-27",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "長岡市で整体院を開いて5年目ですが": {
@@ -12378,7 +12378,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "ramen",
     "variant": "S02a",
-    "created": "2026-12-19",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "週末に寺泊まで魚を買いに行く": {
@@ -14428,7 +14428,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 24,
-    "created": "2026-12-05",
+    "created": "2026-12-20",
     "acct": "nagaoka"
   },
   "朝のスマホを開く前に、まず両腕を上に伸ばしてみて。": {
@@ -14962,7 +14962,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 52,
-    "created": "2026-12-07",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "大掃除を始める前に、まず肩を後ろへ大きく回してみて。": {
@@ -15076,7 +15076,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 61,
-    "created": "2026-12-07",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "鎮痛剤の箱が早く減る月は、暮らしも一緒に振り返ってみて。": {
@@ -16618,7 +16618,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w50-kata-a-ojiya",
-    "created": "2026-12-16",
+    "created": "2026-12-20",
     "acct": "truth"
   },
   "長岡市で肩こりをみている立場から": {
@@ -16850,5 +16850,54 @@
     "variant": "X-hoiku-kata-a-mitsuke",
     "created": "2026-12-20",
     "acct": "truth"
+  },
+  "三条市で首こりに悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kubi-b-sanjo",
+    "created": "2026-12-20",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず今日いちども上を向いていないか思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-20",
+    "acct": "truth"
+  },
+  "家族と出かけた翌日に、頭が重くなる人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-20",
+    "acct": "truth"
+  },
+  "【年末年始の休みを頭痛でつぶさないための習慣6選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-20",
+    "acct": "truth"
+  },
+  "大掃除で高い棚を拭く前に、まず踏み台を出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-20",
+    "acct": "nagaoka"
+  },
+  "【冷え込む長岡の朝に、頭を重くしないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-20",
+    "acct": "nagaoka"
+  },
+  "『余裕がない』と感じる日、肩が上がっていませんか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-20",
+    "acct": "nagaoka"
   }
 }

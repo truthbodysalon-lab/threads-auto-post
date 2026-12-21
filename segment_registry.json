@@ -5983,7 +5983,7 @@
   "提案が苦手で、話しすぎてしまう院長へ。": {
     "segment": "R04",
     "hook": "high",
-    "created": "2026-12-09",
+    "created": "2026-12-21",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6960,7 +6960,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 16,
-    "created": "2026-12-15"
+    "created": "2026-12-21"
   },
   "投稿は、出して終わりにしない。": {
     "segment": "HAKASE",
@@ -10767,7 +10767,7 @@
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 9,
-    "created": "2026-12-18"
+    "created": "2026-12-21"
   },
   "AIを入れたいけど、失敗したくない。": {
     "segment": "PRESENT_CTA",
@@ -10795,7 +10795,7 @@
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 0,
-    "created": "2026-12-20"
+    "created": "2026-12-21"
   },
   "AIで時短したい。でも難しそう。": {
     "segment": "PRESENT_CTA",
@@ -12105,7 +12105,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "catch_copy",
     "variant": "CC01",
-    "created": "2026-12-13",
+    "created": "2026-12-21",
     "acct": "masa"
   },
   "頭痛薬を毎日のように飲む人へ。": {

@@ -1,6 +1,6 @@
 {
   "acct": "masa",
-  "generated_at": "2026-12-20 10:43",
+  "generated_at": "2026-12-21 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -13,16 +13,16 @@
     ]
   },
   "registry_loaded": 1128,
-  "log_entries": 8916,
+  "log_entries": 8923,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 69,
-        "median_views": 10,
-        "mean_views": 12.2,
-        "p90_views": 24.4
+        "n": 66,
+        "median_views": 11.0,
+        "mean_views": 13.0,
+        "p90_views": 24.0
       },
-      "unregistered_n": 64,
+      "unregistered_n": 61,
       "segment_hook": {
         "I01__low": {
           "n": 0,
@@ -41,7 +41,7 @@
           "p90_views": 26,
           "like_rate": 0.0385,
           "reply_rate": 0.0385,
-          "index": 2.6,
+          "index": 2.364,
           "verdict": "判定保留"
         },
         "I02__low": {
@@ -81,7 +81,7 @@
           "p90_views": 11,
           "like_rate": 0.0,
           "reply_rate": 0.0909,
-          "index": 1.1,
+          "index": 1.0,
           "verdict": "判定保留"
         },
         "I04__low": {
@@ -141,7 +141,7 @@
           "p90_views": 24,
           "like_rate": 0.0,
           "reply_rate": 0.0417,
-          "index": 2.4,
+          "index": 2.182,
           "verdict": "判定保留"
         },
         "I07__low": {
@@ -201,7 +201,7 @@
           "p90_views": 5,
           "like_rate": 0.0,
           "reply_rate": 0.2,
-          "index": 0.5,
+          "index": 0.455,
           "verdict": "判定保留"
         },
         "I10__low": {
@@ -373,7 +373,7 @@
           "p90_views": 26,
           "like_rate": 0.0385,
           "reply_rate": 0.0385,
-          "index": 2.6,
+          "index": 2.364,
           "verdict": "判定保留"
         },
         "I02": {
@@ -393,7 +393,7 @@
           "p90_views": 11,
           "like_rate": 0.0,
           "reply_rate": 0.0909,
-          "index": 1.1,
+          "index": 1.0,
           "verdict": "判定保留"
         },
         "I04": {
@@ -423,7 +423,7 @@
           "p90_views": 24,
           "like_rate": 0.0,
           "reply_rate": 0.0417,
-          "index": 2.4,
+          "index": 2.182,
           "verdict": "判定保留"
         },
         "I07": {
@@ -453,7 +453,7 @@
           "p90_views": 5,
           "like_rate": 0.0,
           "reply_rate": 0.2,
-          "index": 0.5,
+          "index": 0.455,
           "verdict": "判定保留"
         },
         "I10": {
@@ -569,7 +569,7 @@
           "median_views": 17,
           "mean_views": 17,
           "p90_views": 17,
-          "index": 1.7,
+          "index": 1.545,
           "verdict": "判定保留"
         },
         "D【N選】": {
@@ -593,7 +593,7 @@
           "median_views": 17,
           "mean_views": 17,
           "p90_views": 17,
-          "index": 1.7,
+          "index": 1.545,
           "verdict": "判定保留"
         }
       },
@@ -1479,7 +1479,7 @@
           "segment": "I01",
           "like_rate": 0.0385,
           "reply_rate": 0.0385,
-          "index": 2.6,
+          "index": 2.364,
           "verdict": "判定保留"
         },
         "IP79": {
@@ -1501,7 +1501,7 @@
           "segment": "I03",
           "like_rate": 0.0,
           "reply_rate": 0.0909,
-          "index": 1.1,
+          "index": 1.0,
           "verdict": "判定保留"
         },
         "IP81": {
@@ -1611,7 +1611,7 @@
           "segment": "I06",
           "like_rate": 0.0,
           "reply_rate": 0.0417,
-          "index": 2.4,
+          "index": 2.182,
           "verdict": "判定保留"
         },
         "IP91": {
@@ -1622,7 +1622,7 @@
           "segment": "I09",
           "like_rate": 0.0,
           "reply_rate": 0.2,
-          "index": 0.5,
+          "index": 0.455,
           "verdict": "判定保留"
         },
         "SN01_masa": {
@@ -1662,12 +1662,12 @@
     },
     "14d": {
       "baseline": {
-        "n": 137,
-        "median_views": 10,
-        "mean_views": 32.0,
-        "p90_views": 35.8
+        "n": 134,
+        "median_views": 11.0,
+        "mean_views": 31.8,
+        "p90_views": 31.0
       },
-      "unregistered_n": 130,
+      "unregistered_n": 128,
       "segment_hook": {
         "I01__low": {
           "n": 0,
@@ -1686,7 +1686,7 @@
           "p90_views": 26,
           "like_rate": 0.0385,
           "reply_rate": 0.0385,
-          "index": 2.6,
+          "index": 2.364,
           "verdict": "判定保留"
         },
         "I02__low": {
@@ -1710,13 +1710,13 @@
           "verdict": "判定保留"
         },
         "I03__low": {
-          "n": 1,
-          "median_views": 6,
-          "mean_views": 6,
-          "p90_views": 6,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.1667,
-          "index": 0.6,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "I03__high": {
@@ -1726,7 +1726,7 @@
           "p90_views": 11,
           "like_rate": 0.0,
           "reply_rate": 0.0909,
-          "index": 1.1,
+          "index": 1.0,
           "verdict": "判定保留"
         },
         "I04__low": {
@@ -1786,7 +1786,7 @@
           "p90_views": 24,
           "like_rate": 0.0,
           "reply_rate": 0.0417,
-          "index": 2.4,
+          "index": 2.182,
           "verdict": "判定保留"
         },
         "I07__low": {
@@ -1846,7 +1846,7 @@
           "p90_views": 5,
           "like_rate": 0.0,
           "reply_rate": 0.2,
-          "index": 0.5,
+          "index": 0.455,
           "verdict": "判定保留"
         },
         "I10__low": {
@@ -1936,7 +1936,7 @@
           "p90_views": 7,
           "like_rate": 0.0,
           "reply_rate": 0.1429,
-          "index": 0.7,
+          "index": 0.636,
           "verdict": "判定保留"
         },
         "I14__high": {
@@ -2018,7 +2018,7 @@
           "p90_views": 26,
           "like_rate": 0.0385,
           "reply_rate": 0.0385,
-          "index": 2.6,
+          "index": 2.364,
           "verdict": "判定保留"
         },
         "I02": {
@@ -2032,13 +2032,13 @@
           "verdict": "判定保留"
         },
         "I03": {
-          "n": 2,
-          "median_views": 8.5,
-          "mean_views": 8.5,
-          "p90_views": 10.5,
+          "n": 1,
+          "median_views": 11,
+          "mean_views": 11,
+          "p90_views": 11,
           "like_rate": 0.0,
-          "reply_rate": 0.1176,
-          "index": 0.85,
+          "reply_rate": 0.0909,
+          "index": 1.0,
           "verdict": "判定保留"
         },
         "I04": {
@@ -2068,7 +2068,7 @@
           "p90_views": 24,
           "like_rate": 0.0,
           "reply_rate": 0.0417,
-          "index": 2.4,
+          "index": 2.182,
           "verdict": "判定保留"
         },
         "I07": {
@@ -2098,7 +2098,7 @@
           "p90_views": 5,
           "like_rate": 0.0,
           "reply_rate": 0.2,
-          "index": 0.5,
+          "index": 0.455,
           "verdict": "判定保留"
         },
         "I10": {
@@ -2148,7 +2148,7 @@
           "p90_views": 7,
           "like_rate": 0.0,
           "reply_rate": 0.1429,
-          "index": 0.7,
+          "index": 0.636,
           "verdict": "判定保留"
         },
         "I15": {
@@ -2214,7 +2214,7 @@
           "median_views": 17,
           "mean_views": 17,
           "p90_views": 17,
-          "index": 1.7,
+          "index": 1.545,
           "verdict": "判定保留"
         },
         "D【N選】": {
@@ -2238,7 +2238,7 @@
           "median_views": 17,
           "mean_views": 17,
           "p90_views": 17,
-          "index": 1.7,
+          "index": 1.545,
           "verdict": "判定保留"
         }
       },
@@ -2256,7 +2256,7 @@
           "median_views": 99,
           "mean_views": 99,
           "p90_views": 99,
-          "index": 9.9,
+          "index": 9.0,
           "verdict": "判定保留"
         },
         "転載 全体": {
@@ -2264,7 +2264,7 @@
           "median_views": 99,
           "mean_views": 99,
           "p90_views": 99,
-          "index": 9.9,
+          "index": 9.0,
           "verdict": "判定保留"
         }
       },
@@ -3124,7 +3124,7 @@
           "segment": "I01",
           "like_rate": 0.0385,
           "reply_rate": 0.0385,
-          "index": 2.6,
+          "index": 2.364,
           "verdict": "判定保留"
         },
         "IP79": {
@@ -3139,14 +3139,14 @@
           "verdict": "判定保留"
         },
         "IP80": {
-          "n": 2,
-          "median_views": 8.5,
-          "mean_views": 8.5,
-          "p90_views": 10.5,
+          "n": 1,
+          "median_views": 11,
+          "mean_views": 11,
+          "p90_views": 11,
           "segment": "I03",
           "like_rate": 0.0,
-          "reply_rate": 0.1176,
-          "index": 0.85,
+          "reply_rate": 0.0909,
+          "index": 1.0,
           "verdict": "判定保留"
         },
         "IP81": {
@@ -3223,7 +3223,7 @@
           "segment": "I14",
           "like_rate": 0.0,
           "reply_rate": 0.1429,
-          "index": 0.7,
+          "index": 0.636,
           "verdict": "判定保留"
         },
         "IP88": {
@@ -3256,7 +3256,7 @@
           "segment": "I06",
           "like_rate": 0.0,
           "reply_rate": 0.0417,
-          "index": 2.4,
+          "index": 2.182,
           "verdict": "判定保留"
         },
         "IP91": {
@@ -3267,7 +3267,7 @@
           "segment": "I09",
           "like_rate": 0.0,
           "reply_rate": 0.2,
-          "index": 0.5,
+          "index": 0.455,
           "verdict": "判定保留"
         },
         "SN01_masa": {
@@ -3307,10 +3307,10 @@
     },
     "30d": {
       "baseline": {
-        "n": 194,
+        "n": 192,
         "median_views": 11.0,
-        "mean_views": 144.8,
-        "p90_views": 61.4
+        "mean_views": 146.1,
+        "p90_views": 59.3
       },
       "unregistered_n": 183,
       "segment_hook": {
@@ -3525,13 +3525,13 @@
           "verdict": "判定保留"
         },
         "I11__high": {
-          "n": 1,
-          "median_views": 78,
-          "mean_views": 78,
-          "p90_views": 78,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.0128,
-          "index": 7.091,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "I12__low": {
@@ -3565,13 +3565,13 @@
           "verdict": "判定保留"
         },
         "I13__high": {
-          "n": 1,
-          "median_views": 3,
-          "mean_views": 3,
-          "p90_views": 3,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.3333,
-          "index": 0.273,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "I14__low": {
@@ -3757,13 +3757,13 @@
           "verdict": "判定保留"
         },
         "I11": {
-          "n": 1,
-          "median_views": 78,
-          "mean_views": 78,
-          "p90_views": 78,
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
           "like_rate": 0.0,
-          "reply_rate": 0.0128,
-          "index": 7.091,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "I12": {
@@ -3777,13 +3777,13 @@
           "verdict": "判定保留"
         },
         "I13": {
-          "n": 2,
-          "median_views": 18.0,
-          "mean_views": 18,
-          "p90_views": 30.0,
-          "like_rate": 0.0278,
-          "reply_rate": 0.0556,
-          "index": 1.636,
+          "n": 1,
+          "median_views": 33,
+          "mean_views": 33,
+          "p90_views": 33,
+          "like_rate": 0.0303,
+          "reply_rate": 0.0303,
+          "index": 3.0,
           "verdict": "判定保留"
         },
         "I14": {
@@ -4839,25 +4839,25 @@
           "verdict": "判定保留"
         },
         "IP85": {
-          "n": 1,
-          "median_views": 78,
-          "mean_views": 78,
-          "p90_views": 78,
-          "segment": "I11",
+          "n": 0,
+          "median_views": 0,
+          "mean_views": 0,
+          "p90_views": 0,
+          "segment": null,
           "like_rate": 0.0,
-          "reply_rate": 0.0128,
-          "index": 7.091,
+          "reply_rate": 0.0,
+          "index": 0.0,
           "verdict": "判定保留"
         },
         "IP86": {
-          "n": 2,
-          "median_views": 18.0,
-          "mean_views": 18,
-          "p90_views": 30.0,
+          "n": 1,
+          "median_views": 33,
+          "mean_views": 33,
+          "p90_views": 33,
           "segment": "I13",
-          "like_rate": 0.0278,
-          "reply_rate": 0.0556,
-          "index": 1.636,
+          "like_rate": 0.0303,
+          "reply_rate": 0.0303,
+          "index": 3.0,
           "verdict": "判定保留"
         },
         "IP87": {
@@ -5053,13 +5053,13 @@
       "verdict": "判定保留"
     },
     "I11": {
-      "n": 1,
-      "median_views": 78,
-      "mean_views": 78,
-      "p90_views": 78,
+      "n": 0,
+      "median_views": 0,
+      "mean_views": 0,
+      "p90_views": 0,
       "like_rate": 0.0,
-      "reply_rate": 0.0128,
-      "index": 7.091,
+      "reply_rate": 0.0,
+      "index": 0.0,
       "verdict": "判定保留"
     },
     "I12": {
@@ -5073,13 +5073,13 @@
       "verdict": "判定保留"
     },
     "I13": {
-      "n": 2,
-      "median_views": 18.0,
-      "mean_views": 18,
-      "p90_views": 30.0,
-      "like_rate": 0.0278,
-      "reply_rate": 0.0556,
-      "index": 1.636,
+      "n": 1,
+      "median_views": 33,
+      "mean_views": 33,
+      "p90_views": 33,
+      "like_rate": 0.0303,
+      "reply_rate": 0.0303,
+      "index": 3.0,
       "verdict": "判定保留"
     },
     "I14": {
@@ -6059,25 +6059,25 @@
       "verdict": "判定保留"
     },
     "IP85": {
-      "n": 1,
-      "median_views": 78,
-      "mean_views": 78,
-      "p90_views": 78,
-      "segment": "I11",
+      "n": 0,
+      "median_views": 0,
+      "mean_views": 0,
+      "p90_views": 0,
+      "segment": null,
       "like_rate": 0.0,
-      "reply_rate": 0.0128,
-      "index": 7.091,
+      "reply_rate": 0.0,
+      "index": 0.0,
       "verdict": "判定保留"
     },
     "IP86": {
-      "n": 2,
-      "median_views": 18.0,
-      "mean_views": 18,
-      "p90_views": 30.0,
+      "n": 1,
+      "median_views": 33,
+      "mean_views": 33,
+      "p90_views": 33,
       "segment": "I13",
-      "like_rate": 0.0278,
-      "reply_rate": 0.0556,
-      "index": 1.636,
+      "like_rate": 0.0303,
+      "reply_rate": 0.0303,
+      "index": 3.0,
       "verdict": "判定保留"
     },
     "IP87": {

@@ -1,10 +1,10 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-21 09:26",
+  "updated_at": "2026-12-21 09:45",
   "total_posts": 200,
   "total_likes": 1,
   "total_views": 15629,
-  "total_replies": 291,
+  "total_replies": 293,
   "avg_likes": 0.01,
   "avg_views": 78.14,
   "recent_7days_count": 200,
@@ -18,9 +18,16 @@
       "date": "2026-12-14"
     },
     {
-      "text": "「肩こり、もう諦めてた」",
+      "text": "天気が崩れる前に頭が痛くなる人と、夕方に痛くなる人。\n実は対策がまったく違います。",
       "likes": 0,
       "views": 6,
+      "replies": 2,
+      "date": "2026-12-21"
+    },
+    {
+      "text": "「肩こり、もう諦めてた」",
+      "likes": 0,
+      "views": 9,
       "replies": 3,
       "date": "2026-12-20"
     },
@@ -70,13 +77,6 @@
       "text": "頭痛を年のせいにするのは、まだ早いかもしれません。\n同じ動きの繰り返しが原因になっていることがあります。\n当院では普段の動きから一緒に確かめます。",
       "likes": 0,
       "views": 5,
-      "replies": 2,
-      "date": "2026-12-20"
-    },
-    {
-      "text": "年末の買い物のあとに首こりが出る人いますか？\n荷物を左右に分けるだけでも、原因になる偏りを減らせます。\n長岡市での施術でも同じことを感じます。",
-      "likes": 0,
-      "views": 8,
       "replies": 2,
       "date": "2026-12-20"
     }
@@ -197,9 +197,9 @@
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 80,
+      "count": 81,
       "avg_likes": 0.01,
-      "avg_views": 118.8
+      "avg_views": 117.44
     },
     "50〜100字": {
       "count": 106,
@@ -207,9 +207,9 @@
       "avg_views": 56.28
     },
     "100〜150字": {
-      "count": 11,
+      "count": 10,
       "avg_likes": 0.0,
-      "avg_views": 13.09
+      "avg_views": 13.5
     },
     "150字以上": {
       "count": 3,

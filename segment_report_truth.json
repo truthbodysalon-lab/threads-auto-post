@@ -1,6 +1,6 @@
 {
   "acct": "truth",
-  "generated_at": "2026-12-21 10:43",
+  "generated_at": "2026-12-22 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -12,17 +12,17 @@
       30
     ]
   },
-  "registry_loaded": 721,
-  "log_entries": 9504,
+  "registry_loaded": 722,
+  "log_entries": 9532,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 199,
-        "median_views": 30,
-        "mean_views": 73.7,
-        "p90_views": 200.0
+        "n": 184,
+        "median_views": 32.5,
+        "mean_views": 77.4,
+        "p90_views": 202.1
       },
-      "unregistered_n": 198,
+      "unregistered_n": 183,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -61,7 +61,7 @@
           "p90_views": 9,
           "like_rate": 0.0,
           "reply_rate": 0.1111,
-          "index": 0.3,
+          "index": 0.277,
           "verdict": "判定保留"
         },
         "T3_sango__low": {
@@ -163,7 +163,7 @@
           "p90_views": 9,
           "like_rate": 0.0,
           "reply_rate": 0.1111,
-          "index": 0.3,
+          "index": 0.277,
           "verdict": "判定保留"
         },
         "T3_sango": {
@@ -1870,8 +1870,8 @@
   },
   "type_report": {
     "7d": {
-      "baseline_median": 30,
-      "n": 199,
+      "baseline_median": 32.5,
+      "n": 184,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1881,7 +1881,7 @@
         "ZUTSUYAKU": {
           "n": 11,
           "median_views": 128,
-          "index": 4.27
+          "index": 3.94
         },
         "WEATHER": {
           "n": 0,
@@ -1904,19 +1904,19 @@
           "index": 0.0
         },
         "NAGAOKA_LOCAL": {
-          "n": 64,
-          "median_views": 24.0,
-          "index": 0.8
+          "n": 59,
+          "median_views": 22,
+          "index": 0.68
         },
         "own_adapt": {
           "n": 12,
           "median_views": 182.5,
-          "index": 6.08
+          "index": 5.62
         },
         "image": {
-          "n": 8,
-          "median_views": 11.5,
-          "index": 0.38
+          "n": 7,
+          "median_views": 12,
+          "index": 0.37
         }
       }
     },

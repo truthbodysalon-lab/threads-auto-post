@@ -1,6 +1,6 @@
 {
   "acct": "nagaoka",
-  "generated_at": "2026-12-21 10:43",
+  "generated_at": "2026-12-22 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -13,16 +13,16 @@
     ]
   },
   "registry_loaded": 511,
-  "log_entries": 6370,
+  "log_entries": 6399,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 197,
+        "n": 185,
         "median_views": 26,
-        "mean_views": 79.3,
-        "p90_views": 239.4
+        "mean_views": 81.9,
+        "p90_views": 246.0
       },
-      "unregistered_n": 195,
+      "unregistered_n": 183,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -1884,7 +1884,7 @@
   "type_report": {
     "7d": {
       "baseline_median": 26,
-      "n": 197,
+      "n": 185,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1912,9 +1912,9 @@
           "index": 6.38
         },
         "LIST_HABIT": {
-          "n": 3,
-          "median_views": 36,
-          "index": 1.38
+          "n": 1,
+          "median_views": 5,
+          "index": 0.19
         },
         "NAGAOKA_LOCAL": {
           "n": 0,

@@ -1016,12 +1016,12 @@
    "jst_time": "10:35",
    "window_min": 90,
    "since": "day",
-   "enabled": true,
+   "enabled": false,
    "local_done": "ig-reels",
    "queue_file": "state/reels_queue.json",
    "catchup": true,
    "skip_until": "2026-11-01 09:30",
-   "note": "@masahide_takahashi_ の保険（2026-10-21）: Mac常設が当日成功していない時だけ起動（ig_reels.py の当日ガードで二重投稿しない）"
+   "note": "2026-12-22 masa指示で無効化: リールは新方式(~/ig_reels_masa 毎朝8:00)が正本。旧キュー枯渇は11/21方針どおり。再有効化しない。 旧note: @masahide_takahashi_ の保険（2026-10-21）: Mac常設が当日成功していない時だけ起動（ig_reels.py の当日ガードで二重投稿しない）"
   },
   {
    "id": "ig-analyze-catchup",

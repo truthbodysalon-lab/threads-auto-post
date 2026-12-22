@@ -90,7 +90,7 @@
   "夜勤続きで腰が重い人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-12-07",
+    "created": "2026-12-23",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z14_nagaoka"
@@ -724,7 +724,7 @@
   "介護の抱え上げで腰を痛めた人へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-12-07",
+    "created": "2026-12-23",
     "acct": "truth",
     "variant": 1
   },
@@ -1172,7 +1172,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 34,
-    "created": "2026-11-08"
+    "created": "2026-12-23"
   },
   "高額商品を売る経営者で、インスタを難しく考える人は。": {
     "segment": "INSTA_EASY",
@@ -2681,7 +2681,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 5,
-    "created": "2026-12-03",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "『どうせ変わらないと思っていた』という声を、よく聞きます。": {
@@ -4084,7 +4084,7 @@
   "縛りが嫌な人に、コースを出す院長へ。": {
     "segment": "R06",
     "hook": "high",
-    "created": "2026-12-11",
+    "created": "2026-12-23",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -4987,7 +4987,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-14",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "インスタで、プロフィールが合っているか不安な院長へ質問です。": {
@@ -5751,7 +5751,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 13,
-    "created": "2026-12-15",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "【猫背が気になる人の習慣6選】": {
@@ -6603,7 +6603,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 11,
-    "created": "2026-12-16"
+    "created": "2026-12-23"
   },
   "ストーリーズは、空欄を埋めれば4枚できる。": {
     "segment": "PRESENT_CTA",
@@ -8090,7 +8090,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 16,
-    "created": "2026-12-04",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "天気が崩れる前日から、肩が重い人は少なくありません。": {
@@ -8332,7 +8332,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 11,
-    "created": "2026-12-15"
+    "created": "2026-12-23"
   },
   "インスタで予約を増やすのに、新しい機能は要りません。": {
     "segment": "WIN_HOOK",
@@ -8659,7 +8659,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 12,
-    "created": "2026-12-16"
+    "created": "2026-12-23"
   },
   "リールを始めるのに、新しい機材は要りません。": {
     "segment": "WIN_HOOK",
@@ -8726,7 +8726,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 17,
-    "created": "2026-11-30",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "頭痛薬の効きが前より弱いと感じたら、薬以外の手がかりも探してみて。": {
@@ -8950,7 +8950,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 22,
-    "created": "2026-12-10",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず肩の力を抜いて息を長く吐いてみて。": {
@@ -9013,7 +9013,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 11,
-    "created": "2026-11-30",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "雨の日の頭の重さ、みなさんはどう乗り切っていますか？": {
@@ -9854,7 +9854,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 38,
-    "created": "2026-12-10",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今日どれだけ水を飲んだか思い出してみて。": {
@@ -11564,7 +11564,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 7,
-    "created": "2026-11-23"
+    "created": "2026-12-23"
   },
   "お店の集客を、3つの質問で診断します。": {
     "segment": "PRESENT_CTA",
@@ -11845,14 +11845,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "katsudon",
     "variant": "S03b",
-    "created": "2026-12-15",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "県外で「どこから来たの？」と聞かれて": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nagaokakyo",
     "variant": "S30b",
-    "created": "2026-12-16",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "「イライラが家族にうつるのが申し訳ない」": {
@@ -12231,14 +12231,14 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "aburage",
     "variant": "S01b",
-    "created": "2026-12-20",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "長岡市って、合併して": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hiroi",
     "variant": "S32a",
-    "created": "2026-12-22",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "『肩の重さに、いつの間にか慣れていた』という声を、よく聞きます。": {
@@ -12273,7 +12273,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "catch_copy",
     "variant": "CC07",
-    "created": "2026-12-09",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "ネタ出しに、30分も使わなくていい。": {
@@ -12882,7 +12882,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "sake",
     "variant": "S13a",
-    "created": "2026-12-22",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "長岡で、川を見ながら": {
@@ -13612,7 +13612,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-zutsu-b-ojiya",
-    "created": "2026-12-01",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "長岡市の冬、暖房の部屋にこもると": {
@@ -14068,7 +14068,7 @@
   "インスタは、完成してから出すと止まります。": {
     "segment": "I17",
     "hook": "high",
-    "created": "2026-12-04",
+    "created": "2026-12-23",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -14251,7 +14251,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "reel-cover-a",
-    "created": "2026-12-15",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "初めての人が迷わないメニューの見せ方は、これです。": {
@@ -14372,7 +14372,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "feed-9mai-b",
-    "created": "2026-12-13",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "起き上がる前に、まず両肩を布団に預けてみて。": {
@@ -14561,7 +14561,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 22,
-    "created": "2026-12-06",
+    "created": "2026-12-23",
     "acct": "nagaoka"
   },
   "【投稿ネタを拾う3ステップ】": {
@@ -14600,7 +14600,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "map-eigyo-A",
-    "created": "2026-12-15",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "通い続けてもらえる、通う間隔の伝え方は、これです。": {
@@ -14628,7 +14628,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "dm-A",
-    "created": "2026-12-14",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "頭痛薬を出す前に、まず肩が耳に近づいていないか見てみて。": {
@@ -14759,14 +14759,14 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "teian-junban-B",
-    "created": "2026-12-14",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "インスタを見た人が予約まで進む固定投稿は、これです。": {
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "kotei-B",
-    "created": "2026-12-14",
+    "created": "2026-12-23",
     "acct": "masa"
   },
   "日にちを出しても「また連絡します」と言われたら、": {
@@ -16098,7 +16098,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-mama-zutsu-b-mitsuke",
-    "created": "2026-12-13",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "長岡市で部屋干しが増える季節に": {
@@ -16303,7 +16303,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O17",
-    "created": "2026-12-22",
+    "created": "2026-12-23",
     "acct": "truth"
   },
   "長岡市で年賀状を書いていると": {
@@ -16996,6 +16996,20 @@
     "hook": "near",
     "variant": "X-kaigo-kata-b-kashiwazaki",
     "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "柏崎市で肩こりに悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kata-b-kashiwazaki",
+    "created": "2026-12-23",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-a-sanjo",
+    "created": "2026-12-23",
     "acct": "truth"
   }
 }

@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-22 11:43",
+  "updated_at": "2026-12-22 11:54",
   "total_posts": 200,
   "total_likes": 0,
-  "total_views": 14539,
+  "total_views": 14541,
   "total_replies": 298,
   "avg_likes": 0.0,
-  "avg_views": 72.69,
+  "avg_views": 72.7,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.0,
   "top10_by_likes": [
@@ -27,7 +27,7 @@
     {
       "text": "年末の買い出しで首こりが出る人へ。\n重い袋を片側で持つと、首に原因がたまることがあります。\n左右に分けて持ってみてください。\n長岡市の整体院でも同じ相談が多いで",
       "likes": 0,
-      "views": 3,
+      "views": 4,
       "replies": 2,
       "date": "2026-12-22"
     },
@@ -69,7 +69,7 @@
     {
       "text": "頭痛は体質ではなく、原因があります。",
       "likes": 0,
-      "views": 994,
+      "views": 995,
       "replies": 2,
       "date": "2026-12-21"
     },
@@ -84,7 +84,7 @@
   "top10_by_views": [
     {
       "text": "頭痛は体質ではなく、原因があります。",
-      "views": 994,
+      "views": 995,
       "likes": 0,
       "date": "2026-12-21"
     },
@@ -199,12 +199,12 @@
     "50〜100字": {
       "count": 103,
       "avg_likes": 0.0,
-      "avg_views": 50.61
+      "avg_views": 50.62
     },
     "〜50字": {
       "count": 83,
       "avg_likes": 0.0,
-      "avg_views": 110.73
+      "avg_views": 110.75
     },
     "100〜150字": {
       "count": 12,

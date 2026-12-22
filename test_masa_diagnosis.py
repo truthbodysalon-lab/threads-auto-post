@@ -80,6 +80,21 @@ kinds = {e["hook"] for e in reg_diag}
 if kinds != {"A", "B"}:
     fails.append(f"A/Bの両方が出ていない: {kinds}")
 
+# ── (2t) テスト投稿は差し替えない（2026-12-22 本人指示） ──
+REG.clear()
+posts, normal, _a = synthetic_queue()
+tests_at = {1: "insta_pain", 2: "insta_pain", 6: "repeat_close"}
+for i, ax in tests_at.items():
+    REG[g._segment_registry_key(posts[i])] = {"segment": "I01" if ax == "insta_pain" else "R01", "hook": "low",
+                                              "created": "2026-12-02", "acct": "masa", "axis": ax}
+out = g._insert_masa_diagnosis_posts(list(posts), "2026-12-02", normal)
+for i in tests_at:
+    if out[i] != posts[i]:
+        fails.append(f"テスト投稿({i})を差し替えた")
+_free = g.MASA_DIAGNOSIS_HEAD - sum(i < g.MASA_DIAGNOSIS_HEAD for i in anchors) - len(tests_at)   # 差し替えてよい枠
+if sum(p in DIAG_TEXTS for p in out) != min(g.MASA_DIAGNOSIS_PER_DAY, _free):
+    fails.append("テスト投稿以外の空き枠に診断型が入っていない")
+
 # ── (3) 8日以内の再使用をしない／足りない日は減らす ──
 REG.clear()
 last_used = {}
@@ -136,7 +151,8 @@ changed = [i for i in range(len(b)) if b[i] != a[i]]
 _hero_first = {h.split("\n")[0].strip() for h in g._load_hero_posts("masa", include_posted=True)}
 def _protected(p):
     return (g._is_anchor_post(p) or p.split("\n")[0].strip() in _hero_first
-            or any(w in p for w in ("LINE", "ライン", "lin.ee", "プロフィールのリンク")))
+            or any(w in p for w in ("LINE", "ライン", "lin.ee", "プロフィールのリンク"))
+            or g._is_masa_segment_test(p, REG))
 for i in changed:
     if _protected(b[i]) or i >= g.MASA_DIAGNOSIS_HEAD:
         fails.append(f"実生成: 保護枠({i})を置き換えた: {b[i].splitlines()[0]}")

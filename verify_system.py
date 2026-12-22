@@ -272,8 +272,8 @@ def check_test_posts_in_first50():
             add("test_in_first50:masa", "B.ルール", "FAIL", f"テスト投稿 {len(late)}本が前半{FRONT_N}本の外（位置{late}）＝投稿されない")
         elif kept < need:
             add("test_in_first50:masa", "B.ルール", "WARN",
-                f"テスト投稿が前半{FRONT_N}本に{kept}本（予定{need}本）。診断型の置き換え(_insert_masa_diagnosis_posts・2026-12-02本人指示)が"
-                "テスト投稿の枠も上書きする。自動では変えずmasaに確認")
+                f"テスト投稿が前半{FRONT_N}本に{kept}本（予定{need}本）。診断型の置き換え(_insert_masa_diagnosis_posts)は"
+                "テスト投稿を残す決まり（2026-12-22本人指示・_is_masa_segment_test）。原稿切れか、別の処理の上書きを疑う")
         else:
             add("test_in_first50:masa", "B.ルール", "PASS", f"テスト投稿{len(pos)}本すべて前半{FRONT_N}本内（最後={max(pos) if pos else '-'}）")
     except Exception as e:

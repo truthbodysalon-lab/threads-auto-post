@@ -4394,6 +4394,12 @@ def _masa_diagnosis_ok(text: str) -> bool:
             and _inspect_ok(text, "masa", log=False))   # _final_inspection_pass と同じ条件でも落ちないこと
 
 
+def _is_masa_segment_test(text: str, registry: dict) -> bool:
+    """masaのテスト投稿（_insert_segment_tests が axis 付きで台帳に登録したもの）か。1行目で見分ける。"""
+    e = registry.get(_segment_registry_key(text))
+    return isinstance(e, dict) and (e.get("acct") or "masa") == "masa" and e.get("axis") in ("insta_pain", "repeat_close")
+
+
 def _insert_masa_diagnosis_posts(posts: list[str], today: str, base_normal_texts: set) -> list[str]:
     """masa: 診断型原稿を先頭 MASA_DIAGNOSIS_HEAD 本の通常枠（base_normal_texts）へ置換で入れる。
     導線（cta_profile・LINE・AI時短・プレゼント・セグメント・ヒーロー等）の位置・本数とキューの長さは変えない。
@@ -4425,14 +4431,16 @@ def _insert_masa_diagnosis_posts(posts: list[str], today: str, base_normal_texts
         recent_first = set()
     head = min(MASA_DIAGNOSIS_HEAD, len(posts))
     # 2026-12-02 本人指示「結果が出ていないなら投稿ルールを変えるべき」: 通常枠に限らず、先頭の旧ルールの投稿
-    # （勝ち型・セグメント・Instagram補充・本人指定テーマ等）も置き換える。導線・ヒーロー・LINE言及は残す。
+    # （勝ち型・Instagram補充・本人指定テーマ等）も置き換える。導線・ヒーロー・LINE言及・テスト投稿は残す。
     try:
         _hero_first = {h.split("\n")[0].strip() for h in _load_hero_posts("masa", include_posted=True)}
     except Exception:
         _hero_first = set()
     slots = [i for i in range(head)   # ヒーローは仕上げ(_masa_finalize)で文が変わるので1行目で見分ける
              if not _is_anchor_post(posts[i]) and posts[i].split("\n")[0].strip() not in _hero_first
-             and not any(w in posts[i] for w in ("LINE", "ライン", "lin.ee", "プロフィールのリンク"))]
+             and not any(w in posts[i] for w in ("LINE", "ライン", "lin.ee", "プロフィールのリンク"))
+             # 2026-12-22 本人指示: テスト投稿（悩みカテゴリ I・来店後 R）は差し替えない（上書きすると勝ち負けを判定できない）
+             and not _is_masa_segment_test(posts[i], registry)]
     total = min(MASA_DIAGNOSIS_PER_DAY, len(slots))
     if total <= 0:
         return posts
@@ -4448,6 +4456,11 @@ def _insert_masa_diagnosis_posts(posts: list[str], today: str, base_normal_texts
                 or not _masa_diagnosis_ok(text)):
             continue
         cands.append((vid, text))
+    # 前半FRONT_N本のInstagramテーマの枠には、Instagramテーマの診断型だけを入れる
+    # （2026-12-22: 話題の違う原稿で上書きし、11/26本人指示「前半の6割以上をInstagram」を割っていた）
+    def _any_theme_ok(i):
+        return i >= FRONT_N or not _is_insta_theme(posts[i])
+    other_left = sum(_any_theme_ok(slots[(j * len(slots)) // total]) for j in range(total))
     # A/B を交互に・同じ題材（idの末尾の型記号を除いた部分）は1日1本
     chosen, used_topic = [], set()
     by_kind = {"A": [c for c in cands if kinds.get(c[0]) == "A"], "B": [c for c in cands if kinds.get(c[0]) != "A"]}
@@ -4461,6 +4474,10 @@ def _insert_masa_diagnosis_posts(posts: list[str], today: str, base_normal_texts
                 k = _segment_registry_key(text)
                 if topic in used_topic or k in used_keys:
                     continue
+                if not _is_insta_theme(text):
+                    if other_left <= 0:
+                        continue
+                    other_left -= 1
                 chosen.append((vid, text))
                 used_topic.add(topic)
                 used_keys.add(k)
@@ -4475,7 +4492,12 @@ def _insert_masa_diagnosis_posts(posts: list[str], today: str, base_normal_texts
     # 先頭の通常枠へ等間隔に散らす
     n = len(chosen)
     picks = [slots[(j * len(slots)) // n] for j in range(n)]
-    for pos, (vid, text) in zip(picks, chosen):
+    others = [c for c in chosen if not _is_insta_theme(c[1])]
+    insta = [c for c in chosen if _is_insta_theme(c[1])]
+    placed = {}
+    for pos in sorted(picks, key=lambda i: not _any_theme_ok(i)):   # どの話題でもよい枠から先に、Instagram以外の原稿を置く
+        placed[pos] = (others or insta).pop(0)
+    for pos, (vid, text) in sorted(placed.items()):
         posts[pos] = text
         registry[_segment_registry_key(text)] = {"segment": "MASA_DIAGNOSIS", "hook": kinds.get(vid, ""),
                                                   "variant": vid, "created": today, "acct": "masa"}

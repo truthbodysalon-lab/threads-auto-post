@@ -1,13 +1,13 @@
 {
  "account": "truth",
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3438,
- "own_posts": 61,
+ "fetched_posts": 3400,
+ "own_posts": 62,
  "classification": {
-  "exact_body80": 3351,
-  "OWN": 61,
+  "exact_body80": 3312,
+  "OWN": 62,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
@@ -327,7 +327,7 @@
   },
   {
    "id": "18000503819823459",
-   "views": 68,
+   "views": 69,
    "date": "2026-11-05",
    "media": "TEXT_POST",
    "first_line": "昨日お世話になりました。",

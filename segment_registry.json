@@ -324,7 +324,7 @@
   "育児中に自分の体を後回しにするママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-12-14",
+    "created": "2026-12-22",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z10_nagaoka"
@@ -2391,7 +2391,7 @@
   "抱っこで肩がつらいママへ。": {
     "segment": "T3",
     "hook": "low",
-    "created": "2026-12-14",
+    "created": "2026-12-22",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "ZC03_truth"
@@ -2702,7 +2702,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 22,
-    "created": "2026-12-06",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "『原因を、ちゃんと説明してほしい』という声を、よく聞きます。": {
@@ -3735,7 +3735,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 41,
-    "created": "2026-12-03",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "『いつ頭が痛くなるのか、自分でもわからない』という声を、よく聞きます。": {
@@ -5401,7 +5401,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 8,
-    "created": "2026-12-14",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "インスタで、これでいいのかと迷って出せない院長へ質問です。": {
@@ -5909,7 +5909,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 14,
-    "created": "2026-12-14",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "【肩こりを溜めない仕事中の習慣7選】": {
@@ -6149,7 +6149,7 @@
   "回数券を売り込みだと感じる院長へ。": {
     "segment": "R05",
     "hook": "low",
-    "created": "2026-12-10",
+    "created": "2026-12-22",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -7456,7 +7456,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 17,
-    "created": "2026-12-21"
+    "created": "2026-12-22"
   },
   "【ハイライトを、今日1つ作る】": {
     "segment": "PRESENT_CTA",
@@ -8351,7 +8351,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 9,
-    "created": "2026-12-09",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "頭痛薬の回数をメモしている人は、一歩先に進んでいます。": {
@@ -8386,7 +8386,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 27,
-    "created": "2026-12-09",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "運動を始める前に、まず首をゆっくり回して引っかかりを確かめてみて。": {
@@ -8449,7 +8449,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 12,
-    "created": "2026-12-04",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "横になる前に、まず肩の力を抜いてみて。": {
@@ -8712,7 +8712,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 10,
-    "created": "2026-11-30",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "気圧のせいにする前に、まず前日の睡眠を思い出してみて。": {
@@ -9517,7 +9517,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 30,
-    "created": "2026-11-30",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "台風が近づくと、頭が重くなる人いますか？": {
@@ -10879,7 +10879,7 @@
     "hook": "present",
     "present_key": "ai_starter",
     "variant": 7,
-    "created": "2026-12-16"
+    "created": "2026-12-22"
   },
   "1日30分、返事や記録の作業をAIに任せる。": {
     "segment": "PRESENT_CTA",
@@ -12238,7 +12238,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hiroi",
     "variant": "S32a",
-    "created": "2026-12-20",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "『肩の重さに、いつの間にか慣れていた』という声を、よく聞きます。": {
@@ -12385,7 +12385,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "teradomari",
     "variant": "S06b",
-    "created": "2026-12-15",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "長岡市内でも、地域によって": {
@@ -13440,7 +13440,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nina",
     "variant": "S23a",
-    "created": "2026-12-14",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "お正月ののっぺ、冷たいまま派？": {
@@ -14265,7 +14265,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "ai-reel-a",
-    "created": "2026-12-14",
+    "created": "2026-12-22",
     "acct": "masa"
   },
   "ストーリーズが毎日続く1日の出し方は、これです。": {
@@ -14934,7 +14934,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 29,
-    "created": "2026-12-06",
+    "created": "2026-12-22",
     "acct": "nagaoka"
   },
   "年末の買い出しの前に、まず荷物を持つ手を決めずに分けてみて。": {
@@ -16070,7 +16070,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N57",
-    "created": "2026-12-21",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "長岡市で、結露の窓を拭いたあと": {
@@ -16147,7 +16147,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N60",
-    "created": "2026-12-21",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいる50代の女性必見": {
@@ -16219,7 +16219,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N58",
-    "created": "2026-12-21",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "柏崎市で肩こりに悩んでいる立ち仕事の方へ": {
@@ -16303,7 +16303,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O17",
-    "created": "2026-12-21",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "長岡市で年賀状を書いていると": {
@@ -16478,7 +16478,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-kata-b-mitsuke",
-    "created": "2026-12-15",
+    "created": "2026-12-22",
     "acct": "truth"
   },
   "柏崎市で頭痛に悩んでいる介護のお仕事の方必見": {
@@ -16920,5 +16920,68 @@
     "variant": "X-w50-zutsu-b-sanjo",
     "created": "2026-12-22",
     "acct": "truth"
+  },
+  "小千谷市で首こりに悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-kubi-b-ojiya",
+    "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "柏崎市で首こりに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-kubi-b-kashiwazaki",
+    "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "三条市で頭痛に悩んでいる50代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-zutsu-a-sanjo",
+    "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "鎮痛剤を飲む前に、まず奥歯に力が入っていないか確かめてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "週末に動くと、月曜の頭痛が心配になる人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "年末の大掃除のあと、頭痛になる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-22",
+    "acct": "truth"
+  },
+  "ゆず湯に入る前に、まず肩がどこまで上がるか確かめてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-22",
+    "acct": "nagaoka"
+  },
+  "雪の予報が出た日から、頭が重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-22",
+    "acct": "nagaoka"
+  },
+  "『肩がつらくて、家族にきつく言ってしまった』という声を、よく聞きます。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-22",
+    "acct": "nagaoka"
   }
 }

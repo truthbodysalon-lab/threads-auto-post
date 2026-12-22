@@ -90,6 +90,14 @@ def _own_ledger(acct: str):
     # 2026-12-01: Macのミラーは .pullsync-pause 中に reset されず台帳が古くなる。
     # 古い台帳だと自前投稿を「外部」と見なして除外し『最後の投稿から76〜77分』の誤報が出た
     # （11/28 14:42・12/01 12:45）。pull_sync が fetch 済みの origin/main の台帳も合わせて読む（読むだけ）。
+    # 2026-12-22: fetch を pull_sync(30分毎)任せにすると、Macのスリープ明けは origin/main 自体が古い
+    # （12/21 13:47『最後の投稿から201分』は、13:26に投稿済みなのに取得が10:54のままだった誤報。
+    # 90分以上の誤報は正常な常駐runの再起動まで起こす）。読む直前に取得する。失敗しても従来どおり続行。
+    try:
+        subprocess.run(["git", "-C", str(BASE), "fetch", "-q", "origin", "main"],
+                       capture_output=True, timeout=30)
+    except Exception:
+        pass
     try:
         r = subprocess.run(["git", "-C", str(BASE), "show", f"origin/main:log_{acct}_posted.jsonl"],
                            capture_output=True, text=True, timeout=10)

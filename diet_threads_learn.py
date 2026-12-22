@@ -91,7 +91,8 @@ def clean_example(text: str) -> str:
 
 def learn(posts: list[dict], entries: list[dict], now: datetime) -> dict:
     by_id = {e.get("id"): e for e in entries if e.get("id")}
-    old_enough = [p for p in posts if (D.parse_ts(p.get("timestamp", "")) or now) <= now - timedelta(hours=20)]
+    old_enough = [p for p in posts if "insights_error" not in p   # 指標の取得失敗を閲覧0として学習しない
+                  and (D.parse_ts(p.get("timestamp", "")) or now) <= now - timedelta(hours=20)]
     api = [(p, by_id[p["id"]]) for p in old_enough if p["id"] in by_id and by_id[p["id"]].get("type") != "ba"]
     overall = statistics.mean([p.get("views", 0) for p, _ in api]) if api else 0.0
     g_fmt, g_type, g_slot = defaultdict(list), defaultdict(list), defaultdict(list)

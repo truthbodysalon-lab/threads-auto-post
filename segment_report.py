@@ -56,6 +56,8 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from insights import history_file, is_mature
+
 BASE = Path(__file__).parent
 CONFIG_FILE = BASE / "segment_config.json"
 REGISTRY_FILE = BASE / "segment_registry.json"
@@ -117,7 +119,7 @@ SEG_JP = {
 }
 SEG_JP["nagaoka"] = SEG_JP["truth"]
 ACCT_JP = {"masa": "masahide", "masa_repeat": "masahide", "truth": "truth_body_salon", "nagaoka": "truth_nagaoka"}
-PAIN_TITLE = {"masa": "Instagram集客の悩みランキング", "masa_repeat": "来店後の悩みランキング"}
+PAIN_TITLE = {"masa": "Instagram集客の悩み別の投稿の反応（閲覧）順", "masa_repeat": "来店後の悩み別の投稿の反応（閲覧）順"}
 
 # ── masaのテスト軸（2026-10-04）: 売上ステージS1-S5 → Instagram集客の悩みカテゴリI01-I16 ──
 # segment_config.json の masa.axis == "insta_pain" の時だけ切り替える（旧軸へ戻せる）。
@@ -280,13 +282,18 @@ def _load_log_entries(acct: str):
 
 
 def _load_past_posts_by_id(acct: str):
-    posts = _load_json(PAST_POSTS_FILES.get(acct, Path("__missing__")), [])
-    out = {}
+    """id→実測。35日分の履歴(metrics_history_<acct>.json)を下地に、past_postsの新しい値で上書きする。"""
+    path = PAST_POSTS_FILES.get(acct)
+    if path is None:
+        return {}
+    hist = _load_json(path.with_name(history_file(BASE_ACCT.get(acct, acct)).name), {})
+    out = dict(hist) if isinstance(hist, dict) else {}
+    posts = _load_json(path, [])
     if isinstance(posts, list):
         for p in posts:
-            pid = p.get("id")
-            if pid:
-                out[str(pid)] = p
+            pid = str(p.get("id") or "")
+            if pid and ("views" in p or pid not in out):
+                out[pid] = p
     return out
 
 
@@ -372,11 +379,15 @@ def _stats(views_list):
 
 
 def _rate(numer_sum, denom_sum):
-    return round(numer_sum / denom_sum, 4) if denom_sum > 0 else 0.0
+    return round(numer_sum / denom_sum, 4) if denom_sum > 0 else None   # 分母0は「不明」
 
 
-def _verdict(n, index, min_n):
-    if n < min_n:
+def _rate_str(v):
+    return "不明" if v is None else v
+
+
+def _verdict(n, index, min_n, baseline_median=None):
+    if n < min_n or baseline_median == 0:   # 全体中央値0では比べられない
         return "判定保留"
     if index >= WINNER_INDEX and n >= min_n:
         return "winner"
@@ -412,7 +423,8 @@ def _uplink_rows(past_by_id: dict) -> list[dict]:
         out.append({
             "date": (it.get("posted_at") or "")[:10],
             "views": (past or {}).get("views", 0) or 0,
-            "has_metrics": past is not None,
+            "has_metrics": past is not None and "views" in past,
+            "mature": past is not None and is_mature(past),
             "winning": bool(is_winning_hook(it.get("text", ""))),
         })
     return out
@@ -421,7 +433,7 @@ def _uplink_rows(past_by_id: dict) -> list[dict]:
 def _cell_summary(cell_views: list, baseline_median, min_n):
     st = _stats(cell_views)
     idx = round(st["median_views"] / baseline_median, 3) if baseline_median else 0.0
-    return {**st, "index": idx, "verdict": _verdict(st["n"], idx, min_n)}
+    return {**st, "index": idx, "verdict": _verdict(st["n"], idx, min_n, baseline_median)}
 
 
 def build_report(acct: str):
@@ -463,7 +475,8 @@ def build_report(acct: str):
             "views": (past or {}).get("views", 0) or 0,
             "like_count": (past or {}).get("like_count", 0) or 0,
             "replies_count": (past or {}).get("replies_count", 0) or 0,
-            "has_metrics": past is not None,
+            "has_metrics": past is not None and "views" in past,
+            "mature": past is not None and is_mature(past),
         })
 
     cfg = _load_json(CONFIG_FILE, {})
@@ -484,7 +497,8 @@ def build_report(acct: str):
 
     for win in WINDOWS:
         wkey = f"{win}d"
-        rows = [j for j in joined if _within_days(j["date"], win, today) and j["has_metrics"]]
+        measured = [j for j in joined if _within_days(j["date"], win, today) and j["has_metrics"]]
+        rows = [j for j in measured if j["mature"]]   # 投稿から48時間以上のものどうしで比べる
         baseline_views = [j["views"] for j in rows]
         baseline = _stats(baseline_views)
         baseline_median = baseline["median_views"] or 0
@@ -496,7 +510,7 @@ def build_report(acct: str):
                 views_l = [j["views"] for j in cell]
                 st = _stats(views_l)
                 index = round(st["median_views"] / baseline_median, 3) if baseline_median else 0.0
-                verdict = _verdict(st["n"], index, min_n)
+                verdict = _verdict(st["n"], index, min_n, baseline_median)
                 seg_hook[f"{seg}__{hook}"] = {
                     **st,
                     "like_rate": _rate(sum(j["like_count"] for j in cell), sum(views_l)),
@@ -511,7 +525,7 @@ def build_report(acct: str):
             views_l = [j["views"] for j in cell]
             st = _stats(views_l)
             index = round(st["median_views"] / baseline_median, 3) if baseline_median else 0.0
-            verdict = _verdict(st["n"], index, min_n)
+            verdict = _verdict(st["n"], index, min_n, baseline_median)
             seg_only[seg] = {
                 **st,
                 "like_rate": _rate(sum(j["like_count"] for j in cell), sum(views_l)),
@@ -532,7 +546,7 @@ def build_report(acct: str):
             "like_rate": _rate(sum(j["like_count"] for j in hakase_cell), sum(hakase_views)),
             "reply_rate": _rate(sum(j["replies_count"] for j in hakase_cell), sum(hakase_views)),
             "index": hakase_index,
-            "verdict": _verdict(hakase_st["n"], hakase_index, min_n),
+            "verdict": _verdict(hakase_st["n"], hakase_index, min_n, baseline_median),
         }
 
         # 勝ち型（WIN_HOOK）5型別 と uplink転載（勝ち型/それ以外）。masaの軸1のみ（2026-10-24）。
@@ -545,7 +559,8 @@ def build_report(acct: str):
                     baseline_median, min_n)
             win_hook["勝ち型 全体"] = _cell_summary(
                 [j["views"] for j in rows if j["segment"] == "WIN_HOOK"], baseline_median, min_n)
-            urows = [u for u in _uplink_rows(past_by_id) if _within_days(u["date"], win, today) and u["has_metrics"]]
+            urows = [u for u in _uplink_rows(past_by_id)
+                     if _within_days(u["date"], win, today) and u["has_metrics"] and u["mature"]]
             uplink["勝ち型"] = _cell_summary([u["views"] for u in urows if u["winning"]], baseline_median, min_n)
             uplink["それ以外"] = _cell_summary([u["views"] for u in urows if not u["winning"]], baseline_median, min_n)
             uplink["転載 全体"] = _cell_summary([u["views"] for u in urows], baseline_median, min_n)
@@ -565,7 +580,7 @@ def build_report(acct: str):
             views_l = [j["views"] for j in cell]
             st = _stats(views_l)
             index = round(st["median_views"] / baseline_median, 3) if baseline_median else 0.0
-            verdict = _verdict(st["n"], index, min_n)
+            verdict = _verdict(st["n"], index, min_n, baseline_median)
             seg_of_hyp = next((j["segment"] for j in cell if j["segment"]), None)
             hyp_summary[hid] = {
                 **st,
@@ -579,6 +594,7 @@ def build_report(acct: str):
         unregistered = sum(1 for j in rows if not j["segment"])
         report["windows"][wkey] = {
             "baseline": baseline,
+            "immature_excluded_n": len(measured) - len(rows),
             "unregistered_n": unregistered,
             "segment_hook": seg_hook,
             "segment": seg_only,
@@ -596,6 +612,16 @@ def build_report(acct: str):
     # 過去ベースライン（segment_baseline.json・2026-09-24追加）: テスト結果との比較用に
     # 併記する。ファイル不在ならキー自体を省略する（write_markdown側もNoneチェックで対応）。
     report["past_baseline"] = _load_baseline(acct)
+    # 検証レポートの「強み1つ」の根拠: 直近7日・48時間以上の中央値と最上位の1本（2026-12-22）
+    week = [j for j in joined if _within_days(j["date"], 7, today) and j["has_metrics"] and j["mature"]]
+    best = max(week, key=lambda j: j["views"], default=None)
+    report["evidence_7d"] = {
+        "n": len(week),
+        "median_views": _stats([j["views"] for j in week])["median_views"] if week else None,
+        "top": None if best is None else {
+            "first_line": best["text"].split("\n")[0], "views": best["views"], "date": best["date"],
+            "days_ago": (today - date.fromisoformat(best["date"])).days},
+    }
     return report
 
 
@@ -641,7 +667,7 @@ def build_type_report(acct: str) -> dict:
     rows = []
     for e in _load_log_entries(acct):
         past = past_by_id.get(str(e.get("post_id", "")))
-        if past is None:
+        if past is None or "views" not in past or not is_mature(past):
             continue
         reg = registry.get(e["key"])
         if reg is not None and _entry_acct(reg) != acct:
@@ -701,7 +727,8 @@ def write_markdown(report, acct: str):
         lines.append(f"## {wkey}窓")
         b = w["baseline"]
         lines.append(f"全体ベースライン: n={b['n']} 中央値{b['median_views']} 平均{b['mean_views']} "
-                     f"P90{b['p90_views']} / 未登録{w['unregistered_n']}件")
+                     f"P90{b['p90_views']} / 未登録{w['unregistered_n']}件"
+                     f" / 48時間未満のため対象外 {w.get('immature_excluded_n', 0)}本")
         lines.append("")
         lines.append("### segment×hook")
         lines.append("| segment | hook | n | 中央値 | index | いいね率 | 返信率 | 判定 |")
@@ -710,7 +737,7 @@ def write_markdown(report, acct: str):
             for hook in HOOKS:
                 c = w["segment_hook"][f"{seg}__{hook}"]
                 lines.append(f"| {seg} | {hook} | {c['n']} | {c['median_views']} | {c['index']} | "
-                             f"{c['like_rate']} | {c['reply_rate']} | {c['verdict']} |")
+                             f"{_rate_str(c['like_rate'])} | {_rate_str(c['reply_rate'])} | {c['verdict']} |")
         lines.append("")
         lines.append("### segment単独（hook問わず）")
         lines.append("| segment | n | 中央値 | index | 判定 |")
@@ -725,7 +752,7 @@ def write_markdown(report, acct: str):
             lines.append("| n | 中央値 | index | いいね率 | 返信率 | 判定 |")
             lines.append("|---|---|---|---|---|---|")
             lines.append(f"| {hk.get('n', 0)} | {hk.get('median_views', 0)} | {hk.get('index', 0)} | "
-                          f"{hk.get('like_rate', 0)} | {hk.get('reply_rate', 0)} | {hk.get('verdict', '判定保留')} |")
+                          f"{_rate_str(hk.get('like_rate'))} | {_rate_str(hk.get('reply_rate'))} | {hk.get('verdict', '判定保留')} |")
             lines.append("")
         if acct == "masa":
             lines.extend(_win_uplink_table_md(w))
@@ -740,7 +767,7 @@ def write_markdown(report, acct: str):
             for hid in sorted(hyp.keys()):
                 c = hyp[hid]
                 lines.append(f"| {hid} | {c.get('segment') or '-'} | {c['n']} | {c['median_views']} | "
-                             f"{c['index']} | {c['like_rate']} | {c['reply_rate']} | {c['verdict']} |")
+                             f"{c['index']} | {_rate_str(c['like_rate'])} | {_rate_str(c['reply_rate'])} | {c['verdict']} |")
         lines.append("")
 
     # 過去ベースライン（segment_baseline.json・2026-09-24追加）: 直近テスト結果(上記)と
@@ -930,8 +957,8 @@ def apply_hypotheses(report, acct: str):
         n = st.get("n", 0) if st else 0
         index = st.get("index", 0.0) if st else 0.0
 
-        if n == 0:
-            continue  # 実測がまだ無い→untestedのまま（last_resultも更新しない）
+        if n == 0 or not report["windows"]["30d"].get("baseline", {}).get("median_views", 1):
+            continue  # 実測がまだ無い・全体中央値0→untestedのまま（last_resultも更新しない）
 
         if index >= WINNER_INDEX and n >= min_n:
             new_status = "winner"
@@ -993,7 +1020,13 @@ def run_for_acct(acct: str, do_apply: bool, do_json: bool):
     winners = [s for s, c in report.get("segment_summary", {}).items() if c.get("verdict") == "winner"]
     losers = [s for s, c in report.get("segment_summary", {}).items() if c.get("verdict") == "loser"]
     print(f"segment_report[{acct}]: 30日ベースn={b.get('n', 0)} 中央値{b.get('median_views', 0)} "
+          f"(48時間未満で対象外{w30.get('immature_excluded_n', 0)}本) "
           f"winner={winners or 'なし'} loser={losers or 'なし'}")
+    ev = report.get("evidence_7d") or {}
+    if ev.get("top"):
+        t = ev["top"]
+        print(f"  根拠(直近7日・48時間以上 n={ev['n']} 中央値{ev['median_views']}): 最上位 {t['views']}回・"
+              f"{t['days_ago']}日前「{t['first_line'][:40]}」")
 
     if acct == "masa":
         hakase_summary = report.get("hakase_summary", {})
@@ -1101,12 +1134,17 @@ def _pain_section(acct: str, report: dict, apply_detail: dict, daily: bool = Tru
         lines.append("・まだ集計できる悩み投稿なし（悩み別の配信は始まったばかり。各悩み"
                      f"{min_n}本たまってから順位を判定）")
     else:
-        for i, r in enumerate(rows[:top_n], 1):
-            tag = "" if r["n"] >= min_n else "・参考値"
-            lines.append(f"・{i}位 {r['name']}：全体の{round(r['index'], 1)}倍（投稿{r['n']}本{tag}）")
+        rank = 0
+        for r in rows[:top_n]:
+            if r["n"] >= min_n:   # 本数が足りない行には順位を付けない
+                rank += 1
+                head, tag = f"{rank}位 ", ""
+            else:
+                head, tag = "", "・参考値"
+            lines.append(f"・{head}{r['name']}：全体の{round(r['index'], 1)}倍（投稿{r['n']}本{tag}）")
         top_names = {r["name"] for r in rows[:top_n]}
         weak = [r for r in sorted(rows, key=lambda r: r["index"])
-                if r["n"] >= 2 and r["index"] < 1.0 and r["name"] not in top_names][:weak_n]
+                if r["n"] >= min_n and r["index"] < 1.0 and r["name"] not in top_names][:weak_n]
         if weak:
             lines.append("・反応が薄い：" + "、".join(
                 f"{r['name']}（全体の{round(r['index'], 1)}倍・投稿{r['n']}本）" for r in weak))
@@ -1498,6 +1536,8 @@ def _write_obsidian_journal(results: dict, secretary_body: str | None, sent_stat
             parts.append("| 順位 | 悩み | n | 閲覧中央値 | 全体比 | 判定 |")
             parts.append("|---|---|---|---|---|---|")
             for i, r in enumerate(_rows, 1):
+                if r["n"] < _rep.get("params", {}).get("min_n", DEFAULT_MIN_N):
+                    i = "-"
                 parts.append(f"| {i} | {r['name']}({r['code']}) | {r['n']} | {r['median']} | {r['index']} | {r['verdict']} |")
         else:
             parts.append("(悩み別の実測データなし・配信開始直後)")

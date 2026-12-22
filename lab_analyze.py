@@ -19,7 +19,7 @@ from pathlib import Path
 BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE))
 
-from insights import fetch_posts_with_metrics  # noqa: E402
+from insights import fetch_posts_with_metrics, is_mature  # noqa: E402
 
 OUT_DIR = Path.home() / "ai-office"
 # 導線投稿は閲覧が低くて当然なので改善対象から外す（意図的トレードオフ）
@@ -44,19 +44,22 @@ def analyze(acct: str) -> dict:
         if not txt or not v:
             continue
         dt = str(p.get("date") or p.get("timestamp") or p.get("posted_at") or "")[:10]
-        rows.append({"text": txt, "views": int(v), "first": _first_line(txt), "date": dt,
+        rows.append({"text": txt, "views": int(v), "first": _first_line(txt), "date": dt, "mature": is_mature(p),
                      "funnel": any(h in txt for h in FUNNEL_HINTS)})
     if not rows:
         return {"acct": acct, "error": "no data"}
 
     organic = [r for r in rows if not r["funnel"]] or rows
-    med = int(statistics.median([r["views"] for r in organic]))
+    # 中央値・ワースト・型の実力は投稿から48時間以上のものだけ（2026-12-22。TOPは全件のまま）
+    mature = [r for r in organic if r["mature"]]
+    base = mature or organic
+    med = int(statistics.median([r["views"] for r in base]))
     top = sorted(organic, key=lambda r: -r["views"])[:5]
-    bottom = sorted(organic, key=lambda r: r["views"])[:5]
+    bottom = sorted(mature, key=lambda r: r["views"])[:5]
 
     # 勝ちフック（1文目の型）: 上位20%の1文目から共通パターンを抽出
-    n_top = max(3, len(organic) // 5)
-    winners = sorted(organic, key=lambda r: -r["views"])[:n_top]
+    n_top = max(3, len(base) // 5)
+    winners = sorted(base, key=lambda r: -r["views"])[:n_top]
     hook_kinds = {
         "問いかけ": lambda s: s.rstrip().endswith(("？", "?", "か。", "ませんか。")),
         "断定・逆説": lambda s: ("じゃない" in s or "ではありません" in s or "は間違い" in s),
@@ -68,7 +71,7 @@ def analyze(acct: str) -> dict:
     hooks = []
     for name, fn in hook_kinds.items():
         w = [r for r in winners if fn(r["first"])]
-        allm = [r for r in organic if fn(r["first"])]
+        allm = [r for r in base if fn(r["first"])]
         if allm:
             hooks.append({
                 "name": name,

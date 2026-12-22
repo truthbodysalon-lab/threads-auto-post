@@ -13,13 +13,14 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, date, timedelta
+from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 from collections import defaultdict
 
 BASE = Path(__file__).parent
 
-for line in (BASE / ".env").read_text().splitlines():
+_ENV = BASE / ".env"   # 無い場所（集計だけ読み込む側）でも import で落とさない
+for line in (_ENV.read_text().splitlines() if _ENV.exists() else []):
     line = line.strip()
     if line and not line.startswith("#") and "=" in line:
         k, v = line.split("=", 1)
@@ -51,6 +52,43 @@ ACCOUNTS = {
 
 BASE_URL = "https://graph.threads.net/v1.0"
 
+# 2026-12-22: 投稿直後の閲覧は伸びきっていない（実測: 6〜24hの中央値は72h以降の約半分以下・24〜72hはほぼ同じ）。
+# 勝ち負け・削除・ワーストの判定は、指標を取った時点で48時間以上たった投稿だけで行う。
+MATURE_HOURS = 48
+_TS_FMT = "%Y-%m-%dT%H:%M:%S%z"
+HISTORY_DAYS = 35
+
+
+def is_mature(p: dict, hours: int = MATURE_HOURS) -> bool:
+    """指標の取得時刻(fetched_at・無ければ今) − 投稿時刻 が hours 以上か。時刻が読めなければ False。"""
+    try:
+        ts = datetime.strptime(p.get("timestamp", ""), _TS_FMT)
+        at = (datetime.strptime(p["fetched_at"], _TS_FMT) if p.get("fetched_at")
+              else datetime.now(timezone.utc))
+    except (ValueError, TypeError):
+        return False
+    return at - ts >= timedelta(hours=hours)
+
+
+def history_file(acct: str) -> Path:
+    return BASE / f"metrics_history_{acct}.json"
+
+
+def merge_history(acct: str, posts: list, days: int = HISTORY_DAYS):
+    """指標が取れた投稿を id ごとに残す（past_postsは直近200本で上書きされるため）。"""
+    path = history_file(acct)
+    try:
+        hist = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        hist = {}
+    for p in posts:
+        if "views" in p and p.get("id"):
+            hist[str(p["id"])] = {k: p[k] for k in
+                                  ("timestamp", "views", "like_count", "replies_count", "fetched_at") if k in p}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
+    hist = {k: v for k, v in hist.items() if v.get("timestamp", "")[:10] >= cutoff}
+    path.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
 
 # ── API取得 ────────────────────────────────────────
 
@@ -75,7 +113,7 @@ def fetch_post_insights(mid: str, token: str) -> dict:
     return out
 
 
-def fetch_posts_with_metrics(acct: str, limit: int = 100) -> list:
+def fetch_posts_with_metrics(acct: str, limit: int = 100, mature_only: bool = False) -> list:
     a = ACCOUNTS[acct]
     # 1) 投稿リスト（id/text/timestampのみ。指標はここでは取れない）
     url = (
@@ -94,12 +132,18 @@ def fetch_posts_with_metrics(acct: str, limit: int = 100) -> list:
         # ネットワーク障害時は取得済み分で打ち切って部分データで継続（全体クラッシュ回避）
         pass
 
+    # 48時間未満を使わない呼び出し元は、その分の指標取得を省く（APIの回数と実行時間を増やさない）
+    if mature_only:
+        all_posts = [p for p in all_posts if is_mature(p)]
+
     # 2) 各投稿の指標を insights エッジから取得して付与
     for p in all_posts:
         ins = fetch_post_insights(p["id"], a["token"])
-        p["like_count"] = ins.get("likes", 0)
-        p["views"] = ins.get("views", 0)
-        p["replies_count"] = ins.get("replies", 0)
+        p["fetched_at"] = datetime.now(timezone.utc).strftime(_TS_FMT)
+        # 取れた指標だけ入れる（取得失敗を「0回」にしない・2026-12-22）
+        for src, dst in (("likes", "like_count"), ("views", "views"), ("replies", "replies_count")):
+            if src in ins:
+                p[dst] = ins[src]
     return all_posts
 
 
@@ -109,7 +153,7 @@ def analyze(posts: list, acct: str) -> dict:
     # テキストなし・テスト投稿を除外
     valid = [
         p for p in posts
-        if p.get("text") and "テスト投稿" not in p.get("text", "")
+        if p.get("text") and "テスト投稿" not in p.get("text", "") and "views" in p
     ]
 
     if not valid:
@@ -151,7 +195,7 @@ def analyze(posts: list, acct: str) -> dict:
     # 最低層（閲覧ワースト10）= 避けるべき型を学ぶ
     worst10_by_views = [
         {"text": p["text"][:80], "views": p.get("views", 0), "date": p.get("timestamp", "")[:10]}
-        for p in sorted_by_views[-10:] if p.get("views", 0) >= 0
+        for p in [x for x in sorted_by_views if is_mature(x)][-10:]
     ]
 
     # 文字数帯別パフォーマンス
@@ -236,10 +280,15 @@ def run(acct: str):
             print("  ⚠ 0件取得のため past_posts / insights の更新をスキップ（既存データ保持）")
             return
 
+        if not any("views" in p for p in posts):
+            print("  ⚠ 指標が1件も取れないため past_posts / insights の更新をスキップ（既存データ保持）")
+            return
+
         # past_posts更新
         past_file = ACCOUNTS[acct]["past_posts_file"]
         with open(past_file, "w") as f:
             json.dump(posts, f, ensure_ascii=False, indent=2)
+        merge_history(acct, posts)
 
         # 分析
         result = analyze(posts, acct)

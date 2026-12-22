@@ -263,12 +263,47 @@ def check_test_posts_in_first50():
         posts = _g.generate_30_masa_posts()
         pos = [i for i, t in enumerate(posts) if t in texts]
         late = [i for i in pos if i >= FRONT_N]
+        # 本数の検査（2026-12-22）: 仕上げでコメントが書き換わるので1行目で数える
+        cfg = json.loads((BASE / "segment_config.json").read_text(encoding="utf-8")).get("masa", {})
+        need = int(cfg.get("per_day", 0)) + sum(int(a.get("per_day", 0)) for a in (cfg.get("axes") or {}).values())
+        firsts = {t.split("\n")[0].strip() for t in texts}
+        kept = sum(1 for t in posts[:FRONT_N] if t.split("\n")[0].strip() in firsts)
         if late:
             add("test_in_first50:masa", "B.ルール", "FAIL", f"テスト投稿 {len(late)}本が前半{FRONT_N}本の外（位置{late}）＝投稿されない")
+        elif kept < need:
+            add("test_in_first50:masa", "B.ルール", "WARN",
+                f"テスト投稿が前半{FRONT_N}本に{kept}本（予定{need}本）。診断型の置き換え(_insert_masa_diagnosis_posts・2026-12-02本人指示)が"
+                "テスト投稿の枠も上書きする。自動では変えずmasaに確認")
         else:
             add("test_in_first50:masa", "B.ルール", "PASS", f"テスト投稿{len(pos)}本すべて前半{FRONT_N}本内（最後={max(pos) if pos else '-'}）")
     except Exception as e:
         add("test_in_first50:masa", "B.ルール", "WARN", f"判定不能: {type(e).__name__}: {e}")
+
+
+def check_segment_test_delivery():
+    """直近7日（昨日まで）の実投稿のうち、セグメントテストに当たった本数が予定の50%未満ならWARN（2026-12-22）。"""
+    try:
+        import segment_report as _s
+        cfg = json.loads((BASE / "segment_config.json").read_text(encoding="utf-8"))
+        reg = _s._load_registry()
+        today = date.today()
+        since = (today - timedelta(days=7)).isoformat()
+        for acct in ACCTS:
+            c = cfg.get(acct) or {}
+            per_day = int(c.get("per_day", 0)) + sum(int(a.get("per_day", 0)) for a in (c.get("axes") or {}).values())
+            if not per_day:
+                continue
+            hit = 0
+            for e in _s._load_log_entries(acct):
+                r = reg.get(e["key"])
+                if (since <= e.get("date", "") < today.isoformat() and r and _s._entry_acct(r) == acct
+                        and r.get("hook") in ("low", "high")):
+                    hit += 1
+            plan = per_day * 7
+            add(f"segment_test_delivery:{acct}", "C.実行ギャップ", "PASS" if hit * 2 >= plan else "WARN",
+                f"直近7日のテスト投稿 {hit}本 / 予定{plan}本" + ("" if hit * 2 >= plan else "（半分未満＝勝ち負けを判定できない）"))
+    except Exception as e:
+        add("segment_test_delivery", "C.実行ギャップ", "WARN", f"判定不能: {type(e).__name__}: {e}")
 
 
 def check_same_day_duplicates():
@@ -1654,6 +1689,7 @@ def run_all():
     check_stuck_anchor_reselect()
     check_dedup_key_window()
     check_test_posts_in_first50()
+    check_segment_test_delivery()
     check_rules()
     check_masa_insta_theme()
     check_hero_posted()

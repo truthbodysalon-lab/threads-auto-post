@@ -79,6 +79,7 @@ jobs:
                   weights_truth.json weights_nagaoka.json weights_masa.json \
                   segment_registry.json \
                   own_winners_truth.json own_winners_nagaoka.json 2>/dev/null || true
+          git add metrics_history_*.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "chore: daily generate & tune [skip ci]"
           for i in 1 2 3; do
             git push && break

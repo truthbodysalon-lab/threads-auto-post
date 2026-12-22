@@ -26,8 +26,11 @@ TOP_N = 3
 
 
 def build(posts: list) -> dict:
+    from insights import is_mature   # 投稿から48時間未満と閲覧が取れていない投稿は数えない（2026-12-22）
     by_hour: dict[int, list[int]] = {}
     for p in posts:
+        if "views" not in p or not is_mature(p):
+            continue
         ts = p.get("timestamp") or ""
         text = p.get("text") or ""
         if not ts or not text or "テスト投稿" in text:

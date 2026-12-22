@@ -209,12 +209,14 @@ def load_api_scores(acct: str) -> dict:
 
     avg_likes = data.get("avg_likes", 0)
     pattern_scores = defaultdict(list)
+    from insights import is_mature
 
     for p in posts:
         text = p.get("text", "")
         likes = p.get("like_count", 0)
         views = p.get("views", 0)
-        if not text or (likes == 0 and views == 0):
+        # 投稿から48時間未満と指標が取れていないものは点にしない（2026-12-22）
+        if not text or (likes == 0 and views == 0) or not is_mature(p):
             continue
         # 閲覧(views)がKPI。閲覧を主信号にし、いいねは補助係数に（旧: likes+views*0.01 はいいね偏重で閲覧をほぼ無視していた）
         score = views + likes * 5
@@ -230,6 +232,9 @@ def load_api_scores(acct: str) -> dict:
 
     result = {}
     for pattern, scores in pattern_scores.items():
+        if len(scores) < 5:   # 本数が少ない型は0点（segment_report の min_n と同じ5本）
+            result[pattern] = 0.0
+            continue
         avg = sum(scores) / len(scores)
         # 全体平均からの乖離を-3〜+3にスケール
         diff = (avg - overall_avg) / (overall_avg + 0.001)
@@ -404,7 +409,7 @@ def _load_past_posts_with_views(acct: str) -> list[dict]:
     for p in posts:
         text = p.get("text", "")
         ts_raw = p.get("timestamp", "")
-        if not text or not ts_raw:
+        if not text or not ts_raw or "views" not in p:
             continue
         try:
             ts = datetime.strptime(ts_raw, "%Y-%m-%dT%H:%M:%S%z")
@@ -545,7 +550,7 @@ def build_report_lines(acct: str, old_weights: dict, new_weights: dict,
     if summary_parts:
         lines += [f"> {' ｜ '.join(summary_parts)}", ""]
     lines += [
-        "| パターン | 旧重み | 新重み | FB | フォロワー | LINE | API |",
+        "| パターン | 旧重み | 新重み | FB | フォロワー増の日に出ていた型(仮説) | LINE増の日に出ていた型(仮説) | API |",
         "|---------|-------|-------|----|----------|------|----|",
     ]
     for pattern in ACCOUNTS[acct]["patterns"]:
@@ -674,8 +679,8 @@ def run(acct: str) -> list[str]:
             fol = follower_scores.get(p, 0)
             line = line_scores.get(p, 0)
             tags = []
-            if line: tags.append(f"LINE寄与 {line:+}")
-            if fol: tags.append(f"フォロワー寄与 {fol:+}")
+            if line: tags.append(f"LINE増の日の型(仮説) {line:+}")
+            if fol: tags.append(f"フォロワー増の日の型(仮説) {fol:+}")
             tag = f"  ({', '.join(tags)})" if tags else ""
             print(f"    {p:<18} {old} → {w} {arrow}{tag}")
 

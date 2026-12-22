@@ -16,7 +16,8 @@ from pathlib import Path
 
 BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE))
-from insights import fetch_posts_with_metrics  # noqa: E402
+from datetime import datetime, timedelta, timezone  # noqa: E402
+from insights import fetch_posts_with_metrics, is_mature  # noqa: E402
 
 
 def main(acct: str, limit: int = 200):
@@ -25,6 +26,10 @@ def main(acct: str, limit: int = 200):
     ranked = sorted(valid, key=lambda p: p.get("views", 0), reverse=True)
     vs = sorted((p.get("views", 0) for p in valid), reverse=True)
     n = len(vs)
+    # 勝ち負けの比較は投稿から48時間以上のものどうし（2026-12-22）
+    mature = [p for p in ranked if "views" in p and is_mature(p)]
+    since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+    recent = sorted(p["views"] for p in mature if p.get("timestamp", "")[:10] >= since)
     out = {
         "acct": acct,
         "sample": n,
@@ -34,8 +39,11 @@ def main(acct: str, limit: int = 200):
         "top30": [{"views": p.get("views", 0), "likes": p.get("like_count", 0),
                    "date": p.get("timestamp", "")[:10], "text": p.get("text", "")}
                   for p in ranked[:30]],
-        "worst20": [{"views": p.get("views", 0), "text": p.get("text", "")[:100]}
-                    for p in ranked[-20:]],
+        "worst20": [{"views": p.get("views", 0), "date": p.get("timestamp", "")[:10], "text": p.get("text", "")[:100]}
+                    for p in mature[-20:]],
+        # playbookのtestingルール判定に使う基準（48時間以上・直近7日の中央値。該当なしはnull）
+        "mature_median_7d": recent[len(recent) // 2] if recent else None,
+        "mature_n_7d": len(recent),
     }
     (BASE / f"breakout_{acct}.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

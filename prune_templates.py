@@ -6,7 +6,7 @@
 「分析→修正」の修正側。毎朝サブエージェントEが軌道遅れのアカウントに実行する。
 
 仕組み:
-1. Threads APIから直近100投稿の実閲覧(views)を取得
+1. Threads APIから直近200投稿のうち、投稿から48時間以上のものの実閲覧(views)を取得する
 2. variety_templates の各テンプレの1文目を正規表現化（{var}→ワイルドカード）し、
    実投稿とマッチング → テンプレごとの平均閲覧を実測
 3. サンプル2件以上 かつ 平均閲覧がアカウント中央値の40%未満 のテンプレを削除
@@ -50,9 +50,10 @@ def _tmpl_regex(tmpl: str) -> re.Pattern | None:
 
 
 def prune(acct: str, dry: bool = False) -> dict:
-    posts = fetch_posts_with_metrics(acct, limit=100)
-    scored = [(p.get("text", "").split("\n")[0].strip(), p.get("views", 0))
-              for p in posts if p.get("text")]
+    # ai-office のボタン実行は240秒で打ち切る。200件を取り、指標は48時間以上の投稿だけ取る
+    posts = fetch_posts_with_metrics(acct, limit=200, mature_only=True)
+    scored = [(p.get("text", "").split("\n")[0].strip(), p["views"])
+              for p in posts if p.get("text") and "views" in p]
     views_all = sorted(v for _, v in scored)
     if len(views_all) < 20:
         return {"error": f"実測データ不足（{len(views_all)}件）。削除は行わない"}

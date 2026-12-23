@@ -1,14 +1,14 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-22 11:55",
+  "updated_at": "2026-12-23 10:28",
   "total_posts": 200,
-  "total_likes": 42,
-  "total_views": 29203,
-  "total_replies": 429,
-  "avg_likes": 0.21,
-  "avg_views": 146.01,
-  "recent_7days_count": 71,
-  "recent_7days_avg_likes": 0.03,
+  "total_likes": 37,
+  "total_views": 28999,
+  "total_replies": 423,
+  "avg_likes": 0.18,
+  "avg_views": 145.0,
+  "recent_7days_count": 70,
+  "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
     {
       "text": "お客様がインスタで予約したくなるハイライトは、これです。",
@@ -39,16 +39,9 @@
       "date": "2026-12-09"
     },
     {
-      "text": "インスタで1枚目を見てもらえるのは、\nお客さんの言葉で悩みを書いた1枚です。",
-      "likes": 2,
-      "views": 41,
-      "replies": 4,
-      "date": "2026-12-02"
-    },
-    {
       "text": "@hiromichi_shimizu_ \n講義スタートしてます。",
       "likes": 1,
-      "views": 100,
+      "views": 101,
       "replies": 0,
       "date": "2026-12-20"
     },
@@ -79,6 +72,13 @@
       "views": 709,
       "replies": 4,
       "date": "2026-12-05"
+    },
+    {
+      "text": "リピートを増やしたいなら、\n帰り際に次回の日にちまで決めてください。",
+      "likes": 1,
+      "views": 84,
+      "replies": 5,
+      "date": "2026-12-03"
     }
   ],
   "top10_by_views": [
@@ -102,7 +102,7 @@
     },
     {
       "text": "@aoi_ogawa_ai \n店舗経営×AI\nこれ学んでない人マージで損してます。\nどれくらい損してるかというと",
-      "views": 610,
+      "views": 618,
       "likes": 0,
       "date": "2026-12-20"
     },
@@ -144,6 +144,11 @@
     }
   ],
   "worst10_by_views": [
+    {
+      "text": "リピート率40%未満で新規集客を頑張ると、バケツの穴が広がります。\nあなたの院の穴がどこか、3問＋僕のアドバイスで特定できます。\n無料診断はプロフィールのリンク",
+      "views": 2,
+      "date": "2026-12-19"
+    },
     {
       "text": "「何から直せばいいか分からない」院長へ。今日で終わりにします。\n3問に答える→僕からアドバイスが届く。それだけです。\n無料診断、プロフィールのリンクから。",
       "views": 2,
@@ -188,33 +193,28 @@
       "text": "【閉店後のインスタ作業を短くするAIへの頼みごと3選】\n・コメントへの返事の下書き\n・キャプションを短くする直し\n・聞かれた質問から投稿ネタ出し\n\n公式LINE",
       "views": 1,
       "date": "2026-12-05"
-    },
-    {
-      "text": "AIに任せるのは、文章の下書きからで足ります。\n最後は必ず自分で読んで出します。\nこの3ステップの形を、公式LINEで『AI』と送るとお送りします。",
-      "views": 0,
-      "date": "2026-12-21"
     }
   ],
   "performance_by_length": {
     "50〜100字": {
       "count": 71,
-      "avg_likes": 0.06,
-      "avg_views": 23.66
+      "avg_likes": 0.01,
+      "avg_views": 22.3
     },
     "〜50字": {
       "count": 87,
-      "avg_likes": 0.44,
-      "avg_views": 310.85
+      "avg_likes": 0.41,
+      "avg_views": 309.69
     },
     "100〜150字": {
       "count": 31,
       "avg_likes": 0.0,
-      "avg_views": 11.52
+      "avg_views": 11.29
     },
     "150字以上": {
       "count": 11,
       "avg_likes": 0.0,
-      "avg_views": 11.09
+      "avg_views": 11.18
     }
   }
 }

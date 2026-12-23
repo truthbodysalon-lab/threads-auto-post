@@ -1,33 +1,40 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-23 10:26",
+  "updated_at": "2026-12-23 10:46",
   "total_posts": 200,
   "total_likes": 1,
-  "total_views": 12945,
+  "total_views": 12932,
   "total_replies": 321,
   "avg_likes": 0.01,
-  "avg_views": 64.72,
+  "avg_views": 64.66,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
     {
       "text": "鎮痛剤を飲む前に、まず奥歯に力が入っていないか確かめてみて。\n噛みしめが続くと、こめかみが重くなることがあります。\n唇を閉じて、上下の歯を離すところからで大丈夫",
       "likes": 1,
-      "views": 204,
+      "views": 206,
       "replies": 0,
       "date": "2026-12-22"
     },
     {
-      "text": "初めての整体は、分からないことだらけですよね。\n服装・時間・痛みの程度まで、LINEで気軽に質問できます（無料）。",
+      "text": "柏崎市で肩こりに悩んでいるデスクワークの方へ\n肩こりは、毎日の姿勢から見直せます。",
       "likes": 0,
       "views": 0,
       "replies": 2,
       "date": "2026-12-23"
     },
     {
+      "text": "初めての整体は、分からないことだらけですよね。\n服装・時間・痛みの程度まで、LINEで気軽に質問できます（無料）。",
+      "likes": 0,
+      "views": 2,
+      "replies": 2,
+      "date": "2026-12-23"
+    },
+    {
       "text": "小千谷市で頭痛に悩んでいる介護のお仕事の方へ\n頭痛の日は、首の後ろを見直してみてください。",
       "likes": 0,
-      "views": 4,
+      "views": 5,
       "replies": 2,
       "date": "2026-12-23"
     },
@@ -70,13 +77,6 @@
       "text": "長岡市で仕事納めに向けて\n肩がずっと上がっている人いませんか？",
       "likes": 0,
       "views": 54,
-      "replies": 2,
-      "date": "2026-12-22"
-    },
-    {
-      "text": "長岡市の冬の朝、布団の中で\n肩を丸めて寝ている人いませんか？",
-      "likes": 0,
-      "views": 64,
       "replies": 2,
       "date": "2026-12-22"
     }
@@ -196,15 +196,15 @@
     }
   ],
   "performance_by_length": {
-    "50〜100字": {
-      "count": 84,
-      "avg_likes": 0.01,
-      "avg_views": 74.88
-    },
     "〜50字": {
       "count": 104,
       "avg_likes": 0.0,
-      "avg_views": 56.02
+      "avg_views": 55.86
+    },
+    "50〜100字": {
+      "count": 84,
+      "avg_likes": 0.01,
+      "avg_views": 74.93
     },
     "100〜150字": {
       "count": 10,

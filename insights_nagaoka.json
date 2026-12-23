@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-23 10:27",
+  "updated_at": "2026-12-23 10:47",
   "total_posts": 200,
   "total_likes": 0,
-  "total_views": 15908,
+  "total_views": 15920,
   "total_replies": 300,
   "avg_likes": 0.0,
-  "avg_views": 79.54,
+  "avg_views": 79.6,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.0,
   "top10_by_likes": [
@@ -20,7 +20,7 @@
     {
       "text": "「軽いうちに、通いやすい整体ないかな」という長岡の方へ。\n兄妹で営む当院は長岡駅から車で5分、専用駐車場もあります。\n夜22時まで受付、まだ我慢できる段階でも気",
       "likes": 0,
-      "views": 8,
+      "views": 19,
       "replies": 0,
       "date": "2026-12-23"
     },
@@ -34,7 +34,7 @@
     {
       "text": "頭痛には大きく3タイプあります。\n締めつけ型・ズキズキ型・薬の使いすぎ型。",
       "likes": 0,
-      "views": 285,
+      "views": 286,
       "replies": 2,
       "date": "2026-12-22"
     },
@@ -199,12 +199,12 @@
     "50〜100字": {
       "count": 102,
       "avg_likes": 0.0,
-      "avg_views": 55.56
+      "avg_views": 55.67
     },
     "〜50字": {
       "count": 85,
       "avg_likes": 0.0,
-      "avg_views": 118.92
+      "avg_views": 118.93
     },
     "100〜150字": {
       "count": 11,

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-23",
   "pattern_weights": {
-    "insight": 18,
+    "insight": 20,
     "education": 1,
-    "story": 20,
+    "story": 1,
     "cta": 1,
     "ranking": 1,
     "question": 3,
@@ -11,16 +11,16 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "education": -2.82,
-    "insight": -1.89,
-    "cta": -2.86,
-    "story": 19.87,
-    "ranking": -2.87
+    "insight": 0.92,
+    "cta": -2.57,
+    "education": 0.0,
+    "story": -1.8,
+    "ranking": -2.55
   },
   "follower_scores": {
-    "story": -0.59,
+    "story": -0.6,
     "insight": 3.0,
-    "ranking": -0.97,
+    "ranking": -0.96,
     "education": -0.82,
     "cta": -0.62
   },

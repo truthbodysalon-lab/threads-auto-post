@@ -1,22 +1,15 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-23 10:28",
+  "updated_at": "2026-12-23 10:49",
   "total_posts": 200,
-  "total_likes": 37,
-  "total_views": 28999,
-  "total_replies": 423,
-  "avg_likes": 0.18,
-  "avg_views": 145.0,
-  "recent_7days_count": 70,
+  "total_likes": 14,
+  "total_views": 8021,
+  "total_replies": 422,
+  "avg_likes": 0.07,
+  "avg_views": 40.1,
+  "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
-    {
-      "text": "お客様がインスタで予約したくなるハイライトは、これです。",
-      "likes": 23,
-      "views": 20979,
-      "replies": 5,
-      "date": "2026-12-03"
-    },
     {
       "text": "ごめんなさい。\n僕も雨男なんです。\nだから沖縄雨〜",
       "likes": 3,
@@ -79,15 +72,16 @@
       "views": 84,
       "replies": 5,
       "date": "2026-12-03"
+    },
+    {
+      "text": "お客さんが迷わず選べるメニュー提案の順番は、これです。",
+      "likes": 0,
+      "views": 0,
+      "replies": 4,
+      "date": "2026-12-23"
     }
   ],
   "top10_by_views": [
-    {
-      "text": "お客様がインスタで予約したくなるハイライトは、これです。",
-      "views": 20979,
-      "likes": 23,
-      "date": "2026-12-03"
-    },
     {
       "text": "Googleの口コミは、\n帰り際に、お客さん全員にその場で頼むと増えます。",
       "views": 1771,
@@ -141,6 +135,12 @@
       "views": 121,
       "likes": 0,
       "date": "2026-12-06"
+    },
+    {
+      "text": "ごめんなさい。\n僕も雨男なんです。\nだから沖縄雨〜",
+      "views": 112,
+      "likes": 3,
+      "date": "2026-12-14"
     }
   ],
   "worst10_by_views": [
@@ -196,15 +196,15 @@
     }
   ],
   "performance_by_length": {
+    "〜50字": {
+      "count": 87,
+      "avg_likes": 0.15,
+      "avg_views": 68.55
+    },
     "50〜100字": {
       "count": 71,
       "avg_likes": 0.01,
-      "avg_views": 22.3
-    },
-    "〜50字": {
-      "count": 87,
-      "avg_likes": 0.41,
-      "avg_views": 309.69
+      "avg_views": 22.31
     },
     "100〜150字": {
       "count": 31,

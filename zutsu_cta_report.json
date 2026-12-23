@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-22 23:21",
+  "updated_at": "2026-12-23 23:22",
   "days": 14,
   "by_cta": {
     "F1": {
       "posts": 10,
-      "avg_views": 18.2,
-      "median_views": 14.0,
+      "avg_views": 16.9,
+      "median_views": 11.5,
       "text": "長岡の天気と頭痛の話を、毎日書いています。フォローしておくと流れてきます"
     },
     "F2": {
-      "posts": 8,
-      "avg_views": 42.8,
-      "median_views": 9.0,
+      "posts": 9,
+      "avg_views": 39.7,
+      "median_views": 11,
       "text": "頭が重くなりやすい季節の話も続けます。気になる方はフォローを"
     },
     "P1": {
@@ -39,15 +39,15 @@
       "text": "何年も続く頭痛と本気で向き合いたい方は、プロフィールのリンクからどうぞ"
     },
     "S1": {
-      "posts": 10,
-      "avg_views": 12.3,
-      "median_views": 8.0,
+      "posts": 9,
+      "avg_views": 13.9,
+      "median_views": 9,
       "text": "頭が重い日に見返せるように、保存しておいてください"
     },
     "なし": {
       "posts": 116,
-      "avg_views": 45.5,
-      "median_views": 16.5,
+      "avg_views": 42.9,
+      "median_views": 15.0,
       "text": "締めなし"
     }
   },

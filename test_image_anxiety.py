@@ -3,7 +3,7 @@
 
 見るもの:
 - 原稿（anxiety_relief_templates.py）が既存の検品を通る
-- カード画像を描ける（1080x1350）
+- カード画像を描ける（1600x900）
 - image_post.py が 不安_<id>.png に同じidの本文を付ける（別の質問の文を付けない）
 - 不安カードを2日続けない
 投稿・通信・状態ファイルへの書き込みはしない。
@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as td:
     for acct in ("truth", "nagaoka"):
         pid, p = next(iter(art.ANXIETY_POSTS[acct].items()))
         out = art.render_card(p, Path(td) / f"不安_{pid}.png")
-        check(out.exists() and Image.open(out).size == (1080, 1350), f"{acct}: カードの大きさ")
+        check(out.exists() and Image.open(out).size == (1600, 900), f"{acct}: カードの大きさ")
 
 # 3. 本文はカードと同じid
 check(ip.category_of("不安_t01.png") == "不安", "category_of が不安を見分けない")

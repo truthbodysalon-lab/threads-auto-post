@@ -38,6 +38,12 @@ jobs:
           fetch-depth: 1
           token: ${{ secrets.GH_PAT }}
 
+      # 投稿の前に名前を設定する(図解カードの push と pull --rebase が身元不明で落ちないように。2026-12-24)
+      - name: Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -74,8 +80,8 @@ jobs:
       - name: Commit post log and pause file
         if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 前の段が rebase 途中で止まっていたら戻す(detached HEAD に記録をコミットすると消える)
+          if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then git rebase --abort || true; fi
           [ -e log_zutsu_posted.jsonl ] && git add log_zutsu_posted.jsonl
           [ -e zutsu_threads_pause.json ] && git add zutsu_threads_pause.json
           [ -e zutsu_cta_report.json ] && git add zutsu_cta_report.json

@@ -48,6 +48,7 @@ IMG_EXTS = (".jpg", ".jpeg", ".png", ".heic")
 
 sys.path.insert(0, str(BASE))
 from auto_post import ACCOUNTS, load_env, POST_HOUR_START, POST_HOUR_END  # noqa: E402
+from git_push_safe import commit_and_push  # noqa: E402
 import os  # noqa: E402
 
 load_env()
@@ -323,6 +324,34 @@ def choose_source(st, acct: str, imgs: list) -> tuple[Path, bool, str | None] | 
     return src, True, last_cat
 
 
+LANDSCAPE_MIN = 1.3          # 幅/高さがこれ以上なら横向きとしてそのまま使う
+MAT_SIZE = (1600, 900)       # 横向きでない画像を収める台紙（2026-12-24 masa指示「画像投稿はThreadsに合わせて横向き画像を作って」）
+
+
+def to_landscape(path: Path) -> bool:
+    """縦長・正方形の画像を16:9の台紙に全体を切らずに収める（path を上書き）。戻り値=台紙に収めたか。
+    余白は画像の左右の端の色（中央値）。横向き(>=1.3)は何もしない"""
+    from PIL import Image, ImageOps, ImageStat
+    with Image.open(path) as opened:
+        im = ImageOps.exif_transpose(opened)
+        if im.width / im.height >= LANDSCAPE_MIN:
+            return False
+        rgba = im.convert("RGBA")
+    flat = Image.new("RGB", rgba.size, (255, 255, 255))   # 透過は白に重ねる
+    flat.paste(rgba, mask=rgba.getchannel("A"))
+    W, H = MAT_SIZE
+    scale = min(W / flat.width, H / flat.height)
+    pic = flat.resize((max(1, round(flat.width * scale)), max(1, round(flat.height * scale))), Image.LANCZOS)
+    n = max(1, pic.width // 100)
+    edge = Image.new("RGB", (n * 2, pic.height))
+    edge.paste(pic.crop((0, 0, n, pic.height)), (0, 0))
+    edge.paste(pic.crop((pic.width - n, 0, pic.width, pic.height)), (n, 0))
+    mat = Image.new("RGB", MAT_SIZE, tuple(int(v) for v in ImageStat.Stat(edge).median))
+    mat.paste(pic, ((W - pic.width) // 2, (H - pic.height) // 2))
+    mat.save(path, "JPEG", quality=92)
+    return True
+
+
 def prepare_image(src: Path, acct: str) -> Path | None:
     """変換・リサイズしてリポジトリへ配置。戻り値=リポジトリ内パス。"""
     REPO_IMG.joinpath(acct).mkdir(parents=True, exist_ok=True)
@@ -337,6 +366,11 @@ def prepare_image(src: Path, acct: str) -> Path | None:
         if r.returncode != 0 or not dst.exists():
             log(f"変換失敗: {src.name} {r.stderr[:100]}")
             return None
+    try:
+        if to_landscape(dst):
+            log(f"横向きの台紙に収めた: {src.name}")
+    except Exception as e:   # 台紙に収められなくても投稿は止めない（元の向きのまま出す）
+        log(f"横向き変換に失敗（元の向きのまま投稿）: {src.name} {type(e).__name__}: {e}")
     if dst.stat().st_size > 7_500_000:
         log(f"サイズ超過: {src.name}")
         dst.unlink(missing_ok=True)
@@ -345,20 +379,7 @@ def prepare_image(src: Path, acct: str) -> Path | None:
 
 
 def git_push(paths: list, msg: str) -> bool:
-    try:
-        subprocess.run(["git", "-C", str(BASE), "add"] + [str(p) for p in paths],
-                       capture_output=True, timeout=60)
-        subprocess.run(["git", "-C", str(BASE), "commit", "-m", msg],
-                       capture_output=True, timeout=60)
-        for _ in range(3):
-            r = subprocess.run(["git", "-C", str(BASE), "push"], capture_output=True, timeout=120)
-            if r.returncode == 0:
-                return True
-            subprocess.run(["git", "-C", str(BASE), "pull", "--rebase"], capture_output=True, timeout=120)
-        return False
-    except Exception as e:
-        log(f"git失敗: {e}")
-        return False
+    return commit_and_push(BASE, paths, msg, log)
 
 
 def post_image(acct: str, image_url: str, text: str) -> str | None:

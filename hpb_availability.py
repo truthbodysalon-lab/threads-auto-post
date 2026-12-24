@@ -7,7 +7,7 @@ Threads は週2回ずつ違う曜日に、空き状況を画像にして告知�
 
 - 取得: HPBの公開予約ページ（ログイン不要）。クーポン選択ページでセッションcookieを得てから
   日時選択ページを開く。ブラウザ不要＝GitHub Actionsで動く。
-- 描画: Pillowで1080x1350の画像（画像の「生成」ではなく文字と図形の合成）。
+- 描画: Pillowで1080x1350（Instagram）／1600x900の横向き（Threads）の画像（画像の「生成」ではなく文字と図形の合成）。
 - 取得に失敗したら例外を投げる（推測の空き状況は絶対に出さない）。
 
 CLI（確認用）:
@@ -208,7 +208,9 @@ C = {"bg": "#FBF6EE", "card": "#FFFFFF", "brown": "#5B3A23", "ink": "#2B2118", "
 
 
 def render(rows, out_path, account="truth", coupon_name="", fetched_at=None, channel="instagram"):
-    """1080x1350の告知画像を書き出す"""
+    """告知画像を書き出す。Instagramは1080x1350、Threadsは横向き1600x900"""
+    if channel == "threads":
+        return _render_threads(rows, out_path, account, fetched_at)
     from PIL import Image, ImageDraw
     W, H = 1080, 1350
     im = Image.new("RGB", (W, H), C["bg"])
@@ -241,11 +243,65 @@ def render(rows, out_path, account="truth", coupon_name="", fetched_at=None, cha
     dr.text((W // 2, 1170), "◎ 空きあり　△ 残りわずか　× 空きなし（時刻はご来店の開始時間）",
             font=_font("reg", 26), fill=C["mut"], anchor="mm")
     dr.rounded_rectangle([120, 1205, W - 120, 1285], radius=40, fill=C["acc"])
-    cta = "ご予約はプロフィールのリンク（ホットペッパー）から" if channel == "instagram" else "ご予約はホットペッパーから（リンクはコメント欄）"
+    cta = "ご予約はプロフィールのリンク（ホットペッパー）から"
     dr.text((W // 2, 1245), cta, font=_font("bold", 32), fill="#FFFFFF", anchor="mm")
     when = (fetched_at or dt.datetime.now(JST)).strftime("%-m/%-d %H:%M")
     dr.text((W // 2, 1318), f"※{when}時点のネット予約の空きです。最新の空きは予約ページでご確認ください",
             font=_font("reg", 22), fill=C["mut"], anchor="mm")
+    im.save(out_path, "JPEG" if out_path.lower().endswith((".jpg", ".jpeg")) else "PNG", quality=92)
+    return out_path
+
+
+def _render_threads(rows, out_path, account, fetched_at):
+    """Threads用の横向き 1600x900（2026-12-24 masa指示）。スマホでは幅約390pxに縮むので本文は44px以上。
+    日別カードを2列（左に前半・右に後半）に並べ、空いた1マスを予約の案内にする"""
+    from PIL import Image, ImageDraw
+    W, H = 1600, 900
+    im = Image.new("RGB", (W, H), C["bg"])
+    dr = ImageDraw.Draw(im)
+    acc = ACCOUNTS.get(account, ACCOUNTS["truth"])
+    # ヘッダ帯: 左=見出し / 右=店名と期間
+    dr.rectangle([0, 0, W, 172], fill=C["brown"])
+    dr.text((40, 88), "今週の空き状況", font=_font("bold", 88), fill="#FFFFFF", anchor="lm")
+    span = f"{rows[0]['label']} 〜 {rows[-1]['label']}" if rows else ""
+    dr.text((W - 40, 54), acc["name"], font=_font("reg", 44), fill="#F3E6D3", anchor="rm")
+    dr.text((W - 40, 122), span, font=_font("bold", 48), fill=C["acc"], anchor="rm")
+    # 日別カード
+    per_col = (len(rows) + 2) // 2
+    top, bottom, gap, side = 190, 806, 14, 28
+    cw = (W - side * 3) // 2
+    ch = (bottom - top - gap * (per_col - 1)) // max(per_col, 1)
+    cell = lambda i: (side + (i // per_col) * (cw + side), top + (i % per_col) * (ch + gap))
+    for i, r in enumerate(rows):
+        x, y = cell(i)
+        dr.rounded_rectangle([x, y, x + cw, y + ch], radius=18, fill=C["card"], outline=C["line"], width=2)
+        col = C["sat"] if r["date"].weekday() == 5 else C["sun"] if r["date"].weekday() == 6 else C["ink"]
+        mc = {"◎": C["ok"], "△": C["few"], "×": C["ng"]}[r["mark"]]
+        y1 = y + ch // 2 if r["n"] == 0 else y + int(ch * 0.29)
+        dr.text((x + 26, y1), r["label"], font=_font("bold", 50), fill=col, anchor="lm")
+        dr.text((x + 370, y1), r["mark"], font=_font("bold", 58), fill=mc, anchor="mm")
+        dr.text((x + 420, y1), r["status"], font=_font("bold", 46), fill=mc, anchor="lm")
+        if r["n"]:
+            txt, f = r["ranges"][0], _font("bold", 44)
+            for k in (3, 2, 1):               # 入らなければ時間帯を減らして「ほか」を付ける
+                cand = "　".join(r["ranges"][:k]) + ("　ほか" if len(r["ranges"]) > k else "")
+                if dr.textlength(cand, font=f) <= cw - 52:
+                    txt = cand
+                    break
+            dr.text((x + 26, y + int(ch * 0.72)), txt, font=f, fill=C["ink"], anchor="lm")
+    # 空いたマス: 予約の案内
+    x, y = cell(len(rows))
+    y_end = top + per_col * ch + (per_col - 1) * gap
+    dr.rounded_rectangle([x, y, x + cw, y_end], radius=18, fill=C["acc"])
+    cy = (y + y_end) // 2
+    dr.text((x + cw // 2, cy - 30), "ご予約はホットペッパーから", font=_font("bold", 48), fill="#FFFFFF", anchor="mm")
+    dr.text((x + cw // 2, cy + 34), "（リンクはコメント欄）", font=_font("bold", 44), fill="#FFFFFF", anchor="mm")
+    # 注記
+    dr.text((W // 2, 837), "◎ 空きあり　△ 残りわずか　× 空きなし（時刻はご来店の開始時間）",
+            font=_font("reg", 32), fill=C["mut"], anchor="mm")
+    when = (fetched_at or dt.datetime.now(JST)).strftime("%-m/%-d %H:%M")
+    dr.text((W // 2, 877), f"※{when}時点のネット予約の空きです。最新の空きは予約ページでご確認ください",
+            font=_font("reg", 30), fill=C["mut"], anchor="mm")
     im.save(out_path, "JPEG" if out_path.lower().endswith((".jpg", ".jpeg")) else "PNG", quality=92)
     return out_path
 

@@ -11,7 +11,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1080, 1350
+W, H = 1600, 900           # 横向き16:9（2026-12-24 masa指示「画像投稿はThreadsに合わせて横向き画像を作って」）
+BAND = 90                  # 下の店名の帯の高さ
 BG = (250, 246, 238)        # 生成り
 NAVY = (31, 52, 92)
 ACCENT = (232, 170, 66)     # 黄
@@ -35,23 +36,167 @@ def _font(size: int) -> ImageFont.FreeTypeFont:
     raise FileNotFoundError("日本語フォントが見つからない（fonts-noto-cjk を入れる）")
 
 
+_HEAD_NG = "、。，．」』）］｝！？!?…ー・々ゃゅょっんをぁぃぅぇぉャュョッァィゥェォ"   # 行の頭に置かない
+_TAIL_NG = "「『（［｛"                                                          # 行の末尾に置かない
+_PARTICLES = "のとをにがはでもへや、。！？・」』）"
+
+
+def _kind(ch: str) -> str:
+    if ch.isascii() and ch.isalnum() or ch in ":.%〜":
+        return "a"
+    if "ぁ" <= ch <= "ゖ":
+        return "h"
+    if "ァ" <= ch <= "ヺ" or ch == "ー":
+        return "k"
+    if "一" <= ch <= "鿿" or ch == "々":
+        return "j"
+    return "o"
+
+
+def _break_cost(text: str, i: int) -> float:
+    """text[i] の手前で折ることの悪さ（0がいちばん自然）"""
+    prev, nxt = text[i - 1], text[i]
+    if nxt in _HEAD_NG or prev in _TAIL_NG:
+        return 10000.0
+    if nxt in "「『（":
+        return 0.0
+    a, b = _kind(prev), _kind(nxt)
+    if a == b == "a":
+        return 5000.0
+    if prev in "」』）" and nxt in "はがをもへにでと":            # 閉じかっこの直後の助詞は前の行に残す
+        return 500.0
+    if prev in "、。！？」』）":
+        return 0.0
+    if a == b == "k":
+        return 800.0
+    if nxt in "型式性的感量" and a != "h":       # 「締めつけ型」「根本的」の後ろ側だけを次の行へ送らない
+        return 600.0
+    if nxt == "型" or (nxt == "方" and prev in "しえりいみきびち"):   # 「締めつけ型」「過ごし方」
+        return 600.0
+    if a == b == "j":
+        return 300.0
+    if a in "jka" and b == "h":               # 送りがなや助詞の手前
+        return 500.0
+    if prev in "をはがもへ":
+        return 5.0 if b != "h" else 60.0
+    if prev in "のとにでや":
+        return 50.0 if b != "h" else 150.0
+    if a == "h" and b in "jka":
+        return 20.0
+    if a == b == "h":
+        return 700.0
+    return 100.0
+
+
 def _wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
-    """幅に収まるように1文字単位で折る。行頭に句読点を置かない"""
-    lines, cur = [], ""
-    for ch in text:
-        if draw.textlength(cur + ch, font=font) <= width:
-            cur += ch
+    """幅に収まる行に分ける。行数は少なく、長さをそろえ、言葉の切れ目で折る。
+    行頭の句読点・1文字だけの行は作らない（どうしても無理な幅のときだけ許す）"""
+    if "\n" in text:                          # 決まった文は、書き手が入れた改行で折る
+        return [line for part in text.split("\n") for line in _wrap(draw, part, font, width)]
+    n = len(text)
+    if not n or draw.textlength(text, font=font) <= width:
+        return [text] if n else []
+    memo: dict = {}
+
+    def best(start: int, k: int):
+        """text[start:] を k 行にする最小コストと行。作れなければ None"""
+        key = (start, k)
+        if key in memo:
+            return memo[key]
+        res = None
+        ends = [n] if k == 1 else range(start + 1, n - k + 2)
+        for end in ends:
+            line = text[start:end]
+            w = draw.textlength(line, font=font)
+            if w > width:
+                if k > 1:
+                    break
+                continue
+            cost = ((width - w) / width) ** 2 * 100 + (3000 if len(line) == 1 else 0)
+            rest = []
+            if k > 1:
+                sub = best(end, k - 1)
+                if sub is None:
+                    continue
+                cost += sub[0] + _break_cost(text, end)
+                rest = sub[1]
+            if res is None or cost < res[0]:
+                res = (cost, [line] + rest)
+        memo[key] = res
+        return res
+
+    first = None
+    for k in range(2, n + 1):
+        r = best(0, k)
+        if r is None:
             continue
-        if ch in "、。」）！？" and cur:
-            cur += ch
-            lines.append(cur)
-            cur = ""
+        if first is None:
+            first = r
+        if r[0] < 300:                        # 自然に折れた
+            return r[1]
+        if k >= len(first[1]) + 1:            # 行を1つ増やしても不自然なら、そこで良い方を使う
+            return min(first, r)[1]
+    return first[1] if first else [text]
+
+
+def _cost_of(lines: list[str]) -> float:
+    text, pos, total = "".join(lines), 0, 0.0
+    for line in lines[:-1]:
+        pos += len(line)
+        total = max(total, _break_cost(text, pos))
+    return total
+
+
+def fit_text(draw, text: str, width: int, height: int, sizes, max_lines: int, leading: float = 1.3):
+    """sizes（大きい順）の全部で折ってみて、言葉の切れ目が自然で大きい物を選ぶ。戻り値=(font, lines, 行の高さ)"""
+    best = fallback = None
+    for size in sizes:
+        font = _font(size)
+        lines = _wrap(draw, text, font, width)
+        lh = int(size * leading)
+        fallback = (font, lines, lh)
+        if len(lines) > max_lines or lh * len(lines) > height:
             continue
-        lines.append(cur)
-        cur = ch
-    if cur:
-        lines.append(cur)
-    return lines
+        score = _cost_of(lines) + (sizes[0] - size) * 3 + len(lines) * 10
+        score += sum(60 for x in lines if len(lines) > 1 and len(x) <= 3)   # 極端に短い行
+        if best is None or score < best[0]:
+            best = (score, (font, lines, lh))
+    return best[1] if best else fallback
+
+
+def draw_lines(draw, x: int, cy: int, lines, font, lh: int, fill) -> None:
+    """lines を cy を中心に左そろえで描く"""
+    y = cy - lh * (len(lines) - 1) / 2
+    for line in lines:
+        draw.text((x, y), line, font=font, fill=fill, anchor="lm")
+        y += lh
+
+
+def draw_point_cards(draw, points: list[str], x0: int, x1: int, top: int, bottom: int, marks: list[str]) -> None:
+    """右側の要点カードを縦に並べる（文字の大きさは全カードでそろえる）"""
+    n = len(points)
+    gap = 22
+    ch = min((bottom - top - gap * (n - 1)) // n, 260)
+    y = top + (bottom - top - (ch * n + gap * (n - 1))) // 2
+    tx = x0 + 144
+    sizes = range(60, 43, -2)
+    size = min(fit_text(draw, p, x1 - 30 - tx, ch - 16, sizes, 2)[0].size for p in points)
+    pf, nf = _font(size), _font(46)
+    for i, p in enumerate(points):
+        y0 = y + i * (ch + gap)
+        cy = y0 + ch // 2
+        draw.rounded_rectangle([x0, y0, x1, y0 + ch], radius=28, fill=CARD, outline=(226, 220, 208), width=3)
+        cx = x0 + 74
+        draw.ellipse([cx - 42, cy - 42, cx + 42, cy + 42], fill=ACCENT)
+        draw.text((cx, cy), marks[i], font=nf, fill=NAVY, anchor="mm")
+        draw_lines(draw, tx, cy, _wrap(draw, p, pf, x1 - 30 - tx), pf, int(size * 1.3), TEXT)
+
+
+def draw_band(draw, name: str) -> None:
+    """下の店名の帯"""
+    draw.rectangle([0, H - BAND, W, H], fill=NAVY)
+    draw.rectangle([0, H - BAND, W, H - BAND + 5], fill=ACCENT)
+    draw.text((W // 2, H - BAND // 2 + 2), name, font=_font(38), fill=(255, 255, 255), anchor="mm")
 
 
 def validate_figure(fig) -> list[str]:
@@ -82,51 +227,30 @@ def figure_text(fig) -> str:
                      + [str(fig.get("foot") or "")])
 
 
+LEFT = 600                 # 左の見出し面の幅
+
+
 def render(fig: dict, out: Path) -> Path:
+    """左に見出し、右に要点を並べた 1600x900 の図解"""
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    # 見出し帯
-    d.rectangle([0, 0, W, 330], fill=NAVY)
-    d.rectangle([80, 300, 200, 312], fill=ACCENT)
-    tf = _font(68)
+    d.rectangle([0, 0, LEFT, H - BAND], fill=NAVY)
     title = str(fig["title"]).strip()
-    tl = _wrap(d, title, tf, W - 160)
-    if len(tl) >= 2:   # 2行になるなら真ん中付近の助詞の後ろで割り、1文字だけの行を作らない
-        mid = len(title) // 2
-        cut = next((i for i in sorted(range(max(1, mid - 5), min(len(title), mid + 5)), key=lambda i: abs(i - mid))
-                    if title[i - 1] in "のとをにがはでもへ、・"), mid)
-        tl = [title[:cut], title[cut:]]
-    tl = tl[:2]
-    y = 165 - (len(tl) * 88) // 2
-    for line in tl:
-        d.text((80, y), line, font=tf, fill=(255, 255, 255))
-        y += 88
-    # ポイント
+    tf, tl, lh = fit_text(d, title, LEFT - 100, 560, range(96, 79, -2), 4, 1.34)
+    cy = (H - BAND) // 2 + 20
+    bar_y = cy - lh * len(tl) // 2 - 40
+    d.rectangle([54, bar_y, 184, bar_y + 14], fill=ACCENT)
+    draw_lines(d, 50, cy, tl, tf, lh, (255, 255, 255))
+
     points = [str(p).strip() for p in fig.get("points") or [] if str(p).strip()][:4]
-    pf, nf = _font(46), _font(44)
-    top, bottom = 390, H - 210
-    gap = 28
-    ch = (bottom - top - gap * (len(points) - 1)) // max(len(points), 1)
-    for i, p in enumerate(points):
-        y0 = top + i * (ch + gap)
-        d.rounded_rectangle([60, y0, W - 60, y0 + ch], radius=28, fill=CARD, outline=(226, 220, 208), width=3)
-        cx, cy = 140, y0 + ch // 2
-        d.ellipse([cx - 40, cy - 40, cx + 40, cy + 40], fill=ACCENT)
-        n = str(i + 1)
-        d.text((cx - d.textlength(n, font=nf) / 2, cy - 30), n, font=nf, fill=NAVY)
-        lines = _wrap(d, p, pf, W - 60 - 220)[:2]
-        ty = cy - len(lines) * 31
-        for line in lines:
-            d.text((210, ty), line, font=pf, fill=TEXT)
-            ty += 62
-    # 補足と店名
     foot = str(fig.get("foot") or "").strip()
+    x0, x1 = LEFT + 40, W - 40
+    bottom = H - BAND - (100 if foot else 36)
+    draw_point_cards(d, points, x0, x1, 36, bottom, [str(i + 1) for i in range(len(points))])
     if foot:
-        ff = _font(38)
-        d.text(((W - d.textlength(foot, font=ff)) / 2, H - 175), foot, font=ff, fill=SUB)
-    d.rectangle([0, H - 100, W, H], fill=NAVY)
-    sf = _font(36)
-    d.text(((W - d.textlength(FOOTER, font=sf)) / 2, H - 74), FOOTER, font=sf, fill=(255, 255, 255))
+        ff, fl, flh = fit_text(d, foot, x1 - x0, 76, range(40, 29, -2), 1)
+        draw_lines(d, int((x0 + x1 - d.textlength(fl[0], font=ff)) / 2), H - BAND - 50, fl, ff, flh, SUB)
+    draw_band(d, FOOTER)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "PNG", optimize=True)
     return out

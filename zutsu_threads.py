@@ -389,22 +389,9 @@ def publish_reply(token: str, user_id: str, text: str, reply_to: str, sleeper=ti
 
 def push_figure(path: Path) -> bool:
     """図解カードをリポジトリへcommit/pushして raw URL で読めるようにする(Actionsのcheckoutは書き込み可)"""
-    import subprocess
-    try:
-        subprocess.run(["git", "-C", str(BASE), "add", str(path)], capture_output=True, timeout=60, check=True)
-        subprocess.run(["git", "-C", str(BASE), "-c", "user.name=github-actions[bot]",
-                        "-c", "user.email=github-actions[bot]@users.noreply.github.com",
-                        "commit", "-q", "-m", f"chore: zutsu threads figure {path.name} [skip ci]"],
-                       capture_output=True, timeout=60, check=True)
-        for _ in range(3):
-            if subprocess.run(["git", "-C", str(BASE), "push", "-q"], capture_output=True, timeout=120).returncode == 0:
-                return True
-            subprocess.run(["git", "-C", str(BASE), "pull", "-q", "--rebase", "--autostash", "origin", "main"],
-                           capture_output=True, timeout=120)
-        return False
-    except Exception as e:
-        log(f"図の push 失敗: {type(e).__name__}")
-        return False
+    from git_push_safe import commit_and_push
+    return commit_and_push(BASE, [path], f"chore: zutsu threads figure {path.name} [skip ci]", log,
+                           pull_args=("origin", "main"), force_bot=True)
 
 
 def bigrams(s: str) -> set:
@@ -1017,7 +1004,9 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
             theme = rng.choice(others)
             safety = safety_line_for(fmt if fmt != "tree" else "medium", theme, recent, now)
             post, reason = generate_post(slot, fmt, typ, allow_cta, recent_texts[:20], recent_texts[:50], generator, theme, safety, line_cta)
+    image_slot, image_miss = fmt == "image", ""   # 図解の枠が文字だけになった理由（黙って済ませない）
     if not post and fmt == "image":
+        image_miss = f"図解つきの文が検品に合格しない({reason[:80]})"
         # 画像の枠で合格しなかったら、文字だけ(中くらい)で1回作る。1日10本の目標を落とさないため
         log(f"画像の枠で合格せず({reason[:80]})。文字だけで作り直す")
         fmt = "medium"
@@ -1048,6 +1037,7 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
             fig_path = render(post["figure"], BASE / "images" / "zutsu" / f"{now.strftime('%Y%m%d_%H%M')}.png")
         except Exception as e:
             log(f"図の描画に失敗({type(e).__name__}: {e})。文字だけで投稿する")
+            image_miss = f"図の描画に失敗({type(e).__name__})"
             fig_path = None
 
     if dry_run:
@@ -1070,12 +1060,13 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
                     raise
                 # 画像で出せなくても、その枠は文字だけで出す(成果物を落とさない)。コンテナ作成で失敗したので二重投稿にはならない
                 log(f"画像投稿に失敗({str(e)[:120]})。文字だけで投稿する")
-                notify(f"{slot}枠: 画像つき投稿に失敗したため文字だけで投稿します({str(e)[:100]})")
+                image_miss = f"画像つき投稿に失敗({str(e)[:100]})"
                 fig_path = None
                 pid = publisher(token, uid, post["text"])
         else:
             if fmt == "image":
                 log("図を用意できなかったため文字だけで投稿する")
+                image_miss = "図の画像を push できない" if fig_path else (image_miss or "図を作れなかった")
                 fig_path = None
             pid = publisher(token, uid, post["text"])
     except Exception as e:
@@ -1108,6 +1099,12 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         **({"image": fig_path.name, "figure": post.get("figure")} if fig_path else {}),
     }, log_path)
     log(f"投稿完了 id={pid} 型={post['type'] or typ} 案内={post['has_cta']}")
+    if image_slot and not fig_path:
+        why_text = image_miss or "図を作れなかった"
+        log(f"図解の枠が文字だけになりました: {why_text}")
+        if os.environ.get("GITHUB_ACTIONS"):
+            print(f"::warning::頭痛Threads {slot}枠: 図解の枠が文字だけになりました({why_text})", flush=True)
+        notify(f"{slot}枠: 図解の枠が文字だけの投稿になりました。理由: {why_text}")
     return 0
 
 

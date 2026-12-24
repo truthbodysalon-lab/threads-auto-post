@@ -165,45 +165,50 @@ def validate() -> list[str]:
     return errs
 
 
+CARD_LEFT = 700            # 左の「問い」面の幅
+
+# 自動の折り返しだと言葉の途中で切れる文だけ、改行の位置を決めておく（改行を除くと原稿と同じ）
+BREAKS = (
+    "整体って、\nボキボキされ\nそうで怖い", "どこへ\n行っても、\nその場だけで\n戻る",
+    "前に揉まれて、\n翌日つらく\nなった", "何年も\nこのまま。\nもう変わらない\n気がする",
+    "施術中に\n話しかけられると\n疲れそう", "子どもを\n預けられない。\n連れて行ける？",
+    "雪の日や\n遠い道のり。\n続けられるかな", "子連れで\n整体に行って\nいいのかな",
+    "「とりあえず揉んで」は\nお断りです", "整体は\n初めて。\n何をされるか\n不安", "『異常なし』\nなのに、\nつらい",
+)
+
+
+def _with_breaks(text: str) -> str:
+    """BREAKS にある文なら改行を入れて返す（前後のかっこは保つ）"""
+    for b in BREAKS:
+        plain = b.replace("\n", "")
+        if plain in text:
+            return text.replace(plain, b)
+    return text
+
+
 def render_card(post: dict, out: Path) -> Path:
-    """問い→答えのカード（1080x1350）。文字と図形だけ（zutsu_figure と同じ道具）"""
+    """左に問い、右に答えを並べた 1600x900 のカード。文字と図形だけ（zutsu_figure と同じ道具）"""
     from PIL import Image, ImageDraw
-    from zutsu_figure import ACCENT, BG, CARD, H, NAVY, SUB, TEXT, W, _font, _wrap
+    from zutsu_figure import (ACCENT, BAND, BG, H, NAVY, W, _font, _wrap, draw_band, draw_lines,
+                              draw_point_cards, fit_text)
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    # 上: ラベルと問い
-    d.rectangle([0, 0, W, 470], fill=NAVY)
-    lf = _font(36)
-    lw = d.textlength(LABEL, font=lf)
-    d.rounded_rectangle([80, 70, 80 + lw + 56, 134], radius=32, fill=ACCENT)
-    d.text((108, 82), LABEL, font=lf, fill=NAVY)
-    qf = _font(62)
-    q = "「" + post["q"] + "」"
-    ql = _wrap(d, q, qf, W - 160)[:3]
-    y = 300 - (len(ql) * 84) // 2
-    for line in ql:
-        d.text((80, y), line, font=qf, fill=(255, 255, 255))
-        y += 84
-    # 下: 答え
-    pf, nf = _font(46), _font(40)
-    points = post["points"][:3]
-    top, bottom, gap = 530, H - 150, 30
-    ch = (bottom - top - gap * (len(points) - 1)) // len(points)
-    for i, p in enumerate(points):
-        y0 = top + i * (ch + gap)
-        d.rounded_rectangle([60, y0, W - 60, y0 + ch], radius=28, fill=CARD, outline=(226, 220, 208), width=3)
-        cx, cy = 140, y0 + ch // 2
-        d.ellipse([cx - 38, cy - 38, cx + 38, cy + 38], fill=ACCENT)
-        d.text((cx - d.textlength("✓", font=nf) / 2, cy - 28), "✓", font=nf, fill=NAVY)
-        lines = _wrap(d, p, pf, W - 60 - 230)[:2]
-        ty = cy - len(lines) * 31
-        for line in lines:
-            d.text((210, ty), line, font=pf, fill=TEXT)
-            ty += 62
-    d.rectangle([0, H - 100, W, H], fill=NAVY)
-    sf = _font(36)
-    d.text(((W - d.textlength(FOOTER, font=sf)) / 2, H - 74), FOOTER, font=sf, fill=(255, 255, 255))
-    _ = SUB
+    d.rectangle([0, 0, CARD_LEFT, H - BAND], fill=NAVY)
+    # 左上: ラベル
+    lf = _font(44)
+    ll = _wrap(d, LABEL, lf, CARD_LEFT - 150)
+    lw = max(d.textlength(x, font=lf) for x in ll)
+    bottom_label = 56 + 62 * len(ll) + 28
+    d.rounded_rectangle([50, 56, 50 + lw + 64, bottom_label], radius=36, fill=ACCENT)
+    draw_lines(d, 82, (56 + bottom_label) // 2, ll, lf, 62, NAVY)
+    # 左: 問い
+    top, bottom = bottom_label + 30, H - BAND - 30
+    qf, ql, lh = fit_text(d, _with_breaks("「" + post["q"] + "」"), CARD_LEFT - 60, bottom - top, range(92, 79, -2), 5, 1.3)
+    draw_lines(d, 46, (top + bottom) // 2, ql, qf, lh, (255, 255, 255))
+    # 右: 答え
+    points = [_with_breaks(p) for p in post["points"][:3]]
+    draw_point_cards(d, points, CARD_LEFT + 40, W - 40, 40, H - BAND - 40, ["✓"] * len(points))
+    draw_band(d, FOOTER)
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out, "PNG")
     return out

@@ -736,6 +736,27 @@ class TestImagePosts20261111(Base):
         self.assertEqual(sent, [self.TEXT])
         self.assertNotIn("image", json.loads(self.log.read_text().splitlines()[-1]))
 
+    def test_figure_slot_text_only_is_reported(self):
+        """図解の枠が文字だけになったら理由つきで知らせる（2026-12-24）"""
+        D.push_figure = lambda p: False
+        told = []
+        D.notify = told.append
+        sent = []
+        self.run_(slot="14:30", now=NOW.replace(hour=14, minute=30), fetch=lambda t, n: [],
+                  generator=self.gen(), publisher=lambda t, u, x: sent.append(x) or "TXT1",
+                  image_publisher=lambda *a: self.fail("画像で出してはいけない"))
+        self.assertEqual(sent, [self.TEXT])
+        self.assertEqual(len(told), 1)
+        self.assertIn("図解の枠が文字だけ", told[0]); self.assertIn("push", told[0])
+
+    def test_figure_posted_is_not_reported(self):
+        D.push_figure = lambda p: True
+        told = []
+        D.notify = told.append
+        self.run_(slot="14:30", now=NOW.replace(hour=14, minute=30), fetch=lambda t, n: [],
+                  generator=self.gen(), publisher=lambda *a: "T", image_publisher=lambda *a: "IMG1")
+        self.assertEqual(told, [])
+
     def test_bad_figure_rejected(self):
         p, reason = D.generate_post("14:30", "image", "t", False, [], [], self.gen({"title": "", "points": ["1つだけ"]}))
         self.assertIsNone(p); self.assertIn("figure", reason)
@@ -747,5 +768,5 @@ class TestImagePosts20261111(Base):
         from zutsu_figure import render
         out = render(self.FIG, Path(self.tmp.name) / "f.png")
         from PIL import Image
-        self.assertEqual(Image.open(out).size, (1080, 1350))
+        self.assertEqual(Image.open(out).size, (1600, 900))
 

@@ -408,6 +408,22 @@ class TestMisc(unittest.TestCase):
             fmt, _ = D.choose_format_and_type(rs, "09:00", random.Random(seed))
             self.assertNotEqual(fmt, "short")
 
+    def test_tree_head_is_not_counted_as_short(self):
+        # APIで取れるのはツリーの1つ目（短い）だけ。ログのfmtで形を見る（2026-12-24）
+        rs = [dict(post(10, "あ" * 20), id="a"), dict(post(60, "い" * 20), id="b")]
+        log = [{"id": "a", "fmt": "tree"}, {"id": "b", "fmt": "tree"}]
+        for seed in range(50):
+            self.assertEqual(D.choose_format_and_type(rs, "09:00", random.Random(seed), log)[0], "short")
+
+    def test_half_and_half_over_many_posts(self):
+        rng, rs, log = random.Random(1), [], []
+        for i in range(1000):
+            f, _ = D.choose_format_and_type(rs, "09:00", rng, log)
+            log.append({"id": str(i), "fmt": f})
+            rs = [dict(post(10, "あ" * 20), id=str(i))] + [dict(post(60, "い" * 20), id=str(i - 1))] * (i > 0)
+        share = sum(e["fmt"] == "short" for e in log) / 1000
+        self.assertGreater(share, 0.45); self.assertLess(share, 0.55)
+
     def test_format_distribution_roughly(self):
         c = {"short": 0, "tree": 0}
         rng = random.Random(0)

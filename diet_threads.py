@@ -426,11 +426,19 @@ def classify_format(text: str) -> str:
     return "short" if len(text or "") <= 60 else "tree"
 
 
-def choose_format_and_type(recent: list[dict], slot: str, rng: random.Random) -> tuple[str, str]:
-    """短文とツリーを半々・同形式3連続禁止（2026-11-07 院長指示で長文・中くらいはやめた）"""
-    w = dict(load_weights().get("fmt") or {"short": 0.5, "tree": 0.5})   # 閲覧データで毎朝更新（無ければ半々）
-    w = {k: float(w.get(k, 0.5)) for k in FORMATS}
-    last = [classify_format(p.get("text") or "") for p in sorted_recent(recent)[:2]]
+def format_of(post: dict, fmt_by_id: dict[str, str]) -> str:
+    """投稿の形式。自分のログにあればその記録を使う。APIで取れるのはツリーの1つ目（40字以内）だけで、
+    文字数で見るとツリーまで短文に数えてしまうため（2026-12-24修正。479本中、短文が4本しか出ていなかった）。"""
+    return fmt_by_id.get(str(post.get("id") or "")) or classify_format(post.get("text") or "")
+
+
+def choose_format_and_type(recent: list[dict], slot: str, rng: random.Random,
+                           entries: list[dict] | None = None) -> tuple[str, str]:
+    """短文とツリーを半々・同形式3連続禁止（2026-11-07 院長指示で長文・中くらいはやめた）。
+    2026-12-24: 割合は半々に固定。学習した形式の重みは、短文がほとんど出ていない時期の数字なので使わない。"""
+    w = {k: 1 / len(FORMATS) for k in FORMATS}
+    fmt_by_id = {str(e["id"]): e["fmt"] for e in entries or [] if e.get("id") and e.get("fmt") in FORMATS}
+    last = [format_of(p, fmt_by_id) for p in sorted_recent(recent)[:2]]
     if len(last) == 2 and last[0] == last[1]:
         w[last[0]] = 0.0
     fmts, ws = zip(*w.items())
@@ -851,7 +859,7 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
 
     # 直近投稿(Grok分を含む)。DRY_RUNはThreadsへ一切アクセスしないので、自分のログだけを使う
     if dry_run:
-        recent = [{"id": "", "text": e.get("text", ""), "timestamp": e.get("ts", "")} for e in entries[-50:] if e.get("text")]
+        recent = [{"id": e.get("id", ""), "text": e.get("text", ""), "timestamp": e.get("ts", "")} for e in entries[-50:] if e.get("text")]
     else:
         try:
             recent = fetch(token, 50)
@@ -887,7 +895,7 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
     allow_cta = cta_ok and slot in CTA_SLOTS
     log(f"枠{slot} / 案内: {'可' if allow_cta else '不可'}({cta_reason}{'' if slot in CTA_SLOTS else '・この枠は案内なし'})")
 
-    fmt, typ = choose_format_and_type(recent, slot, rng)
+    fmt, typ = choose_format_and_type(recent, slot, rng, entries)
     topic = pick_topic(entries, rng)
     rs = sorted_recent(recent)
     recent_texts = [p.get("text") or "" for p in rs if p.get("text")]

@@ -2399,6 +2399,58 @@ def _drop_nagaoka_phrases(text: str) -> str:
     return re.sub(r"\n*^[ \t]*(?:" + alt + r")[ \t]*$", "", text, flags=re.M).strip()
 
 
+# ══════════════════════════════════════════════
+# 院長の声(僕)の投稿（2026-12-24・人＝院長を前に出す。原稿と決まり = truth_owner_voice.py）
+# True にすると、truth の通常投稿（共通のひな形＝ベース投稿と feedback の追加テンプレ）を
+# キュー前半から最大 PER_DAY 本だけ置き換える。長岡市・案内・ヒーロー・型投稿などの本数と位置は変えない。
+# False の間は何もしない（乱数も消費しないので出力は従来と同じ）。
+# ══════════════════════════════════════════════
+TRUTH_OWNER_VOICE_ENABLED = True   # 2026-12-24 masaのOKで開始
+TRUTH_OWNER_VOICE_PER_DAY = 5   # 原稿の在庫で約11日分。増やすときは原稿も足す
+
+try:
+    import truth_owner_voice as _owner_voice
+except Exception:   # 読めなくても既存生成は止めない
+    _owner_voice = None
+
+
+def _spread(slots: list[int], n: int) -> list[int]:
+    """slots から最大 n 個を、隣り合わないよう間をあけて選ぶ（位置の差が2以上。足りなければ本数を減らす）。"""
+    best: list[int] = []
+    for gap in range(len(slots) and slots[-1] - slots[0] + 1, 1, -1):   # 広い間隔から試す
+        pick: list[int] = []
+        for s in slots:
+            if len(pick) < n and (not pick or s - pick[-1] >= gap):
+                pick.append(s)
+        if len(pick) > len(best):
+            best = pick
+        if len(best) >= n:
+            break
+    return best or slots[:min(n, 1)]
+
+
+def _replace_with_owner_voice(posts: list[str], common: set, today: str) -> list[str]:
+    """posts の前半（1日で投稿される本数）にある共通ひな形を、未投稿の院長原稿に置き換える（本数は不変）。
+    投稿済み・残りわずかで足りない分はひな形のまま。segment_registry には segment="OWNER_VOICE" で登録する。"""
+    if not TRUTH_OWNER_VOICE_ENABLED or _owner_voice is None or TRUTH_OWNER_VOICE_PER_DAY <= 0:
+        return posts
+    slots = [i for i, p in enumerate(posts[:_front_n("truth")]) if p in common]
+    if not slots:
+        return posts
+
+    def _ok(text):
+        return not _is_ng(text) and _inspect_ok(text, "truth", pattern_name="owner_voice", log=False)
+
+    drafts = _owner_voice.pick(BASE / "log_truth_posted.jsonl", today, TRUTH_OWNER_VOICE_PER_DAY, ok=_ok)
+    registry = _load_segment_registry()
+    for i, (oid, pillar, _refs, text) in zip(_spread(slots, len(drafts)), drafts):
+        posts[i] = text
+        registry[_segment_registry_key(text)] = {"segment": "OWNER_VOICE", "hook": pillar, "variant": oid,
+                                                  "created": today, "acct": "truth"}
+    _save_segment_registry(registry)
+    return posts
+
+
 def generate_30_posts() -> list[str]:
     w = _load_weights("truth")
     defaults = {
@@ -2485,6 +2537,9 @@ def generate_30_posts() -> list[str]:
         except Exception:
             pass
 
+    # この時点の中身＝共通のひな形（院長原稿で置き換えてよい分）。長岡・予約の案内が入った文は本数を減らさないため除く
+    common_templates = {p for p in posts if not re.search(r"長岡|ご予約|プロフィール", p)}
+
     # 1行目の型の配分（2026-10-24 本人指示）: 効かない話題・長文に上限→効く型(薬・前に、まず)へ置換。導線アンカーより前に行う
     posts = _apply_topic_caps(posts, "truth")
     posts = _replace_with_type_posts(posts, "truth", TODAY)
@@ -2570,6 +2625,7 @@ def generate_30_posts() -> list[str]:
     posts = _insert_nagaoka_local_posts(posts, "truth", TODAY)
 
     posts = _insert_hero_posts(posts, "truth")   # 全挿入の最後（位置50超への押し出し防止）
+    posts = _replace_with_owner_voice(posts, common_templates, TODAY)   # 位置が確定した後に中身だけ差し替える
     return posts[:_queue_len("truth")]   # 2026-11-25 truthは1日20本: 前半20＋予備10＝30本（他アカウントは10＋10）
 
 

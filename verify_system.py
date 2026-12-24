@@ -617,6 +617,22 @@ def check_nagaoka_local_stock():
         add("nagaoka_local_stock:truth", "C.実行ギャップ", "WARN", f"検査失敗: {type(e).__name__}: {e}")
 
 
+def check_truth_owner_voice_stock():
+    """院長の「僕」の原稿: 未投稿があと何日分か（2026-12-24）。使い切ると静かに共通のひな形へ戻るため見張る。"""
+    try:
+        import generate_remix as _g
+        import truth_owner_voice as _v
+        from pathlib import Path as _P
+        left = _v.remaining(_P(_g.BASE) / "log_truth_posted.jsonl", date.today().isoformat())
+        days = left // max(1, _g.TRUTH_OWNER_VOICE_PER_DAY)
+        on = _g.TRUTH_OWNER_VOICE_ENABLED
+        add("truth_owner_voice_stock", "C.実行ギャップ", "PASS" if on and days >= 3 else "WARN",
+            f"院長の「僕」の投稿: スイッチ{'オン' if on else 'オフ'}・未投稿の原稿{left}本（約{days}日分）。"
+            "3日分を切ったら、院長が新しく話した言葉から truth_owner_voice.py に足す（作り話は足さない）")
+    except Exception as e:
+        add("truth_owner_voice_stock", "C.実行ギャップ", "WARN", f"検査失敗: {type(e).__name__}: {e}")
+
+
 NAGAOKA_STORE_LOCAL_CHECK_FROM = "2026-12-25"   # 修正(2026-12-24)後の丸1日から実投稿を数える
 
 
@@ -1757,6 +1773,7 @@ def run_all():
     check_type_mix_in_first50()
     check_nagaoka_local()
     check_nagaoka_local_stock()
+    check_truth_owner_voice_stock()
     check_nagaoka_store_local()
     check_nagaoka_store_local_posted()
     check_rule_hygiene()

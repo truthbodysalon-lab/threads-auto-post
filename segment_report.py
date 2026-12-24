@@ -651,6 +651,7 @@ TYPE_LABELS = {
     "LIST_HABIT": "習慣N選",
     "NAGAOKA_LOCAL": "長岡市の地域ネタ",
     "own_adapt": "伸びた投稿の翻案",
+    "OWNER_VOICE": "院長の言葉（僕）",
     "image": "画像つき",
 }
 TYPE_ACCTS = ("truth", "nagaoka")

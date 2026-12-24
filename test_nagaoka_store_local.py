@@ -46,6 +46,20 @@ g._load_segment_registry = lambda: {g._segment_registry_key(t): {"segment": "NAG
 again = g._insert_nagaoka_store_local_posts([], g.TODAY)
 g._load_segment_registry = _orig_load
 check(len(again) >= g.NAGAOKA_STORE_LOCAL_PER_DAY - done, f"台帳に全原稿がある状態で{len(again)}本しか出ない")
+# 一度投稿した原稿は、8日を過ぎていてもキューに入れない（2026-12-24: 投稿側で全部はじかれ12/6から0本になった）
+_orig_recent = g._get_recent_first_lines
+_pool = [t.split("\n")[0].strip() for _, _, t in m.eligible(int(g.TODAY[5:7]))]
+_old = set(_pool[:-3])   # 3本だけ残して、残りは昔投稿したことにする
+g._get_recent_first_lines = lambda acct, days=4: _old if days > 30 else set()
+left = g._insert_nagaoka_store_local_posts([], g.TODAY)
+g._get_recent_first_lines = _orig_recent
+check(left and not ({t.split("\n")[0].strip() for t in left} & _old), f"投稿済みの原稿がキューに入る（{len(left)}本）")
+# 検査はキューではなく実際の投稿と残りの原稿を数える
+from datetime import date  # noqa: E402
+import verify_system as v  # noqa: E402
+_led = [{"date": "2026-12-23", "text": m.NAGAOKA_STORE_LOCAL[0][3].split("[COMMENT]")[0].strip()}, {"date": "2026-12-23", "text": "別の投稿"}]
+n_y, tot_y, stock = v.nagaoka_store_local_actual(_led, date(2026, 12, 24))
+check((n_y, tot_y, stock) == (1, 2, len(m.eligible(12)) - 1), f"実投稿の数え方が違う {(n_y, tot_y, stock)}")
 topics = [m.topic_of(front[i]) for i in hits]
 check(len(topics) == len(set(topics)), f"同じ日に同じ話題が2本: {topics}")
 

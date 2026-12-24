@@ -2607,7 +2607,7 @@ NAGAOKA_STORE_LOCAL_ANCHORS = [3, 9, 14, 19, 23]   # 前半30本に散らす（�
 
 def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]:
     """nagaoka: 本業外の地元の話題（食べ物・場所・行事・暮らし）を前半へ入れ、segment_registry.json に
-    segment="NAGAOKA_STORE_LOCAL" で登録する。同じ原稿は8日、同じ話題は3日あける。
+    segment="NAGAOKA_STORE_LOCAL" で登録する。一度投稿した原稿は出さない・同じ話題は3日あける。
     足りない時は本数を減らす（同じ文の使い回しはしない）。"""
     if _nagaoka_store_local is None or NAGAOKA_STORE_LOCAL_PER_DAY <= 0:
         return posts
@@ -2620,8 +2620,10 @@ def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]
     registry = _load_segment_registry()
     # 使用済みの判定は「実際に投稿した分」だけ（投稿台帳）。segment_registry の created は生成のたびに付くため、
     # 判定に使うと1日に何度も生成するぶん原稿が消費され、3日で40本を使い切って0本になる（2026-11-29修正）。
+    # 期間は全期間: auto_post は投稿済みの原稿を二度と出さないので、8日あけた原稿をキューに入れても空振りになる。
+    # 8日で再使用できる扱いにしていたため、キューには5本あるのに12/6から実投稿がほぼ0本だった（2026-12-24修正）。
     try:
-        recent_first = _get_recent_first_lines("nagaoka", days=m.REUSE_DAYS - 1)   # 今日を含む8日
+        recent_first = _get_recent_first_lines("nagaoka", days=3650)
         topic_first = _get_recent_first_lines("nagaoka", days=m.TOPIC_COOLDOWN_DAYS - 1)
     except Exception:
         recent_first, topic_first = set(), set()
@@ -2634,7 +2636,7 @@ def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]
     pool = m.eligible(today_date.month)
     random.shuffle(pool)
     chosen, used_topics = [], set()
-    for relax in (False, True):   # まず話題も3日あける。足りなければ話題の間隔だけゆるめる（原稿の8日は守る）
+    for relax in (False, True):   # まず話題も3日あける。足りなければ話題の間隔だけゆるめる（投稿済みの原稿は出さない）
         for vid, topic, text in pool:
             if len(chosen) >= total:
                 break
@@ -2649,7 +2651,7 @@ def _insert_nagaoka_store_local_posts(posts: list[str], today: str) -> list[str]
             used_keys.add(k)
             used_topics.add(topic)
     if len(chosen) < total:
-        print(f"[nagaoka] 地域ネタ型: 出せる原稿が足りず {len(chosen)}/{total} 本（8日以内の使い回しはしない）")
+        print(f"[nagaoka] 地域ネタ型: 出せる原稿が足りず {len(chosen)}/{total} 本（投稿済みの原稿は出さない。nagaoka_store_local.py に新しい原稿を足す）")
     for pos, (vid, topic, text) in zip(NAGAOKA_STORE_LOCAL_ANCHORS, chosen):
         posts.insert(min(pos, len(posts)), text)
         registry[_segment_registry_key(text)] = {"segment": "NAGAOKA_STORE_LOCAL", "hook": topic, "variant": vid,

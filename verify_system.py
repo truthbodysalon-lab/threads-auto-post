@@ -588,7 +588,7 @@ def check_nagaoka_store_local():
         hits = [i for i, t in enumerate(posts) if _s.is_store_local_post(t)]
         soudan = [i for i, t in enumerate(posts) if _NAGAOKA_SOUDAN_OPEN_RE.match(t.split("\n")[0].strip())]
         need = _g.NAGAOKA_STORE_LOCAL_PER_DAY
-        # 直近8日に使った原稿は出さないので、原稿の少ない月は1本少なくなることがある（使い回しはしない）
+        # 投稿済みの原稿は出さないので、残りが少ないと1本少なくなることがある（使い回しはしない）
         total = len(hits) + len(soudan)
         # 今日すでに投稿した原稿は生成し直したキューに入らないので、その本数も数える
         _firsts = {t.split("\n")[0].strip() for _, _, _, t in _s.NAGAOKA_STORE_LOCAL}
@@ -597,6 +597,47 @@ def check_nagaoka_store_local():
             f"nagaoka前半{len(posts)}本中 地域ネタ型{len(hits)}本（位置{hits}・本日投稿済み{done}本）＋相談型{len(soudan)}本（目安5〜10本）")
     except Exception as e:
         add("nagaoka_store_local", "B.ルール反映", "WARN", f"検査失敗: {type(e).__name__}: {e}")
+
+
+NAGAOKA_STORE_LOCAL_CHECK_FROM = "2026-12-25"   # 修正(2026-12-24)後の丸1日から実投稿を数える
+
+
+def nagaoka_store_local_actual(ledger: list[dict], today: date) -> tuple[int, int, int]:
+    """(昨日実際に投稿した地域ネタ型の本数, 昨日の店舗の投稿数, 未投稿で残っている原稿の本数)"""
+    import nagaoka_store_local as _s
+    first = lambda t: (t or "").split("\n")[0].strip()  # noqa: E731
+    manu = {first(t) for _, _, _, t in _s.NAGAOKA_STORE_LOCAL}
+    y = (today - timedelta(days=1)).isoformat()
+    ys = [first(e.get("text")) for e in ledger if e.get("date") == y]
+    posted = {first(e.get("text")) for e in ledger}
+    return sum(f in manu for f in ys), len(ys), len(_s.unused(today.month, posted))
+
+
+def check_nagaoka_store_local_posted():
+    """地域ネタ型が「実際に投稿された」本数と、原稿の残り（2026-12-24）。
+    キューだけを見ていたため、投稿側で全部はじかれて0本でも約3週間PASSになっていた。"""
+    try:
+        import generate_remix as _g
+        import nagaoka_store_local as _s
+        ledger = []
+        for l in (BASE / "log_nagaoka_posted.jsonl").read_text(encoding="utf-8").splitlines():
+            try:
+                ledger.append(json.loads(l))
+            except Exception:
+                continue
+        today = date.today()
+        n, total, stock = nagaoka_store_local_actual(ledger, today)
+        need = _g.NAGAOKA_STORE_LOCAL_PER_DAY
+        days = stock // max(1, need)
+        y = (today - timedelta(days=1)).isoformat()
+        # 店舗の投稿自体が少ない日（停止・制限）は別の検査が見るので、ここでは数えない
+        short = y >= NAGAOKA_STORE_LOCAL_CHECK_FROM and total >= 20 and n < need - 2
+        add("nagaoka_store_local_posted", "C.実行ギャップ", "FAIL" if short else "PASS",
+            f"店舗の地元の話題: 昨日の実投稿{n}本（目安{need}本・店舗の投稿{total}本中）")
+        add("nagaoka_store_local_stock", "C.実行ギャップ", "FAIL" if days < _s.STOCK_WARN_DAYS else "PASS",
+            f"店舗の地元の話題: 未投稿の原稿は残り{stock}本（約{days}日分）。{_s.STOCK_WARN_DAYS}日分を切ったら nagaoka_store_local.py に新しい原稿を足す")
+    except Exception as e:
+        add("nagaoka_store_local_posted", "C.実行ギャップ", "WARN", f"検査失敗: {type(e).__name__}: {e}")
 
 
 def check_rule_hygiene():
@@ -1698,6 +1739,7 @@ def run_all():
     check_type_mix_in_first50()
     check_nagaoka_local()
     check_nagaoka_store_local()
+    check_nagaoka_store_local_posted()
     check_rule_hygiene()
     check_execution_gaps()
     check_logs()

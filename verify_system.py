@@ -599,6 +599,24 @@ def check_nagaoka_store_local():
         add("nagaoka_store_local", "B.ルール反映", "WARN", f"検査失敗: {type(e).__name__}: {e}")
 
 
+def check_nagaoka_local_stock():
+    """truthの長岡市の投稿: 未投稿の原稿が何日分残っているか（2026-12-24）。
+    一度投稿した原稿は二度と出ないため、使い切ると1日10本の枠が静かに減る。"""
+    try:
+        import generate_remix as _g
+        import nagaoka_local_templates as _n
+        posted = _g._get_recent_first_lines("truth", days=3650)
+        per_day = {k: mx for k, mx in _g.NAGAOKA_LOCAL_KIND_MAX if k != "target"}   # target は足りない日の穴埋め
+        st = _n.stock_days(date.today().month, posted, per_day)
+        names = {"local": "長岡の場面", "owner": "院長の話", "near": "周辺の市"}
+        low = [k for k, (_, d) in st.items() if d < _n.STOCK_WARN_DAYS]
+        add("nagaoka_local_stock:truth", "C.実行ギャップ", "FAIL" if low else "PASS",
+            "院長の長岡市の投稿: 未投稿の原稿 " + "・".join(f"{names[k]}{c}本（約{d}日分）" for k, (c, d) in st.items())
+            + f"。{_n.STOCK_WARN_DAYS}日分を切ったら nagaoka_local_templates.py に新しい原稿を足す")
+    except Exception as e:
+        add("nagaoka_local_stock:truth", "C.実行ギャップ", "WARN", f"検査失敗: {type(e).__name__}: {e}")
+
+
 NAGAOKA_STORE_LOCAL_CHECK_FROM = "2026-12-25"   # 修正(2026-12-24)後の丸1日から実投稿を数える
 
 
@@ -1738,6 +1756,7 @@ def run_all():
     check_list_habit_in_first50()
     check_type_mix_in_first50()
     check_nagaoka_local()
+    check_nagaoka_local_stock()
     check_nagaoka_store_local()
     check_nagaoka_store_local_posted()
     check_rule_hygiene()

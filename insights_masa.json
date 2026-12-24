@@ -1,13 +1,13 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-24 10:35",
+  "updated_at": "2026-12-24 11:01",
   "total_posts": 200,
   "total_likes": 13,
-  "total_views": 7034,
-  "total_replies": 402,
+  "total_views": 7015,
+  "total_replies": 399,
   "avg_likes": 0.07,
-  "avg_views": 35.17,
-  "recent_7days_count": 70,
+  "avg_views": 35.08,
+  "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
     {
@@ -67,17 +67,17 @@
       "date": "2026-12-05"
     },
     {
+      "text": "【インスタの軸を決める3ステップ】\n発信がばらつく院長は、紙に3行書くだけ。\n\n①来てほしい人を1人\n②その人の困りごと\n③店ができること\n\nこの3行が、投稿の",
+      "likes": 0,
+      "views": 0,
+      "replies": 1,
+      "date": "2026-12-24"
+    },
+    {
       "text": "診断といっても難しくありません。\nA・B・Cから選ぶだけの3問です。\n結果を見て、お店に合わせたアドバイスをお返しします。公式LINEで『診断』と送ってください",
       "likes": 0,
       "views": 2,
       "replies": 2,
-      "date": "2026-12-23"
-    },
-    {
-      "text": "厳しいGoogleの口コミには、\n言い訳をせず「次からこうします」を1つ書いて返してください。",
-      "likes": 0,
-      "views": 3,
-      "replies": 4,
       "date": "2026-12-23"
     }
   ],
@@ -197,14 +197,14 @@
   ],
   "performance_by_length": {
     "50〜100字": {
-      "count": 75,
+      "count": 76,
       "avg_likes": 0.01,
-      "avg_views": 21.09
+      "avg_views": 20.82
     },
     "〜50字": {
-      "count": 83,
-      "avg_likes": 0.14,
-      "avg_views": 61.36
+      "count": 82,
+      "avg_likes": 0.15,
+      "avg_views": 61.88
     },
     "100〜150字": {
       "count": 32,

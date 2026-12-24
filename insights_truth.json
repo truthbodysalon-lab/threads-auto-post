@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-24 10:31",
+  "updated_at": "2026-12-24 10:57",
   "total_posts": 200,
   "total_likes": 1,
-  "total_views": 12562,
+  "total_views": 12546,
   "total_replies": 321,
   "avg_likes": 0.01,
-  "avg_views": 62.81,
+  "avg_views": 62.73,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
@@ -18,16 +18,23 @@
       "date": "2026-12-22"
     },
     {
+      "text": "子どもとの予定の日に限って、頭が痛くなる。\nあなたの頭痛のタイプと今日からできる対策が、10問でわかります（無料）。",
+      "likes": 0,
+      "views": 0,
+      "replies": 2,
+      "date": "2026-12-24"
+    },
+    {
       "text": "『一軒家の一室と聞いて、人の家に上がるみたいで緊張する』という声を、よく聞きます。\n\n施術室は完全個室で、完全予約制です。院長と女性整体師の兄妹2人で営業してい",
       "likes": 0,
-      "views": 8,
+      "views": 17,
       "replies": 0,
       "date": "2026-12-24"
     },
     {
       "text": "三条市で頭痛に悩んでいる介護のお仕事の方へ\n頭痛の日は、首の後ろを見直してみてください。",
       "likes": 0,
-      "views": 5,
+      "views": 6,
       "replies": 2,
       "date": "2026-12-24"
     },
@@ -41,7 +48,7 @@
     {
       "text": "柏崎市で首こりに悩んでいる看護師さんへ\n首こりは、回すより位置を戻すのが先です。",
       "likes": 0,
-      "views": 5,
+      "views": 6,
       "replies": 2,
       "date": "2026-12-23"
     },
@@ -70,13 +77,6 @@
       "text": "朝食がトーストだけの日と、卵を足した日。\n肩甲骨まわりのこりの出方に違いはありますか？原因を探す比べ方です。",
       "likes": 0,
       "views": 67,
-      "replies": 2,
-      "date": "2026-12-23"
-    },
-    {
-      "text": "肩甲骨まわりのこりは、前の日の夜から始まっていることがあります。\n姿勢の歪みを夜のうちに一つ減らしてみてください。",
-      "likes": 0,
-      "views": 34,
       "replies": 2,
       "date": "2026-12-23"
     }
@@ -196,20 +196,20 @@
     }
   ],
   "performance_by_length": {
+    "50〜100字": {
+      "count": 86,
+      "avg_likes": 0.01,
+      "avg_views": 65.77
+    },
     "100〜150字": {
       "count": 12,
       "avg_likes": 0.0,
-      "avg_views": 104.08
+      "avg_views": 104.83
     },
     "〜50字": {
-      "count": 101,
+      "count": 100,
       "avg_likes": 0.0,
-      "avg_views": 55.86
-    },
-    "50〜100字": {
-      "count": 85,
-      "avg_likes": 0.01,
-      "avg_views": 66.54
+      "avg_views": 56.17
     },
     "150字以上": {
       "count": 2,

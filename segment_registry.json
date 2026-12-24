@@ -3210,7 +3210,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-16",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "『仕事の後半になると、足腰がきつい』という声を、よく聞きます。": {
@@ -4267,7 +4267,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 0,
-    "created": "2026-12-15",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "インスタで、外注を怖がっている院長へ。": {
@@ -4327,7 +4327,7 @@
   "2回目の予約が入らない院長へ。": {
     "segment": "R07",
     "hook": "low",
-    "created": "2026-12-12",
+    "created": "2026-12-24",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -5737,7 +5737,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 17,
-    "created": "2026-12-14",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "【冷たい飲み物ばかり選ぶ人が見直すこと5選】": {
@@ -5863,7 +5863,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 12,
-    "created": "2026-11-18",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "【足を組むクセがやめられない人が見直すこと5選】": {
@@ -7545,7 +7545,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 7,
-    "created": "2026-12-14"
+    "created": "2026-12-24"
   },
   "ぶっちゃけ、続かない人は、次に何をやるかが決まっていません。": {
     "segment": "PRESENT_CTA",
@@ -8013,7 +8013,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 17,
-    "created": "2026-12-11",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "週末に予定を詰める前に、まず平日の疲れを抜く日を作ってみて。": {
@@ -8684,7 +8684,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 20,
-    "created": "2026-12-11",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "頭痛薬を持ち歩いている人は、首の後ろを一度触ってみてください。": {
@@ -8922,7 +8922,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 5,
-    "created": "2026-12-02",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "頭痛薬に手を伸ばす前に、まず首の後ろを触ってみて。": {
@@ -9545,7 +9545,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 37,
-    "created": "2026-12-02",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "雪が降る前の日に、肩が重くなる人いますか？": {
@@ -11008,7 +11008,7 @@
   "寝つきが悪いと感じる人へ。": {
     "segment": "T5",
     "hook": "low",
-    "created": "2026-12-16",
+    "created": "2026-12-24",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z16_nagaoka"
@@ -11452,7 +11452,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 5,
-    "created": "2026-11-19"
+    "created": "2026-12-24"
   },
   "来月の集客を考える前に、今月の状態を知ってください。": {
     "segment": "PRESENT_CTA",
@@ -11578,8 +11578,7 @@
     "hook": "low",
     "created": "2026-12-24",
     "acct": "truth",
-    "variant": null,
-    "hypothesis_id": "ZC05_truth"
+    "variant": 0
   },
   "睡眠の質が落ちたと感じる人へ。": {
     "segment": "T5",
@@ -11846,7 +11845,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "katsudon",
     "variant": "S03b",
-    "created": "2026-12-23",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "県外で「どこから来たの？」と聞かれて": {
@@ -11951,7 +11950,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "teradomari",
     "variant": "S06a",
-    "created": "2026-12-22",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "ル レクチエ、贈る派ですか？": {
@@ -12330,7 +12329,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-desk-zutsu-b-kashiwazaki",
-    "created": "2026-12-20",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "長岡市で整体院を開いて5年目ですが": {
@@ -12484,7 +12483,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "michinoeki",
     "variant": "S31a",
-    "created": "2026-12-17",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "「米百俵」の話、子どもの頃に": {
@@ -12897,7 +12896,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "nagaokakyo",
     "variant": "S30a",
-    "created": "2026-12-15",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "長岡駅から、アオーレまでの道": {
@@ -13739,7 +13738,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kumori",
     "variant": "S26a",
-    "created": "2026-12-18",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "インスタの数字は、全部見なくて大丈夫です。": {
@@ -14443,7 +14442,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 37,
-    "created": "2026-12-05",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "夜食を選ぶ前に、まず今日の夕食の時刻を思い出してみて。": {
@@ -14615,7 +14614,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "caption-A",
-    "created": "2026-12-16",
+    "created": "2026-12-24",
     "acct": "masa"
   },
   "Googleの口コミを書いてもらえる頼み方は、これです。": {
@@ -15133,7 +15132,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 28,
-    "created": "2026-12-07",
+    "created": "2026-12-24",
     "acct": "nagaoka"
   },
   "寝る前に明日の心配を数える前に、まず首の後ろを手で温めてみて。": {
@@ -15875,7 +15874,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-zutsu-a-sanjo",
-    "created": "2026-12-23",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいる看護師さんへ": {
@@ -17024,7 +17023,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-kata-b-ojiya",
-    "created": "2026-12-23",
+    "created": "2026-12-24",
     "acct": "truth"
   },
   "夕方の頭痛薬の前に、まず最後に水を飲んだ時間を思い出してみて。": {
@@ -17073,6 +17072,13 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-kubi-b-kashiwazaki",
+    "created": "2026-12-24",
+    "acct": "truth"
+  },
+  "見附市で頭痛に悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-zutsu-b-mitsuke",
     "created": "2026-12-24",
     "acct": "truth"
   }

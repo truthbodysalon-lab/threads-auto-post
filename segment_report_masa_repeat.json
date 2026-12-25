@@ -1,6 +1,6 @@
 {
   "acct": "masa_repeat",
-  "generated_at": "2026-12-23 12:18",
+  "generated_at": "2026-12-25 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -13,14 +13,14 @@
     ]
   },
   "registry_loaded": 58,
-  "log_entries": 8944,
+  "log_entries": 8963,
   "windows": {
     "7d": {
       "baseline": {
         "n": 49,
-        "median_views": 10,
-        "mean_views": 12.5,
-        "p90_views": 24.0
+        "median_views": 9,
+        "mean_views": 10.9,
+        "p90_views": 21.6
       },
       "immature_excluded_n": 20,
       "unregistered_n": 49,
@@ -735,13 +735,13 @@
     },
     "14d": {
       "baseline": {
-        "n": 117,
-        "median_views": 10,
-        "mean_views": 18.2,
-        "p90_views": 30.4
+        "n": 116,
+        "median_views": 9.0,
+        "mean_views": 11.9,
+        "p90_views": 24.0
       },
       "immature_excluded_n": 20,
-      "unregistered_n": 117,
+      "unregistered_n": 116,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -1453,13 +1453,13 @@
     },
     "30d": {
       "baseline": {
-        "n": 173,
-        "median_views": 11,
-        "mean_views": 160.0,
-        "p90_views": 61.6
+        "n": 192,
+        "median_views": 11.0,
+        "mean_views": 145.0,
+        "p90_views": 52.6
       },
       "immature_excluded_n": 20,
-      "unregistered_n": 173,
+      "unregistered_n": 192,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -2637,12 +2637,12 @@
   "past_baseline": null,
   "evidence_7d": {
     "n": 49,
-    "median_views": 10,
+    "median_views": 9,
     "top": {
       "first_line": "お客様がインスタで「行ってみよう」と思うプロフィールは、これです。",
       "views": 49,
       "date": "2026-12-18",
-      "days_ago": 5
+      "days_ago": 7
     }
   }
 }

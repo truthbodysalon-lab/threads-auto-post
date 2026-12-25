@@ -68,7 +68,9 @@ for _ in range(3):
         fails.append("ホットペッパー予約の案内が前半から押し出された")
     if not any("lin.ee/qbRbPAm" in p for p in posts):
         fails.append("頭痛LINEの案内が前半から押し出された")
-    if not any("lin.ee/GwQ0FSx" in p for p in posts):
+    if any("lin.ee/GwQ0FSx" in p for p in posts):
+        fails.append("店舗の投稿が masa の経営コンサル用LINE(@730hexjk)を案内している")
+    if not any("lin.ee/F34x8yz" in p for p in posts):
         fails.append("整体LINEの案内が前半から押し出された")
     if not any("zutsu-shindan" in p for p in posts):
         fails.append("頭痛タイプ診断の案内が前半から押し出された")

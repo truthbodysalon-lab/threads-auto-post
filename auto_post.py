@@ -424,7 +424,7 @@ _LINE_STATE_FILE = BASE / "line_listin_state.json"
 # キュー本数(3)に上限を合わせて是正する。
 # masaは月間URL上限2本の別ルールがあるため1のまま（実質は月2本程度）。
 # 2026-12-01: 2026-11-25/26の本人指示「案内は各1日1本」（goals.json・playbook・アカウント別ルール）に合わせ truth/nagaoka を2→1。
-# 上限が2のままで頭痛LINE講座が毎日2本出ていた（11/27〜11/30の実測）。整体LINE(GwQ0FSx)はこの上限の対象外（下の別判定）。
+# 上限が2のままで頭痛LINE講座が毎日2本出ていた（11/27〜11/30の実測）。整体LINE(F34x8yz)はこの上限の対象外（下の別判定）。
 _LINE_DAILY = {"truth": 1, "nagaoka": 1, "masa": 1}
 
 
@@ -433,7 +433,7 @@ def _is_line_listin(text: str) -> bool:
 
 
 # 整体公式LINE(無料相談)の案内（truth専用・1日1本）
-_SEITAI_LINE_URL_KEY = "lin.ee/GwQ0FSx"
+_SEITAI_LINE_URL_KEY = "lin.ee/F34x8yz"
 
 
 def _is_seitai_line(text: str) -> bool:

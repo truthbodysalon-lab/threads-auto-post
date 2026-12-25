@@ -944,9 +944,10 @@ def generate_shindan_post(acct: str = "truth") -> str:
 # 夜22時まで受付・土日祝営業・完全予約制・1日3名限定。台数等の不確定情報は書かない。
 # 1文目はフックから（地域名/実績/自己紹介で始めない）。地域ワードは本文に必ず入れる。
 # ── 整体公式LINE（無料相談・来院前相談）誘導 truth専用 1日1本（goals.json ゴール3）──
-# 頭痛LINE(qbRbPAm=情報配信)とは別の、本体LINE(GwQ0FSx=無料相談→来院)。
+# 頭痛LINE(qbRbPAm=情報配信)とは別の、本体LINE「〜Truth〜」@396zgghg(F34x8yz=無料相談→来院)。
+# 店舗HPのLINEボタンと同じリンク。GwQ0FSx は masa の経営コンサル用 @730hexjk に着くので店舗の投稿では使わない（2026-12-25 修正）。
 # 予約(HPB)はハードルが高い人向けの中間導線。「相談だけでもOK」を明確に。
-SEITAI_LINE_URL = "https://lin.ee/GwQ0FSx"
+SEITAI_LINE_URL = "https://lin.ee/F34x8yz"
 SEITAI_LINE_TEMPLATES = [
     "「来院するほどか分からない」その段階で相談してほしいんです。\nいまの症状を送ってもらえれば、来院が必要かどうかも正直にお答えします。\n無料相談はこちら👇\n{url}",
     "自分の肩こりが整体で変わるのか、確かめてから決めたい方へ。\n公式LINEで症状を聞かせてください。無料で相談に乗ります👇\n{url}",

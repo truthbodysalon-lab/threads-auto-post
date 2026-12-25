@@ -1,13 +1,13 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-24 11:01",
+  "updated_at": "2026-12-25 10:25",
   "total_posts": 200,
   "total_likes": 13,
-  "total_views": 7015,
-  "total_replies": 399,
+  "total_views": 6907,
+  "total_replies": 383,
   "avg_likes": 0.07,
-  "avg_views": 35.08,
-  "recent_7days_count": 71,
+  "avg_views": 34.53,
+  "recent_7days_count": 70,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
     {
@@ -34,14 +34,14 @@
     {
       "text": "@hiromichi_shimizu_ \n講義スタートしてます。",
       "likes": 1,
-      "views": 104,
+      "views": 106,
       "replies": 0,
       "date": "2026-12-20"
     },
     {
       "text": "年末の告知を読み飛ばされないストーリーズの作り方は、これです。",
       "likes": 1,
-      "views": 31,
+      "views": 33,
       "replies": 2,
       "date": "2026-12-15"
     },
@@ -67,18 +67,18 @@
       "date": "2026-12-05"
     },
     {
-      "text": "【インスタの軸を決める3ステップ】\n発信がばらつく院長は、紙に3行書くだけ。\n\n①来てほしい人を1人\n②その人の困りごと\n③店ができること\n\nこの3行が、投稿の",
+      "text": "インスタは、顔を出さなくても続けられます。\n撮るのが苦手な店主さんが撮る物は3つ。\n\n・手元\n・道具\n・入口\n\n人より先に、店の様子が伝わります。",
       "likes": 0,
-      "views": 0,
+      "views": 2,
       "replies": 1,
       "date": "2026-12-24"
     },
     {
-      "text": "診断といっても難しくありません。\nA・B・Cから選ぶだけの3問です。\n結果を見て、お店に合わせたアドバイスをお返しします。公式LINEで『診断』と送ってください",
+      "text": "無料の集客診断をやっています。\n3問に答えると、お店の状況に合わせて僕が直接アドバイスをお返しします。\n公式LINEで『診断』と送ってください。",
       "likes": 0,
-      "views": 2,
+      "views": 1,
       "replies": 2,
-      "date": "2026-12-23"
+      "date": "2026-12-24"
     }
   ],
   "top10_by_views": [
@@ -96,7 +96,7 @@
     },
     {
       "text": "@aoi_ogawa_ai \n店舗経営×AI\nこれ学んでない人マージで損してます。\nどれくらい損してるかというと",
-      "views": 631,
+      "views": 638,
       "likes": 0,
       "date": "2026-12-20"
     },
@@ -138,7 +138,7 @@
     },
     {
       "text": "@hiromichi_shimizu_ \n講義スタートしてます。",
-      "views": 104,
+      "views": 106,
       "likes": 1,
       "date": "2026-12-20"
     }
@@ -197,19 +197,19 @@
   ],
   "performance_by_length": {
     "50〜100字": {
-      "count": 76,
+      "count": 77,
       "avg_likes": 0.01,
-      "avg_views": 20.82
-    },
-    "〜50字": {
-      "count": 82,
-      "avg_likes": 0.15,
-      "avg_views": 61.88
+      "avg_views": 19.61
     },
     "100〜150字": {
-      "count": 32,
+      "count": 34,
       "avg_likes": 0.0,
-      "avg_views": 9.31
+      "avg_views": 9.0
+    },
+    "〜50字": {
+      "count": 79,
+      "avg_likes": 0.15,
+      "avg_views": 63.67
     },
     "150字以上": {
       "count": 10,

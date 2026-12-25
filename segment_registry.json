@@ -665,7 +665,7 @@
   "揉んでもすぐ戻ると感じる人へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-12-09",
+    "created": "2026-12-25",
     "acct": "nagaoka",
     "variant": 1
   },
@@ -3490,7 +3490,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 15,
-    "created": "2026-12-17",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "【肩こりの人の休日の過ごし方6選】": {
@@ -3728,7 +3728,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 27,
-    "created": "2026-11-21",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "【寝る前にスマホを手放せない人が見直すこと5選】": {
@@ -4594,7 +4594,7 @@
   "売上がガタンと落ちる月がある院長へ。": {
     "segment": "R08",
     "hook": "high",
-    "created": "2026-12-13",
+    "created": "2026-12-25",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -5251,7 +5251,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 1,
-    "created": "2026-12-16",
+    "created": "2026-12-25",
     "acct": "nagaoka"
   },
   "インスタ運用で、迷って出せない院長へ。": {
@@ -6860,7 +6860,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 28,
-    "created": "2026-11-09"
+    "created": "2026-12-25"
   },
   "リールは、毎日出さなくていい。": {
     "segment": "INSTA_EASY",
@@ -7272,7 +7272,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 12,
-    "created": "2026-12-23"
+    "created": "2026-12-25"
   },
   "ぶっちゃけ、プロフィールは自分で悩むほど遠回りです。": {
     "segment": "PRESENT_CTA",
@@ -8344,7 +8344,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 21,
-    "created": "2026-12-12",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "頭痛薬を飲んだあとは、まず首の後ろを温めてみて。": {
@@ -9106,7 +9106,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 7,
-    "created": "2026-12-03",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "相談する前に、まず「いつ重くなるか」を思い出してみて。": {
@@ -9763,7 +9763,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 32,
-    "created": "2026-12-03",
+    "created": "2026-12-25",
     "acct": "nagaoka"
   },
   "お皿を洗う前に、まず肩をストンと落としてみて。": {
@@ -10088,7 +10088,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 31,
-    "created": "2026-12-12",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "『月に1回の頭痛で、予定が崩れる』という声を、よく聞きます。": {
@@ -11501,7 +11501,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 6,
-    "created": "2026-11-23"
+    "created": "2026-12-25"
   },
   "診断といっても難しくありません。": {
     "segment": "PRESENT_CTA",
@@ -14885,7 +14885,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 35,
-    "created": "2026-12-06",
+    "created": "2026-12-25",
     "acct": "nagaoka"
   },
   "湯船につかる日は、週に何日ありますか？": {
@@ -15225,7 +15225,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 39,
-    "created": "2026-12-08",
+    "created": "2026-12-25",
     "acct": "nagaoka"
   },
   "寒暖差の大きい日は、まず首元を一枚足してみて。": {
@@ -15408,7 +15408,7 @@
   "どこへ行っても数日で元に戻る、と感じている方へ。": {
     "segment": "T6",
     "hook": "high",
-    "created": "2026-12-09",
+    "created": "2026-12-25",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "SN08_truth"
@@ -17219,6 +17219,104 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "shosetsu",
     "variant": "S42b",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "長岡市で頭痛の整体をしている院長ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O111",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市の冬、抱っこひもに上着を重ね": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N141",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "見附市で目の疲れに悩んでいる保育士さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-me-a-mitsuke",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "小千谷市で目の疲れに悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-me-a-ojiya",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "柏崎市で目の疲れに悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-me-b-kashiwazaki",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市で手芸や編み物に熱中すると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N194",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市で月末の事務仕事が重なると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N159",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "三条市で目の疲れに悩んでいる介護のお仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-me-a-sanjo",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市で孫を抱っこした次の日に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N175",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市の寒い寝室で布団に入ると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N127",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡の県立近代美術館に": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "kinbi",
+    "variant": "S41a",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "与板が打刃物の町だと": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "yoita",
+    "variant": "S44a",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "長岡駅まで家族を車で": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "nagaokaeki",
+    "variant": "S36b",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "赤茶色の道を見ると": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "shosetsu",
+    "variant": "S42d",
     "created": "2026-12-25",
     "acct": "nagaoka"
   }

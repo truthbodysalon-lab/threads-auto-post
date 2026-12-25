@@ -1,13 +1,13 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-25 10:25",
+  "updated_at": "2026-12-25 10:54",
   "total_posts": 200,
   "total_likes": 13,
-  "total_views": 6907,
-  "total_replies": 383,
+  "total_views": 6796,
+  "total_replies": 381,
   "avg_likes": 0.07,
-  "avg_views": 34.53,
-  "recent_7days_count": 70,
+  "avg_views": 33.98,
+  "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
     {
@@ -67,17 +67,17 @@
       "date": "2026-12-05"
     },
     {
+      "text": "整体院の新規数が3人未満の人が\n必ず間違う広告の掛け方\nベスト3はこれです",
+      "likes": 0,
+      "views": 1,
+      "replies": 2,
+      "date": "2026-12-25"
+    },
+    {
       "text": "インスタは、顔を出さなくても続けられます。\n撮るのが苦手な店主さんが撮る物は3つ。\n\n・手元\n・道具\n・入口\n\n人より先に、店の様子が伝わります。",
       "likes": 0,
       "views": 2,
       "replies": 1,
-      "date": "2026-12-24"
-    },
-    {
-      "text": "無料の集客診断をやっています。\n3問に答えると、お店の状況に合わせて僕が直接アドバイスをお返しします。\n公式LINEで『診断』と送ってください。",
-      "likes": 0,
-      "views": 1,
-      "replies": 2,
       "date": "2026-12-24"
     }
   ],
@@ -131,16 +131,16 @@
       "date": "2026-12-14"
     },
     {
-      "text": "リールの台本に迷ったら、\nChatGPTに15秒の台本を3案出してもらってください。",
-      "views": 112,
-      "likes": 0,
-      "date": "2026-12-05"
-    },
-    {
       "text": "@hiromichi_shimizu_ \n講義スタートしてます。",
       "views": 106,
       "likes": 1,
       "date": "2026-12-20"
+    },
+    {
+      "text": "売れない理由は「説明不足」ではなく「教育不足」だったりします。\n\n買う前にお客様の理解を整えることが、最大のセールスです。\n\n教育が先、販売は後。順番を変えると売上が変わります。",
+      "views": 99,
+      "likes": 0,
+      "date": "2026-12-07"
     }
   ],
   "worst10_by_views": [
@@ -196,6 +196,11 @@
     }
   ],
   "performance_by_length": {
+    "〜50字": {
+      "count": 79,
+      "avg_likes": 0.15,
+      "avg_views": 62.27
+    },
     "50〜100字": {
       "count": 77,
       "avg_likes": 0.01,
@@ -205,11 +210,6 @@
       "count": 34,
       "avg_likes": 0.0,
       "avg_views": 9.0
-    },
-    "〜50字": {
-      "count": 79,
-      "avg_likes": 0.15,
-      "avg_views": 63.67
     },
     "150字以上": {
       "count": 10,

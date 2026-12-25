@@ -2334,7 +2334,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 24,
-    "created": "2026-12-17",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "【食いしばり頭痛を遠ざける習慣6選】": {
@@ -5553,7 +5553,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-12-16",
+    "created": "2026-12-25",
     "acct": "nagaoka"
   },
   "インスタ運用で、成果が出ず、意味を感じなくなった院長へ質問です。": {
@@ -6566,7 +6566,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 31,
-    "created": "2026-11-07"
+    "created": "2026-12-25"
   },
   "ストーリーズは、写真だけで出せる。": {
     "segment": "INSTA_EASY",
@@ -6960,7 +6960,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 16,
-    "created": "2026-12-21"
+    "created": "2026-12-25"
   },
   "投稿は、出して終わりにしない。": {
     "segment": "HAKASE",
@@ -11388,7 +11388,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 2,
-    "created": "2026-11-19"
+    "created": "2026-12-25"
   },
   "『頭痛が不安で、いつも気が休まらない』という声を、よく聞きます。": {
     "segment": "T2",
@@ -14948,7 +14948,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 49,
-    "created": "2026-12-06",
+    "created": "2026-12-25",
     "acct": "nagaoka"
   },
   "頭痛薬を手に取る前に、まず肩が上がっていないか見てみて。": {
@@ -15739,7 +15739,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-kata-a-kashiwazaki",
-    "created": "2026-12-23",
+    "created": "2026-12-25",
     "acct": "truth"
   },
   "甘いパンで昼を済ませる前に、まず卵や汁物を一つ足してみて。": {
@@ -17317,6 +17317,125 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "shosetsu",
     "variant": "S42d",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "長岡市で車から降りるたびに": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N153",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "見附市で目の疲れに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-me-b-mitsuke",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "小千谷市で頭痛に悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-zutsu-b-ojiya",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "三条市で目の疲れに悩んでいる50代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-me-a-sanjo",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市から新幹線で出張する日は": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N183",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市で町内の行事の係が回ってくると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N189",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市で肩こり専門の院長をしていますが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O105",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "長岡市でスーパーのまとめ買いをすると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N180",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず奥歯が触れていないか確かめてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "『朝から首が重くて、休みの日も動く気になれない』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "年末年始の休みに入ったとたん、頭が痛くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-25",
+    "acct": "truth"
+  },
+  "宮内や摂田屋の辺りを通ると": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "settaya",
+    "variant": "S48b",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "冷たいものを触ると、とっさに": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "hogen",
+    "variant": "S71b",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "冬の晴れ間、長岡の皆さんは": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "sentaku",
+    "variant": "S66c",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "帰省の車に乗る前に、まず座る深さを直してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "冷え込んだ朝に、頭が締めつけられる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-25",
+    "acct": "nagaoka"
+  },
+  "『子どもと遊びたいのに、体がついてこない』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
     "created": "2026-12-25",
     "acct": "nagaoka"
   }

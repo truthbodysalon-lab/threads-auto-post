@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "pattern_weights": {
     "keisei_target": 7,
     "keisei_risk": 5,
@@ -16,12 +16,13 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "quote_empathy": -1.27,
-    "story": -2.39,
+    "insight": 1.16,
+    "story": -2.42,
     "keisei_target": 0.0,
-    "insight": 1.04,
-    "keisei_kyokan": -2.22,
-    "education": 0.0
+    "education": 0.0,
+    "ranking": 0.0,
+    "keisei_kyokan": -1.12,
+    "quote_empathy": -1.47
   },
   "follower_scores": {
     "insight": 3.0,

@@ -276,7 +276,7 @@
   "在宅勤務で肩こりが悪化した人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-12-10",
+    "created": "2026-12-26",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z01_truth"
@@ -423,7 +423,7 @@
   "1日中パソコンに向かう人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-12-10",
+    "created": "2026-12-26",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z22_nagaoka"
@@ -3994,7 +3994,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 10,
-    "created": "2026-12-18",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "【デスクワークの肩こりチェック項目8選】": {
@@ -4490,7 +4490,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 7,
-    "created": "2026-11-20",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "【息が浅いと感じる人の習慣6選】": {
@@ -5047,7 +5047,7 @@
   "離れた人の理由を聞けない院長へ。": {
     "segment": "R09",
     "hook": "low",
-    "created": "2026-12-14",
+    "created": "2026-12-26",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -5667,7 +5667,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 16,
-    "created": "2026-12-16",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "インスタ運用で、反応がなくて止めようとしている院長へ。": {
@@ -6603,7 +6603,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 11,
-    "created": "2026-12-23"
+    "created": "2026-12-26"
   },
   "ストーリーズは、空欄を埋めれば4枚できる。": {
     "segment": "PRESENT_CTA",
@@ -6774,7 +6774,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 44,
-    "created": "2026-11-24",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "名前を売るより、仕組みに名前を付ける。": {
@@ -7086,7 +7086,7 @@
   "日々の10秒とAIの台本で足ります。": {
     "segment": "I05",
     "hook": "high",
-    "created": "2026-12-16",
+    "created": "2026-12-26",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -8027,7 +8027,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 29,
-    "created": "2026-12-13",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "寝だめする前に、まず朝起きる時間をそろえてみて。": {
@@ -8379,7 +8379,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 4,
-    "created": "2026-12-13",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "頭痛薬を飲む前の1分で、首の後ろに蒸しタオルを。": {
@@ -8512,7 +8512,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 4,
-    "created": "2026-12-19"
+    "created": "2026-12-26"
   },
   "インスタの更新が続く店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -8538,7 +8538,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 13,
-    "created": "2026-12-04",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず目を閉じて首をゆっくり回してみて。": {
@@ -9503,7 +9503,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 33,
-    "created": "2026-12-04",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "スーパーに出かける前に、まず首元を温めてみて。": {
@@ -11459,7 +11459,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 4,
-    "created": "2026-11-24"
+    "created": "2026-12-26"
   },
   "頭痛薬を飲む前に、まず肩の力を抜いて、息を長く吐いてみて。": {
     "segment": "own_adapt",
@@ -14554,7 +14554,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 31,
-    "created": "2026-12-06",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "湯船の中で、肩の力は抜けていますか？": {
@@ -15062,7 +15062,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "dm-orei-b",
-    "created": "2026-12-17",
+    "created": "2026-12-26",
     "acct": "masa"
   },
   "枕を高くする前に、まず横になったときのあごの向きを見てみて。": {
@@ -15438,7 +15438,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 41,
-    "created": "2026-12-09",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "雪晴れのまぶしい日に、目から頭が重くなる人いますか？": {
@@ -16995,7 +16995,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-kata-b-kashiwazaki",
-    "created": "2026-12-22",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "柏崎市で肩こりに悩んでいるデスクワークの方へ": {
@@ -17233,14 +17233,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N141",
-    "created": "2026-12-25",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "見附市で目の疲れに悩んでいる保育士さん必見": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-hoiku-me-a-mitsuke",
-    "created": "2026-12-25",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "小千谷市で目の疲れに悩んでいる看護師さん必見": {
@@ -17366,14 +17366,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O105",
-    "created": "2026-12-25",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "長岡市でスーパーのまとめ買いをすると": {
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N180",
-    "created": "2026-12-25",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず奥歯が触れていないか確かめてみて。": {
@@ -17548,6 +17548,62 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kurumafu",
     "variant": "S58a",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "小千谷市で目の疲れに悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-me-a-ojiya",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市で濡れた靴が乾かない朝に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N125",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市で野菜の袋詰めや出荷をして": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N162",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "三条市で目の疲れに悩んでいる立ち仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-me-b-sanjo",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "小国に和紙の里があること": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "oguni",
+    "variant": "S45a",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "長岡で野菜を買うなら": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "kaimono",
+    "variant": "S60a",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "長岡の冬の空の色を": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "sora",
+    "variant": "S68a",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "冬の漬物は、家で漬けますか？": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "tsukemono",
+    "variant": "S57b",
     "created": "2026-12-26",
     "acct": "nagaoka"
   }

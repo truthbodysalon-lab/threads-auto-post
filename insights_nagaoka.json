@@ -1,19 +1,26 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-26 10:16",
+  "updated_at": "2026-12-26 10:47",
   "total_posts": 200,
   "total_likes": 0,
-  "total_views": 12241,
-  "total_replies": 302,
+  "total_views": 12234,
+  "total_replies": 303,
   "avg_likes": 0.0,
-  "avg_views": 61.2,
+  "avg_views": 61.17,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.0,
   "top10_by_likes": [
     {
-      "text": "長岡市で頭の重さという方が最近多いです。\n首の前傾が体に負担をかけているサインです。",
+      "text": "マッサージで一時的に楽になっても\nまた戻る、その理由わかりますか？",
       "likes": 0,
       "views": 0,
+      "replies": 3,
+      "date": "2026-12-26"
+    },
+    {
+      "text": "長岡市で頭の重さという方が最近多いです。\n首の前傾が体に負担をかけているサインです。",
+      "likes": 0,
+      "views": 5,
       "replies": 2,
       "date": "2026-12-26"
     },
@@ -62,7 +69,7 @@
     {
       "text": "「緊張型頭痛があるけど仕事には支障ない」",
       "likes": 0,
-      "views": 179,
+      "views": 181,
       "replies": 1,
       "date": "2026-12-25"
     },
@@ -71,13 +78,6 @@
       "likes": 0,
       "views": 286,
       "replies": 1,
-      "date": "2026-12-25"
-    },
-    {
-      "text": "頭痛で通うなら、続けやすい場所選びも大事ですよね。\n当院は長岡駅から車で5分、無料の専用駐車場あり。\n土日祝も営業しているので、忙しい方も通えます。",
-      "likes": 0,
-      "views": 23,
-      "replies": 0,
       "date": "2026-12-25"
     }
   ],
@@ -197,9 +197,9 @@
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 92,
+      "count": 93,
       "avg_likes": 0.0,
-      "avg_views": 90.63
+      "avg_views": 89.73
     },
     "100〜150字": {
       "count": 7,
@@ -207,9 +207,9 @@
       "avg_views": 13.43
     },
     "50〜100字": {
-      "count": 99,
+      "count": 98,
       "avg_likes": 0.0,
-      "avg_views": 38.35
+      "avg_views": 38.6
     },
     "150字以上": {
       "count": 2,

@@ -1,8 +1,8 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-26 10:17",
+  "updated_at": "2026-12-26 10:48",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
-  "posts_counted": 179,
+  "posts_counted": 180,
   "min_posts_per_hour": 5,
   "best_hours": [
     "19時台",
@@ -36,9 +36,9 @@
       "median_views": 11.0
     },
     "10": {
-      "posts": 16,
-      "avg_views": 62.4,
-      "median_views": 11.5
+      "posts": 17,
+      "avg_views": 60.0,
+      "median_views": 13
     },
     "12": {
       "posts": 17,

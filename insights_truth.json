@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-26 10:15",
+  "updated_at": "2026-12-26 10:47",
   "total_posts": 200,
   "total_likes": 1,
-  "total_views": 13238,
-  "total_replies": 306,
+  "total_views": 12379,
+  "total_replies": 307,
   "avg_likes": 0.01,
-  "avg_views": 66.19,
+  "avg_views": 61.9,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
@@ -18,9 +18,16 @@
       "date": "2026-12-22"
     },
     {
+      "text": "長岡市で楽器の練習に熱中したあと\n首と肩が固い人いませんか？",
+      "likes": 0,
+      "views": 3,
+      "replies": 2,
+      "date": "2026-12-26"
+    },
+    {
       "text": "頭痛と肩こりで、週末がつぶれている方へ。\n何から見直せばいいか、LINEで無料でご相談いただけます。",
       "likes": 0,
-      "views": 0,
+      "views": 11,
       "replies": 2,
       "date": "2026-12-26"
     },
@@ -69,25 +76,12 @@
     {
       "text": "タモリさんMステ卒業\n次の司会誰やるのかな？？",
       "likes": 0,
-      "views": 47,
+      "views": 48,
       "replies": 0,
-      "date": "2026-12-25"
-    },
-    {
-      "text": "肩こりを一人で抱えて年を越さないでください。\n当院では原因を一緒に確かめるところから始めます。",
-      "likes": 0,
-      "views": 49,
-      "replies": 2,
       "date": "2026-12-25"
     }
   ],
   "top10_by_views": [
-    {
-      "text": "休日の朝に頭痛薬を飲むことが多い人へ。",
-      "views": 875,
-      "likes": 0,
-      "date": "2026-12-19"
-    },
     {
       "text": "【冬の朝の頭の重さをためないための習慣5選】\n・起きたら白湯を一杯飲む\n・朝に卵か味噌汁を足す\n・首元を冷やさず家を出る\n・奥歯を離して肩を落とす\n・寝る時間を30分早くする\n朝の軽さは、前の晩の過ごし方で変わります。",
       "views": 499,
@@ -141,6 +135,12 @@
       "views": 247,
       "likes": 0,
       "date": "2026-12-21"
+    },
+    {
+      "text": "頭痛薬を飲む前に、まず首の後ろを触ってみて。\n固く張っていたら、下を向く時間が長かったのかもしれません。\n肩をすくめて、ストンと落とすところからで大丈夫です。",
+      "views": 244,
+      "likes": 0,
+      "date": "2026-12-24"
     }
   ],
   "worst10_by_views": [
@@ -196,15 +196,15 @@
     }
   ],
   "performance_by_length": {
-    "50〜100字": {
-      "count": 89,
-      "avg_likes": 0.01,
-      "avg_views": 79.91
-    },
     "〜50字": {
       "count": 98,
       "avg_likes": 0.0,
-      "avg_views": 52.15
+      "avg_views": 43.28
+    },
+    "50〜100字": {
+      "count": 89,
+      "avg_likes": 0.01,
+      "avg_views": 80.03
     },
     "150字以上": {
       "count": 2,

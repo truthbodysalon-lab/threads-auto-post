@@ -1,12 +1,12 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-26 10:17",
+  "updated_at": "2026-12-26 10:48",
   "total_posts": 200,
   "total_likes": 12,
-  "total_views": 6012,
+  "total_views": 6013,
   "total_replies": 361,
   "avg_likes": 0.06,
-  "avg_views": 30.06,
+  "avg_views": 30.07,
   "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
@@ -62,7 +62,7 @@
     {
       "text": "お店の集客で、まず何を直すか迷っている方へ。\n3問の診断で、優先順位をお伝えします。\n公式LINEで『診断』と送ってください。",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "replies": 2,
       "date": "2026-12-26"
     },
@@ -199,7 +199,7 @@
     "50〜100字": {
       "count": 80,
       "avg_likes": 0.01,
-      "avg_views": 19.24
+      "avg_views": 19.25
     },
     "150字以上": {
       "count": 11,

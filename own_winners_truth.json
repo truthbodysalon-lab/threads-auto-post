@@ -1,13 +1,13 @@
 {
  "account": "truth",
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3334,
- "own_posts": 64,
+ "fetched_posts": 3312,
+ "own_posts": 65,
  "classification": {
-  "exact_body80": 3244,
-  "OWN": 64,
+  "exact_body80": 3221,
+  "OWN": 65,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
@@ -339,6 +339,18 @@
    "text": "昨日お世話になりました。\n今までにない感覚で施術あとは\n首や肩の違和感がなく今でも動きがいいです！\n\nありがとうございました😭"
   },
   {
+   "id": "18123627001800751",
+   "views": 62,
+   "date": "2026-12-25",
+   "media": "TEXT_POST",
+   "first_line": "長岡といえば花火か僕です",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "長岡といえば花火か僕です\n連絡待ってます"
+  },
+  {
    "id": "18188000680421479",
    "views": 54,
    "date": "2026-11-11",
@@ -371,18 +383,6 @@
    ],
    "repeats_in_window": 1,
    "text": "本日もお疲れ様でした！\n当院は長岡市で唯一\n〜22:00まで営業してます！"
-  },
-  {
-   "id": "18090636818695261",
-   "views": 49,
-   "date": "2026-11-11",
-   "media": "TEXT_POST",
-   "first_line": "天丼食べたくなってきた。笑",
-   "labels": [
-    "短文"
-   ],
-   "repeats_in_window": 1,
-   "text": "天丼食べたくなってきた。笑"
   }
  ]
 }

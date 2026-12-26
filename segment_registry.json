@@ -506,7 +506,7 @@
   "デスクワークで肩や首が重い人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-12-10",
+    "created": "2026-12-26",
     "acct": "truth",
     "variant": 0
   },
@@ -535,7 +535,7 @@
   "スマホ首で悩む人へ。": {
     "segment": "T1",
     "hook": "low",
-    "created": "2026-12-10",
+    "created": "2026-12-26",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -4239,7 +4239,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 0,
-    "created": "2026-12-06",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "『雨が降る前に、必ず頭が痛くなる』という声を、よく聞きます。": {
@@ -5380,7 +5380,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-12-18",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "【首が前に出る人が見直すこと6選】": {
@@ -6007,7 +6007,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 21,
-    "created": "2026-10-14",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "『抱っこすると、肩が悲鳴をあげる』という声を、よく聞きます。": {
@@ -6196,7 +6196,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 20,
-    "created": "2026-12-17",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "インスタで、AIをどこから使えばいいか分からない院長へ質問です。": {
@@ -7545,7 +7545,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 7,
-    "created": "2026-12-24"
+    "created": "2026-12-26"
   },
   "ぶっちゃけ、続かない人は、次に何をやるかが決まっていません。": {
     "segment": "PRESENT_CTA",
@@ -8062,7 +8062,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 13,
-    "created": "2026-12-04",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "気圧アプリを見て、頭が重い日と重なっている人へ。": {
@@ -8400,7 +8400,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 12,
-    "created": "2026-12-04",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "肩を回す前に、まず息をゆっくり吐いてみて。": {
@@ -8573,7 +8573,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 19,
-    "created": "2026-12-13",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "夕方に頭が重くなる前に、まず昼に一度だけ立ち上がってみて。": {
@@ -9875,7 +9875,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 44,
-    "created": "2026-12-13",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "頭痛薬を飲んだ日は、寝た時間も一緒に書いておいてみて。": {
@@ -11501,7 +11501,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 6,
-    "created": "2026-12-25"
+    "created": "2026-12-26"
   },
   "診断といっても難しくありません。": {
     "segment": "PRESENT_CTA",
@@ -12980,7 +12980,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-kata-a-sanjo",
-    "created": "2026-11-29",
+    "created": "2026-12-26",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今朝起きた時刻を思い出してみて。": {
@@ -14822,7 +14822,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 30,
-    "created": "2026-12-06",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "朝の洗顔のとき、首が下を向きすぎる人いますか？": {
@@ -15613,7 +15613,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 38,
-    "created": "2026-12-10",
+    "created": "2026-12-26",
     "acct": "nagaoka"
   },
   "長い運転に出る前に、まず座席の背もたれの角度を見てみて。": {
@@ -17604,6 +17604,125 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "tsukemono",
     "variant": "S57b",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "長岡市でひざ掛けが手放せない事務の日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N131",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市で体の姿勢をみている院長ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O104",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市の職場で電話を受けながら": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N158",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "小千谷市で目の疲れに悩んでいるママさんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-me-b-ojiya",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "柏崎市で目の疲れに悩んでいる保育士さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-me-b-kashiwazaki",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市でお客さま対応を終えると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N165",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市で掃除機をかけ終わると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N166",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "見附市で目の疲れに悩んでいる車通勤の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-me-a-mitsuke",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡市でストーブの前に座り込む夜": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N134",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず鏡で肩の高さを見てみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "『休み明けの朝から、もう頭が重い』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "【大掃除のあとに頭を重くしないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-26",
+    "acct": "truth"
+  },
+  "長岡で電車通勤や通学": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "train",
+    "variant": "S38a",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "長岡の「そいがー」は、県外でも": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "hogen",
+    "variant": "S71c",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "雪かきに出る前に、まず腕を大きく回してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "雪の降る前の日に、首の後ろが重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-26",
+    "acct": "nagaoka"
+  },
+  "『余裕がなくて、家族にきつく言ってしまう』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
     "created": "2026-12-26",
     "acct": "nagaoka"
   }

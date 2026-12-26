@@ -1,13 +1,13 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-25 10:54",
+  "updated_at": "2026-12-26 10:17",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
-  "posts_counted": 180,
+  "posts_counted": 179,
   "min_posts_per_hour": 5,
   "best_hours": [
     "19時台",
     "10時台",
-    "17時台"
+    "14時台"
   ],
   "weak_hours": [
     "12時台",
@@ -17,8 +17,8 @@
   "hours": {
     "06": {
       "posts": 18,
-      "avg_views": 21.4,
-      "median_views": 17.5
+      "avg_views": 20.1,
+      "median_views": 13.5
     },
     "07": {
       "posts": 2,
@@ -27,8 +27,8 @@
     },
     "08": {
       "posts": 17,
-      "avg_views": 13.2,
-      "median_views": 11
+      "avg_views": 12.8,
+      "median_views": 10
     },
     "09": {
       "posts": 2,
@@ -36,14 +36,14 @@
       "median_views": 11.0
     },
     "10": {
-      "posts": 17,
-      "avg_views": 65.8,
-      "median_views": 13
+      "posts": 16,
+      "avg_views": 62.4,
+      "median_views": 11.5
     },
     "12": {
       "posts": 17,
-      "avg_views": 13.7,
-      "median_views": 8
+      "avg_views": 13.9,
+      "median_views": 10
     },
     "13": {
       "posts": 1,
@@ -52,7 +52,7 @@
     },
     "14": {
       "posts": 17,
-      "avg_views": 50.9,
+      "avg_views": 51.5,
       "median_views": 9
     },
     "15": {
@@ -62,28 +62,28 @@
     },
     "16": {
       "posts": 17,
-      "avg_views": 17.5,
+      "avg_views": 17.3,
       "median_views": 8
     },
     "17": {
       "posts": 18,
-      "avg_views": 54.9,
-      "median_views": 8.5
+      "avg_views": 15.9,
+      "median_views": 8.0
     },
     "19": {
       "posts": 17,
-      "avg_views": 115.1,
+      "avg_views": 115.6,
       "median_views": 8
     },
     "20": {
-      "posts": 20,
-      "avg_views": 16.6,
-      "median_views": 10.5
+      "posts": 19,
+      "avg_views": 17.4,
+      "median_views": 11
     },
     "21": {
-      "posts": 16,
-      "avg_views": 12.7,
-      "median_views": 11.0
+      "posts": 17,
+      "avg_views": 12.1,
+      "median_views": 9
     }
   },
   "note": "平均閲覧数の多い順（本数5本以上の時間帯だけ）。masa本人の指示で、時間帯のルールはこのファイルの実測に合わせて随時更新する。"

@@ -84,7 +84,6 @@ ERROR_LOG = BASE / "error.log"
 LOCK_FILE = BASE / ".autopost.lock"
 POST_HOUR_START = 6
 POST_HOUR_END = 23
-NOTE_INTRO_HOUR = 12   # note紹介を出し始める時刻（note記事は毎朝9時台に公開される・2026-12-27 masa文面OK）
 MAX_RETRY = 3
 
 ACCOUNTS = {
@@ -2298,41 +2297,41 @@ def _run_uplink_repost():
 
 
 def _run_note_intro(acct: str = "nagaoka"):
-    """整体noteの紹介を1日1本（2026-12-27 masa指示）。本文は読み物の導入だけ・noteのURLは返信欄。
+    """整体noteの紹介を1日1本（2026-12-27 masa指示）。nagaoka / truth。開始時刻は note_intro.NOTE_INTRO_HOUR。本文は読み物の導入だけ・noteのURLは返信欄。
     - 1日の本数(DAILY_CAP)の内数（台帳 kind=note_intro）。通常の1本と置き換わる
     - 通常バッチより先に呼ぶ（後だと投稿間隔の下限で毎回押し負ける）
     - 記事や一言の選び方は note_intro.py"""
     from account_ownership import is_local
     if not is_local(acct) or _account_blocked(acct):
         return
-    now = datetime.now()
-    if not (NOTE_INTRO_HOUR <= now.hour < POST_HOUR_END):
-        return
     import tempfile
     import note_intro as ni
+    now = datetime.now()
+    if not (ni.NOTE_INTRO_HOUR.get(acct, 99) <= now.hour < POST_HOUR_END):
+        return
     today = now.strftime("%Y-%m-%d")
-    used = []
     pfile = ACCOUNTS[acct]["posted"]
-    for line in (pfile.read_text(encoding="utf-8").splitlines() if pfile.exists() else []):
-        try:
-            e = json.loads(line)
-        except Exception:
-            continue
-        if e.get("kind") == ni.KIND:
-            used.append(e)
-    if any(e.get("date") == today for e in used) or _posted_count_today(acct) >= _daily_cap(acct):
+    used = ni.records(pfile)
+    posted = _posted_count_today(acct)
+    try:   # 通常バッチと同じく、台帳とAPI実測の大きい方で上限を見る
+        from watchdog_ci import api_count_today
+        posted = max(posted, api_count_today(acct))
+    except Exception:
+        pass
+    if any(e.get("date") == today for e in used) or posted >= _daily_cap(acct):
         return
     last = _last_post_epoch(acct)
     if last and time.time() - last < _min_gap_min(acct) * 60:
         return
-    got = ni.pick(used, ni.threads_body,
+    avoid = ni.used_today(today)   # 同じ日に別のアカウントと同じ記事を出さない
+    got = ni.pick(used, ni.BODY[acct], style=acct, avoid_keys=avoid,
                   ok=lambda t: inspect_before_post(t, acct)[0] and not dg_is_duplicate(dg_normalize(t), acct))
     if not got:
         log_info(acct, "[note紹介] 出せる記事なし（note一覧が取れない・全部使用済み）")
-        flag = Path(tempfile.gettempdir()) / f"threads_note_intro_fail_{today}"
+        flag = Path(tempfile.gettempdir()) / f"threads_note_intro_fail_{acct}_{today}"
         if now.hour >= 21 and not flag.exists():
             flag.write_text("1")
-            _notify_discord("⚠️Threads note紹介: 今日は出せていません（note一覧の取得失敗か候補なし）")
+            _notify_discord(f"⚠️Threads note紹介({acct}): 今日は出せていません（note一覧の取得失敗か候補なし）")
         return
     try:
         post_id = post_to_threads(acct, got["text"])
@@ -2350,11 +2349,11 @@ def _run_note_intro(acct: str = "nagaoka"):
     log_info(acct, f"[note紹介] 投稿 {got['key']} → {post_id}")
     try:
         time.sleep(3)
-        post_reply_to_threads(acct, post_id, ni.threads_reply(got["url"]))
+        post_reply_to_threads(acct, post_id, ni.REPLY[acct](got["url"]))
         log_info(acct, "[note紹介] ✓ 返信にURL投稿完了")
     except Exception as e:
         log_error(f"[{acct}] note紹介の返信(URL)失敗: {type(e).__name__}: {e}")
-        _notify_discord(f"⚠️Threads note紹介: 返信のURLが付いていません（@truth_nagaoka）。手で返信してください: {got['url']}")
+        _notify_discord(f"⚠️Threads note紹介: 返信のURLが付いていません（{ACCOUNTS[acct]['name']}）。手で返信してください: {got['url']}")
 
 
 def _run_main():
@@ -2370,18 +2369,19 @@ def _run_main():
             log_error(acct, f"_run_account_batch 例外: {type(e).__name__}: {e}")
             traceback.print_exc()
 
-    def _safe_note_intro():
+    def _safe_note_intro(acct: str = "nagaoka"):
         # 失敗しても通常運用に影響させない
         try:
-            _run_note_intro()
+            _run_note_intro(acct)
         except Exception as e:
-            log_error(f"[nagaoka] _run_note_intro 例外: {type(e).__name__}: {e}")
+            log_error(f"[{acct}] _run_note_intro 例外: {type(e).__name__}: {e}")
 
     if target in ("truth", "nagaoka", "masa"):
-        if target == "nagaoka":
-            _safe_note_intro()
+        if target in ("nagaoka", "truth"):
+            _safe_note_intro(target)
         _safe_batch(target)
     else:
+        _safe_note_intro("truth")
         _safe_batch("truth")
         time.sleep(5)
         _safe_note_intro()

@@ -41,6 +41,8 @@ def build(entries: list[dict], getter, now: datetime) -> dict:
     calls = 0
     for e in entries:
         ts = D.parse_ts(e.get("ts") or "")
+        if e.get("kind") == "note_intro":
+            continue   # note紹介は締めの比較に入れない
         if not ts or ts < since or not e.get("id") or ts > now - timedelta(hours=12):
             continue   # 12時間たっていない投稿は閲覧がまだ伸びるので数えない
         if calls >= MAX_CALLS:

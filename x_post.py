@@ -96,8 +96,8 @@ def pick_candidate(x_posted: list[dict]) -> str | None:
     since = (datetime.now(JST) - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
     for row in reversed(read_jsonl(SOURCE_LOG)):
         text = (row.get("text") or "").strip()
-        if not text or row.get("date", "") < since:
-            continue
+        if not text or row.get("date", "") < since or row.get("kind") == "note_intro":
+            continue   # note紹介の本文は「返信欄」前提なので使い回さない
         if normalize(text) in used or "http" in text or "[COMMENT]" in text:
             continue
         if weighted_len(text) > 280:

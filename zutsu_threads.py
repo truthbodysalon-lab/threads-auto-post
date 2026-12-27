@@ -916,6 +916,29 @@ def notify(msg: str) -> None:
         log(f"Discord通知失敗: {type(e).__name__}")
 
 
+# ── 整体noteの紹介（2026-12-27 masa指示・1日1本・通常の1枠と置き換え） ──
+
+def note_intro_due(slot: str, entries: list[dict], now: datetime) -> bool:
+    """開始時刻は note_intro.NOTE_INTRO_HOUR["zutsu"]（99＝止めている）"""
+    import note_intro as ni
+    hour = ni.NOTE_INTRO_HOUR.get("zutsu", 99)
+    return (slot in ni.ZUTSU_NOTE_SLOTS and int(slot[:2]) >= hour
+            and not any(e.get("kind") == ni.KIND for e in today_entries(entries, now)))
+
+
+def pick_note_intro(entries: list[dict], recent_texts: list[str], now: datetime, log_path: Path | None = None) -> dict | None:
+    """出せる記事と一言。無ければ None（その枠は通常の投稿にする）"""
+    import note_intro as ni
+    today = now.strftime("%Y-%m-%d")
+    used = ni.records(log_path or LOG_FILE)
+
+    def ok(text: str) -> bool:
+        return (not inspect_text(text, False) and not stock_phrase_errors(text, recent_texts[:20])
+                and max_similarity(text, recent_texts[:50])[0] < SIM_THRESHOLD)
+
+    return ni.pick(used, ni.zutsu_body, ok=ok, style="zutsu", today=now.date(), avoid_keys=ni.used_today(today))
+
+
 # ── メイン ────────────────────────────────────────
 
 def pick_slot(arg: str | None, now: datetime) -> str:
@@ -982,6 +1005,45 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         else:
             log(f"見送り: 直前の投稿から{gap:.0f}分(30分未満)")
             return 0
+
+    if note_intro_due(slot, entries, now):
+        try:
+            got = pick_note_intro(entries, [p.get("text") or "" for p in sorted_recent(recent) if p.get("text")], now, log_path)
+        except Exception as e:
+            log(f"note紹介の準備に失敗({type(e).__name__}: {e})。通常の投稿にする")
+            got = None
+        if got:
+            import note_intro as ni
+            reply = ni.zutsu_reply(got["url"])
+            if dry_run:
+                print(f"----- DRY_RUN note紹介 [枠 {slot}] -----\n{got['text']}\n  └ 返信: {reply}")
+                return 0
+            try:
+                pid = publisher(token, uid, got["text"])
+            except Exception as e:
+                log(f"note紹介の投稿失敗: {e}")
+                if is_pause_error(e):
+                    pause_and_notify(str(e), slot, now, pause_path)
+                else:
+                    notify(f"{slot}枠のnote紹介の投稿に失敗: {str(e)[:150]}")
+                return 0
+            reply_ids = []
+            try:
+                reply_ids.append(reply_publisher(token, uid, reply, pid))
+            except Exception as e:
+                log(f"note紹介の返信に失敗: {str(e)[:120]}")
+                if is_pause_error(e):
+                    pause_and_notify(str(e), slot, now, pause_path)
+                else:
+                    notify(f"{slot}枠: note紹介の返信(URL)を出せませんでした。手で返信してください: {got['url']}")
+            append_log({"ts": now.isoformat(timespec="seconds"), "slot": slot, "id": pid, "type": "note紹介",
+                        "theme": "note紹介", "has_cta": False, "text": got["text"], "fmt": "note", "cta_id": "",
+                        "text_hash": hashlib.sha256(got["text"].encode("utf-8")).hexdigest()[:16],
+                        "replies": [reply], "reply_ids": reply_ids, "kind": ni.KIND,
+                        "note_key": got["key"], "note_url": got["url"], "hook": got["hook"]}, log_path)
+            log(f"note紹介を投稿: {got['key']} → {pid}")
+            return 0
+        log("note紹介: 出せる記事なし。通常の投稿にする")
 
     cta_ok, cta_reason = cta_status(recent, now)
     allow_cta = cta_ok and slot in CTA_SLOTS

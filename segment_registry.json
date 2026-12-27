@@ -3203,7 +3203,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 12,
-    "created": "2026-11-21",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "『いつ頭が痛くなるか不安で、気が休まらない』という声を、よく聞きます。": {
@@ -5116,7 +5116,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 3,
-    "created": "2026-12-20",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "【同じ姿勢のあとが一番つらい人の習慣6選】": {
@@ -5532,7 +5532,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 28,
-    "created": "2026-12-14",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "『目の奥がズーンと重い』という声を、よく聞きます。": {
@@ -6014,7 +6014,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 5,
-    "created": "2026-12-18",
+    "created": "2026-12-27",
     "acct": "nagaoka"
   },
   "インスタで、ハイライトに何を入れるか迷っている院長へ質問です。": {
@@ -6182,7 +6182,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 7,
-    "created": "2026-12-20",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "【巻き肩の人が見直すこと6選】": {
@@ -6597,7 +6597,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 14,
-    "created": "2026-12-20"
+    "created": "2026-12-27"
   },
   "困っていることは、黙っていない。": {
     "segment": "HAKASE",
@@ -7266,7 +7266,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 3,
-    "created": "2026-12-21"
+    "created": "2026-12-27"
   },
   "1週間で結果が出ないのは、普通です。": {
     "segment": "HAKASE",
@@ -7526,7 +7526,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 2,
-    "created": "2026-12-20"
+    "created": "2026-12-27"
   },
   "投稿ネタは、考えるものではなく拾うものです。": {
     "segment": "PRESENT_CTA",
@@ -8242,7 +8242,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 14,
-    "created": "2026-12-14",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "頭痛薬を飲むほどではない日は、まず首の後ろを温めてみて。": {
@@ -8326,7 +8326,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 3,
-    "created": "2026-12-20"
+    "created": "2026-12-27"
   },
   "おしゃれな写真にしても、予約は増えません。": {
     "segment": "WIN_HOOK",
@@ -8358,7 +8358,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 11,
-    "created": "2026-12-14",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "出かける前に、まず首元を冷やさない服を選んでみて。": {
@@ -8698,7 +8698,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 18,
-    "created": "2026-12-14",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "筋トレを増やす前に、まず首の後ろが固まっていないか確かめてみて。": {
@@ -8789,7 +8789,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 18,
-    "created": "2026-12-05",
+    "created": "2026-12-27",
     "acct": "nagaoka"
   },
   "雨の日に頭が重くなる人、いますか？": {
@@ -8957,7 +8957,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 23,
-    "created": "2026-12-14",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "鎮痛剤を飲むたびに、頭が重くなった時間をメモしてみて。": {
@@ -11121,7 +11121,7 @@
   "猫背で肩甲骨が固まった人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-12-19",
+    "created": "2026-12-27",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z01_truth"
@@ -11164,7 +11164,7 @@
   "オフィスワークで肩が重い人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-12-19",
+    "created": "2026-12-27",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z02_nagaoka"
@@ -11316,7 +11316,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 1,
-    "created": "2026-12-23"
+    "created": "2026-12-27"
   },
   "鎮痛剤を飲む前に、まず首の後ろに手を当ててみて。": {
     "segment": "own_adapt",
@@ -11515,7 +11515,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 3,
-    "created": "2026-12-25"
+    "created": "2026-12-27"
   },
   "『朝起きた瞬間から、首が固まっている』という声を、よく聞きます。": {
     "segment": "own_adapt",
@@ -11725,7 +11725,7 @@
   "長時間の座り仕事で肩が重い人へ。": {
     "segment": "T1",
     "hook": "high",
-    "created": "2026-12-11",
+    "created": "2026-12-27",
     "acct": "truth",
     "variant": 1
   },
@@ -12322,7 +12322,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-hoiku-kata-b-ojiya",
-    "created": "2026-12-14",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "柏崎市で頭痛に悩んでいるデスクワークの方へ": {
@@ -13300,7 +13300,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w40-kata-b-ojiya",
-    "created": "2026-12-22",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今週ぐっすり眠れた日を数えてみて。": {
@@ -14379,7 +14379,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 49,
-    "created": "2026-12-05",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今朝の起き方を思い出してみて。": {
@@ -14449,7 +14449,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 42,
-    "created": "2026-12-05",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "頭痛薬を持って出かける朝が増えていませんか？": {
@@ -15346,7 +15346,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 47,
-    "created": "2026-12-08",
+    "created": "2026-12-27",
     "acct": "nagaoka"
   },
   "子どもを抱き上げる前に、まず膝を曲げてみて。": {
@@ -15760,7 +15760,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 30,
-    "created": "2026-12-11",
+    "created": "2026-12-27",
     "acct": "nagaoka"
   },
   "頭痛薬を探す前に、まず奥歯をそっと離してみて。": {
@@ -17660,7 +17660,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-me-a-mitsuke",
-    "created": "2026-12-26",
+    "created": "2026-12-27",
     "acct": "truth"
   },
   "長岡市でストーブの前に座り込む夜": {
@@ -17879,5 +17879,191 @@
     "variant": "S69b",
     "created": "2026-12-27",
     "acct": "nagaoka"
+  },
+  "三条市で目の疲れに悩んでいる50代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-me-b-sanjo",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "柏崎市で目の疲れに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-me-a-kashiwazaki",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市で親の身の回りを手伝っていると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N178",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市の公園で子どもを追いかけた夜": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N174",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市の大きなお店を歩き回ると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N182",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市で休日の長いドライブのあと": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N197",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市の介護の現場で体を支えたあと": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N161",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "痛み止めを飲む前に、まず朝から何を食べたか思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "『週末になると頭が痛くて、予定を断ってしまう』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "【帰省の長い移動で首を固めないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "帰りの新幹線で長岡に着くと": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "shinkansen",
+    "variant": "S35b",
+    "created": "2026-12-27",
+    "acct": "nagaoka"
+  },
+  "川口で二つの川が出会う": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "kawaguchi",
+    "variant": "S47a",
+    "created": "2026-12-27",
+    "acct": "nagaoka"
+  },
+  "雪国の子どもの頃、軒先の": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "omoide",
+    "variant": "S72b",
+    "created": "2026-12-27",
+    "acct": "nagaoka"
+  },
+  "布団から出る前に、まず両手を上に伸ばしてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-27",
+    "acct": "nagaoka"
+  },
+  "低気圧の日に、こめかみがズーンと重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-27",
+    "acct": "nagaoka"
+  },
+  "『頭が痛い日は、家族への返事がつい短くなる』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-27",
+    "acct": "nagaoka"
+  },
+  "柏崎市で目の疲れに悩んでいる介護のお仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-me-b-kashiwazaki",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "見附市で目の疲れに悩んでいるスマホをよく見る方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-phone-me-a-mitsuke",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市の工場で下を向いて作業して": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N156",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市でレジに立つ仕事の日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N160",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "三条市で目の疲れに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-me-a-sanjo",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市で、駅へ家族を迎えに行く": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N154",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市で首と頭の不調をみる整体師ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O116",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "長岡市の駅で電車の遅れを待つ夜": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N122",
+    "created": "2026-12-27",
+    "acct": "truth"
+  },
+  "インスタの作業は、減らして任せます。": {
+    "segment": "I07",
+    "hook": "high",
+    "created": "2026-12-27",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP55"
+  },
+  "インスタの発信は、院長が全部やらなくていい。": {
+    "segment": "I07",
+    "hook": "high",
+    "created": "2026-12-27",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP19"
   }
 }

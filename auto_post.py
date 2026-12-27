@@ -84,7 +84,7 @@ ERROR_LOG = BASE / "error.log"
 LOCK_FILE = BASE / ".autopost.lock"
 POST_HOUR_START = 6
 POST_HOUR_END = 23
-NOTE_INTRO_HOUR = 99   # 一時停止中（2026-12-27 masaの文面OK待ち）。再開は12に戻す（note記事は毎朝9時台に公開される）
+NOTE_INTRO_HOUR = 12   # note紹介を出し始める時刻（note記事は毎朝9時台に公開される・2026-12-27 masa文面OK）
 MAX_RETRY = 3
 
 ACCOUNTS = {

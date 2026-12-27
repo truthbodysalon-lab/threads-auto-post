@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3312,
+ "fetched_posts": 3293,
  "own_posts": 65,
  "classification": {
-  "exact_body80": 3221,
+  "exact_body80": 3202,
   "OWN": 65,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 27.0,
- "winner_threshold": 40.5,
+ "account_median_views": 30.0,
+ "winner_threshold": 45.0,
  "winners": [
   {
    "id": "18125202077514991",
@@ -53,7 +53,7 @@
   },
   {
    "id": "18119930216600498",
-   "views": 451,
+   "views": 452,
    "date": "2026-11-30",
    "media": "IMAGE",
    "first_line": "本日34歳を無事に迎えることができました！",
@@ -180,7 +180,7 @@
   },
   {
    "id": "17959260303275680",
-   "views": 163,
+   "views": 164,
    "date": "2026-11-21",
    "media": "IMAGE",
    "first_line": "雪国長岡市を抜け出して",
@@ -256,7 +256,7 @@
   },
   {
    "id": "18120420665092007",
-   "views": 105,
+   "views": 106,
    "date": "2026-11-11",
    "media": "TEXT_POST",
    "first_line": "TKって何ですか？？🤔",
@@ -340,7 +340,7 @@
   },
   {
    "id": "18123627001800751",
-   "views": 62,
+   "views": 64,
    "date": "2026-12-25",
    "media": "TEXT_POST",
    "first_line": "長岡といえば花火か僕です",
@@ -363,6 +363,19 @@
    "text": "これはショックだった、、、"
   },
   {
+   "id": "18174726736486111",
+   "views": 50,
+   "date": "2026-12-25",
+   "media": "TEXT_POST",
+   "first_line": "タモリさんMステ卒業",
+   "labels": [
+    "開いた問い",
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "タモリさんMステ卒業\n次の司会誰やるのかな？？"
+  },
+  {
    "id": "18121304530938455",
    "views": 50,
    "date": "2026-10-02",
@@ -371,18 +384,6 @@
    "labels": [],
    "repeats_in_window": 1,
    "text": "久保選手と福原遥さんの結婚が\nびっくりしすぎて動揺してる。。。。。\n\nとりあえずおめでとう御座います。"
-  },
-  {
-   "id": "18243040363319841",
-   "views": 49,
-   "date": "2026-11-11",
-   "media": "TEXT_POST",
-   "first_line": "本日もお疲れ様でした！",
-   "labels": [
-    "地名・出来事"
-   ],
-   "repeats_in_window": 1,
-   "text": "本日もお疲れ様でした！\n当院は長岡市で唯一\n〜22:00まで営業してます！"
   }
  ]
 }

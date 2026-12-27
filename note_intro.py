@@ -26,7 +26,7 @@ API = "https://note.com/api/v2/creators/truth_nagaoka/contents?kind=note&page={}
 KIND = "note_intro"
 # アカウントごとの出し始める時刻（JST）。99＝止めている。始める・止めるはここだけ直して push する。
 # truth は 16、頭痛(zutsu) は 20 にすると始まる（頭痛はこの時刻以降の NOTE_SLOTS の枠で出す）
-NOTE_INTRO_HOUR = {"nagaoka": 12, "truth": 99, "zutsu": 99}
+NOTE_INTRO_HOUR = {"nagaoka": 12, "truth": 16, "zutsu": 20}
 # 頭痛の枠: 案内(LP)の枠・図解の枠・地域の枠ではない遅い枠。22:30で出せなければ23:15
 ZUTSU_NOTE_SLOTS = ("22:30", "23:15")
 ZUTSU_TITLE = re.compile("頭痛|頭が重|片頭痛|偏頭痛")

@@ -1,6 +1,6 @@
 {
   "acct": "truth",
-  "generated_at": "2026-12-26 10:43",
+  "generated_at": "2026-12-27 10:44",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -12,18 +12,18 @@
       30
     ]
   },
-  "registry_loaded": 787,
-  "log_entries": 9650,
+  "registry_loaded": 819,
+  "log_entries": 9681,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 156,
-        "median_views": 25.0,
-        "mean_views": 64.8,
-        "p90_views": 166.5
+        "n": 155,
+        "median_views": 27,
+        "mean_views": 64.5,
+        "p90_views": 204.4
       },
-      "immature_excluded_n": 56,
-      "unregistered_n": 155,
+      "immature_excluded_n": 58,
+      "unregistered_n": 154,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -62,7 +62,7 @@
           "p90_views": 240,
           "like_rate": 0.0,
           "reply_rate": 0.0042,
-          "index": 9.6,
+          "index": 8.889,
           "verdict": "判定保留"
         },
         "T3_sango__low": {
@@ -164,7 +164,7 @@
           "p90_views": 240,
           "like_rate": 0.0,
           "reply_rate": 0.0042,
-          "index": 9.6,
+          "index": 8.889,
           "verdict": "判定保留"
         },
         "T3_sango": {
@@ -456,13 +456,13 @@
     },
     "14d": {
       "baseline": {
-        "n": 228,
-        "median_views": 29.0,
-        "mean_views": 65.3,
-        "p90_views": 170.3
+        "n": 257,
+        "median_views": 30,
+        "mean_views": 66.8,
+        "p90_views": 181.6
       },
-      "immature_excluded_n": 56,
-      "unregistered_n": 227,
+      "immature_excluded_n": 58,
+      "unregistered_n": 256,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -501,7 +501,7 @@
           "p90_views": 240,
           "like_rate": 0.0,
           "reply_rate": 0.0042,
-          "index": 8.276,
+          "index": 8.0,
           "verdict": "判定保留"
         },
         "T3_sango__low": {
@@ -603,7 +603,7 @@
           "p90_views": 240,
           "like_rate": 0.0,
           "reply_rate": 0.0042,
-          "index": 8.276,
+          "index": 8.0,
           "verdict": "判定保留"
         },
         "T3_sango": {
@@ -895,13 +895,13 @@
     },
     "30d": {
       "baseline": {
-        "n": 228,
-        "median_views": 29.0,
-        "mean_views": 65.3,
-        "p90_views": 170.3
+        "n": 257,
+        "median_views": 30,
+        "mean_views": 66.8,
+        "p90_views": 181.6
       },
-      "immature_excluded_n": 56,
-      "unregistered_n": 227,
+      "immature_excluded_n": 58,
+      "unregistered_n": 256,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -940,7 +940,7 @@
           "p90_views": 240,
           "like_rate": 0.0,
           "reply_rate": 0.0042,
-          "index": 8.276,
+          "index": 8.0,
           "verdict": "判定保留"
         },
         "T3_sango__low": {
@@ -1042,7 +1042,7 @@
           "p90_views": 240,
           "like_rate": 0.0,
           "reply_rate": 0.0042,
-          "index": 8.276,
+          "index": 8.0,
           "verdict": "判定保留"
         },
         "T3_sango": {
@@ -1351,7 +1351,7 @@
       "p90_views": 240,
       "like_rate": 0.0,
       "reply_rate": 0.0042,
-      "index": 8.276,
+      "index": 8.0,
       "verdict": "判定保留"
     },
     "T3_sango": {
@@ -1872,19 +1872,19 @@
     "generated": "2026-09-23"
   },
   "evidence_7d": {
-    "n": 156,
-    "median_views": 25.0,
+    "n": 155,
+    "median_views": 27,
     "top": {
-      "first_line": "休日の朝に頭痛薬を飲むことが多い人へ。",
-      "views": 875,
-      "date": "2026-12-19",
-      "days_ago": 7
+      "first_line": "【冬の朝の頭の重さをためないための習慣5選】",
+      "views": 500,
+      "date": "2026-12-23",
+      "days_ago": 4
     }
   },
   "type_report": {
     "7d": {
-      "baseline_median": 25.0,
-      "n": 156,
+      "baseline_median": 27,
+      "n": 155,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1892,9 +1892,9 @@
           "index": 0.0
         },
         "ZUTSUYAKU": {
-          "n": 8,
-          "median_views": 166.0,
-          "index": 6.64
+          "n": 4,
+          "median_views": 158.5,
+          "index": 5.87
         },
         "WEATHER": {
           "n": 0,
@@ -1917,14 +1917,14 @@
           "index": 0.0
         },
         "NAGAOKA_LOCAL": {
-          "n": 54,
-          "median_views": 18.0,
-          "index": 0.72
+          "n": 53,
+          "median_views": 21,
+          "index": 0.78
         },
         "own_adapt": {
           "n": 9,
-          "median_views": 143,
-          "index": 5.72
+          "median_views": 144,
+          "index": 5.33
         },
         "OWNER_VOICE": {
           "n": 0,
@@ -1933,14 +1933,14 @@
         },
         "image": {
           "n": 6,
-          "median_views": 12.5,
-          "index": 0.5
+          "median_views": 14.0,
+          "index": 0.52
         }
       }
     },
     "14d": {
-      "baseline_median": 29.0,
-      "n": 228,
+      "baseline_median": 30,
+      "n": 257,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -1950,7 +1950,7 @@
         "ZUTSUYAKU": {
           "n": 12,
           "median_views": 131.0,
-          "index": 4.52
+          "index": 4.37
         },
         "WEATHER": {
           "n": 0,
@@ -1973,14 +1973,14 @@
           "index": 0.0
         },
         "NAGAOKA_LOCAL": {
-          "n": 78,
-          "median_views": 18.5,
-          "index": 0.64
+          "n": 85,
+          "median_views": 20,
+          "index": 0.67
         },
         "own_adapt": {
           "n": 12,
-          "median_views": 152.5,
-          "index": 5.26
+          "median_views": 153.0,
+          "index": 5.1
         },
         "OWNER_VOICE": {
           "n": 0,
@@ -1988,15 +1988,15 @@
           "index": 0.0
         },
         "image": {
-          "n": 8,
-          "median_views": 12.5,
-          "index": 0.43
+          "n": 9,
+          "median_views": 15,
+          "index": 0.5
         }
       }
     },
     "30d": {
-      "baseline_median": 29.0,
-      "n": 228,
+      "baseline_median": 30,
+      "n": 257,
       "types": {
         "MAE_MAZU": {
           "n": 0,
@@ -2006,7 +2006,7 @@
         "ZUTSUYAKU": {
           "n": 12,
           "median_views": 131.0,
-          "index": 4.52
+          "index": 4.37
         },
         "WEATHER": {
           "n": 0,
@@ -2029,14 +2029,14 @@
           "index": 0.0
         },
         "NAGAOKA_LOCAL": {
-          "n": 78,
-          "median_views": 18.5,
-          "index": 0.64
+          "n": 85,
+          "median_views": 20,
+          "index": 0.67
         },
         "own_adapt": {
           "n": 12,
-          "median_views": 152.5,
-          "index": 5.26
+          "median_views": 153.0,
+          "index": 5.1
         },
         "OWNER_VOICE": {
           "n": 0,
@@ -2044,9 +2044,9 @@
           "index": 0.0
         },
         "image": {
-          "n": 8,
-          "median_views": 12.5,
-          "index": 0.43
+          "n": 9,
+          "median_views": 15,
+          "index": 0.5
         }
       }
     }

@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "pattern_weights": {
     "keisei_target": 7,
     "keisei_risk": 5,
-    "keisei_kyokan": 1,
+    "keisei_kyokan": 3,
     "keisei_casual": 4,
-    "quote_empathy": 3,
+    "quote_empathy": 5,
     "insight": 13,
     "education": 3,
     "story": 1,
@@ -16,13 +16,13 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "insight": 1.16,
-    "story": -2.42,
+    "insight": 0.84,
+    "quote_empathy": -0.11,
+    "story": -2.46,
     "keisei_target": 0.0,
     "education": 0.0,
     "ranking": 0.0,
-    "keisei_kyokan": -1.12,
-    "quote_empathy": -1.47
+    "keisei_kyokan": 0.0
   },
   "follower_scores": {
     "insight": 3.0,

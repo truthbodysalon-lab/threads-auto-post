@@ -1,19 +1,19 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-27 09:53",
+  "updated_at": "2026-12-27 10:02",
   "total_posts": 200,
   "total_likes": 2,
-  "total_views": 13362,
+  "total_views": 13367,
   "total_replies": 303,
   "avg_likes": 0.01,
-  "avg_views": 66.81,
+  "avg_views": 66.83,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
     {
       "text": "【大掃除のあとに頭を重くしないための習慣5選】\n・窓拭きは左右の手を交代する\n・高い所は踏み台で近づく\n・30分ごとに肩を落とす\n・合間に水を一口飲む\n・夜は湯",
       "likes": 1,
-      "views": 112,
+      "views": 114,
       "replies": 0,
       "date": "2026-12-26"
     },
@@ -41,14 +41,14 @@
     {
       "text": "見附市で目の疲れに悩んでいるデスクワークの方必見\n目の疲れは、首と肩にも出やすいです。",
       "likes": 0,
-      "views": 2,
+      "views": 3,
       "replies": 2,
       "date": "2026-12-27"
     },
     {
       "text": "長岡市で月末の事務仕事が重なると\n目の奥から重くなる人いませんか？",
       "likes": 0,
-      "views": 17,
+      "views": 19,
       "replies": 2,
       "date": "2026-12-26"
     },
@@ -204,12 +204,12 @@
     "〜50字": {
       "count": 98,
       "avg_likes": 0.0,
-      "avg_views": 40.86
+      "avg_views": 40.89
     },
     "100〜150字": {
       "count": 10,
       "avg_likes": 0.1,
-      "avg_views": 100.2
+      "avg_views": 100.4
     },
     "150字以上": {
       "count": 2,

@@ -5461,7 +5461,7 @@
   "数字が苦手で、リピートを見ていない院長へ。": {
     "segment": "R11",
     "hook": "low",
-    "created": "2026-12-16",
+    "created": "2026-12-28",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6781,7 +6781,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 8,
-    "created": "2026-12-26"
+    "created": "2026-12-28"
   },
   "フォロワーを増やすだけが、集客じゃない。": {
     "segment": "HAKASE",
@@ -6950,7 +6950,7 @@
   "ストーリーズは、1枚で全部言わない。": {
     "segment": "I09",
     "hook": "high",
-    "created": "2026-12-09",
+    "created": "2026-12-28",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -9183,7 +9183,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 1,
-    "created": "2026-12-21"
+    "created": "2026-12-28"
   },
   "【3ステップ】怖いうちは、見られない場所で練習。": {
     "segment": "INSTA_EASY",
@@ -11459,7 +11459,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 4,
-    "created": "2026-12-26"
+    "created": "2026-12-28"
   },
   "頭痛薬を飲む前に、まず肩の力を抜いて、息を長く吐いてみて。": {
     "segment": "own_adapt",
@@ -15916,7 +15916,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "story-B",
-    "created": "2026-12-20",
+    "created": "2026-12-28",
     "acct": "masa"
   },
   "マフラーを巻く前に、まず首の後ろの冷たさを確かめてみて。": {

@@ -542,7 +542,7 @@
   "頭痛で仕事に集中できない人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-12-12",
+    "created": "2026-12-28",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "Z08_nagaoka"
@@ -863,7 +863,7 @@
   "週に何度も頭痛薬を飲む人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-12-04",
+    "created": "2026-12-28",
     "acct": "truth",
     "variant": 0
   },
@@ -2369,7 +2369,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 17,
-    "created": "2026-12-19",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "座り仕事で首が詰まる感じがする人へ。": {
@@ -3980,7 +3980,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 26,
-    "created": "2026-12-05",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "【目の奥がズーンと重い人の習慣6選】": {
@@ -5230,7 +5230,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 1,
-    "created": "2026-12-21",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "【デスクワークの人が1時間ごとにやること6選】": {
@@ -6640,7 +6640,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 14,
-    "created": "2026-12-04"
+    "created": "2026-12-28"
   },
   "声なしのリールで、悩みは伝わります。": {
     "segment": "INSTA_EASY",
@@ -7881,7 +7881,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 30,
-    "created": "2026-12-04",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "ぶっちゃけ、ストーリーズは文面さえあれば迷いません。": {
@@ -9707,7 +9707,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 40,
-    "created": "2026-12-15",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "スマホを置く前に、まず首をゆっくり左右に倒してみて。": {
@@ -9735,7 +9735,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 30,
-    "created": "2026-12-15",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "雨が続く週に、肩が抜けない人いますか？": {
@@ -11452,7 +11452,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 5,
-    "created": "2026-12-24"
+    "created": "2026-12-28"
   },
   "来月の集客を考える前に、今月の状態を知ってください。": {
     "segment": "PRESENT_CTA",
@@ -14484,7 +14484,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 48,
-    "created": "2026-12-05",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "年末が近づくと、肩の重さが増える人いますか？": {
@@ -14850,7 +14850,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 54,
-    "created": "2026-12-06",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "頭痛薬の前に、まず朝ごはんを食べたかを思い出してみて。": {
@@ -15445,7 +15445,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 38,
-    "created": "2026-12-09",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "寝室の電気を消す前に、まず枕の高さに首が楽か確かめてみて。": {
@@ -15902,7 +15902,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 37,
-    "created": "2026-12-12",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "朝の味噌汁を作る前に、まずわかめを一つまみ用意してみて。": {
@@ -17275,7 +17275,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-me-a-sanjo",
-    "created": "2026-12-25",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "長岡市で孫を抱っこした次の日に": {
@@ -17338,7 +17338,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-zutsu-b-ojiya",
-    "created": "2026-12-25",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる50代の女性必見": {
@@ -17611,7 +17611,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N131",
-    "created": "2026-12-26",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "長岡市で体の姿勢をみている院長ですが": {
@@ -17877,7 +17877,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kaminari",
     "variant": "S69b",
-    "created": "2026-12-27",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "三条市で目の疲れに悩んでいる50代の女性へ": {
@@ -17905,7 +17905,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N174",
-    "created": "2026-12-27",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "長岡市の大きなお店を歩き回ると": {
@@ -18161,6 +18161,55 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "choseibashi",
     "variant": "S34a",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "長岡市の映画館で前のほうの席に座り": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N186",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "長岡市で重い箱を運ぶ仕事をして": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N157",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "長岡市で法事やお座敷の席のあと": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N209",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "見附市で目の疲れに悩んでいるママさんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-me-b-mitsuke",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "体がつらくても仕事を休めない方へ。": {
+    "segment": "OWNER_VOICE",
+    "hook": "自分の経験",
+    "variant": "OV-G05",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "長岡駅は、大手口と東口": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "nagaokaeki",
+    "variant": "S36a",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "長岡で育った人、子どもの頃": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "omoide",
+    "variant": "S72a",
     "created": "2026-12-28",
     "acct": "nagaoka"
   }

@@ -1,13 +1,13 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-28 10:16",
+  "updated_at": "2026-12-28 10:44",
   "total_posts": 200,
   "total_likes": 12,
-  "total_views": 5799,
-  "total_replies": 339,
+  "total_views": 5786,
+  "total_replies": 337,
   "avg_likes": 0.06,
-  "avg_views": 29.0,
-  "recent_7days_count": 70,
+  "avg_views": 28.93,
+  "recent_7days_count": 71,
   "recent_7days_avg_likes": 0.0,
   "top10_by_likes": [
     {
@@ -60,6 +60,13 @@
       "date": "2026-12-09"
     },
     {
+      "text": "お店の集客で、まず何を直すか迷っている方へ。\n3問の診断で、優先順位をお伝えします。\n公式LINEで『診断』と送ってください。",
+      "likes": 0,
+      "views": 0,
+      "replies": 2,
+      "date": "2026-12-28"
+    },
+    {
       "text": "来月の集客を考える前に、今月の状態を知ってください。\n3つの質問で、今のお店の課題が見えます。\n公式LINEで『診断』と送ると無料で受けられます。",
       "likes": 0,
       "views": 3,
@@ -71,13 +78,6 @@
       "likes": 0,
       "views": 1,
       "replies": 2,
-      "date": "2026-12-27"
-    },
-    {
-      "text": "インスタの作業は、減らして任せます。\nインスタ運用で、一人で全部やっている院長へ。\n\n分ける→撮る・書く・出す\n任せる→「書く」はAI\n頼む→「撮る」はスタッフ",
-      "likes": 0,
-      "views": 6,
-      "replies": 1,
       "date": "2026-12-27"
     }
   ],
@@ -197,9 +197,9 @@
   ],
   "performance_by_length": {
     "50〜100字": {
-      "count": 82,
+      "count": 83,
       "avg_likes": 0.01,
-      "avg_views": 17.37
+      "avg_views": 17.16
     },
     "100〜150字": {
       "count": 33,
@@ -207,9 +207,9 @@
       "avg_views": 8.58
     },
     "〜50字": {
-      "count": 75,
+      "count": 74,
       "avg_likes": 0.15,
-      "avg_views": 53.79
+      "avg_views": 54.34
     },
     "150字以上": {
       "count": 10,

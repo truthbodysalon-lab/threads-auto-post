@@ -1,6 +1,6 @@
 {
   "acct": "masa_repeat",
-  "generated_at": "2026-12-27 10:44",
+  "generated_at": "2026-12-28 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -13,17 +13,17 @@
     ]
   },
   "registry_loaded": 58,
-  "log_entries": 8981,
+  "log_entries": 8991,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 49,
-        "median_views": 8,
-        "mean_views": 8.4,
-        "p90_views": 15.2
+        "n": 51,
+        "median_views": 7,
+        "mean_views": 7.8,
+        "p90_views": 14.0
       },
-      "immature_excluded_n": 18,
-      "unregistered_n": 49,
+      "immature_excluded_n": 19,
+      "unregistered_n": 51,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -735,13 +735,13 @@
     },
     "14d": {
       "baseline": {
-        "n": 116,
-        "median_views": 10.0,
-        "mean_views": 11.3,
-        "p90_views": 23.0
+        "n": 115,
+        "median_views": 10,
+        "mean_views": 11.1,
+        "p90_views": 23.2
       },
-      "immature_excluded_n": 18,
-      "unregistered_n": 116,
+      "immature_excluded_n": 19,
+      "unregistered_n": 115,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -1453,13 +1453,13 @@
     },
     "30d": {
       "baseline": {
-        "n": 212,
-        "median_views": 10.0,
-        "mean_views": 132.0,
-        "p90_views": 44.5
+        "n": 221,
+        "median_views": 10,
+        "mean_views": 127.1,
+        "p90_views": 40.0
       },
-      "immature_excluded_n": 18,
-      "unregistered_n": 212,
+      "immature_excluded_n": 19,
+      "unregistered_n": 221,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -2636,13 +2636,13 @@
   },
   "past_baseline": null,
   "evidence_7d": {
-    "n": 49,
-    "median_views": 8,
+    "n": 51,
+    "median_views": 7,
     "top": {
-      "first_line": "インスタで先に整える場所は、たった3つだけです。",
-      "views": 25,
-      "date": "2026-12-20",
-      "days_ago": 7
+      "first_line": "プロフィール設計を毎日やるより、",
+      "views": 28,
+      "date": "2026-12-25",
+      "days_ago": 3
     }
   }
 }

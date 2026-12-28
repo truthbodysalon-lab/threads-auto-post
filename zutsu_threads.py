@@ -1115,6 +1115,8 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         print(f"[枠 {slot} / 型 {post['type'] or typ} / テーマ {theme} / 形式 {fmt} / 案内 {post['has_cta']} / 締め {cta_id or 'なし'}]")
         if media:
             print(f"[スライド] {json.dumps(media['deck'], ensure_ascii=False)} -> {[str(f) for f in media['files']]}")
+            if os.environ.get("GITHUB_ACTIONS"):   # クラウドの字体での見え方を確かめる用（投稿はしない）
+                print("[スライドの画像] " + " ".join(threads_media.host("zutsu", media["files"], log)))
         if post.get("figure"):
             print(f"[図] {json.dumps(post['figure'], ensure_ascii=False)} -> {fig_path}")
         print(post["text"])

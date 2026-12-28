@@ -7526,7 +7526,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 2,
-    "created": "2026-12-27"
+    "created": "2026-12-28"
   },
   "投稿ネタは、考えるものではなく拾うものです。": {
     "segment": "PRESENT_CTA",
@@ -8649,7 +8649,7 @@
   "ストーリーズは、作り込むほど、見られなくなります。": {
     "segment": "I09",
     "hook": "high",
-    "created": "2026-12-09",
+    "created": "2026-12-28",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -11365,7 +11365,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 8,
-    "created": "2026-12-27"
+    "created": "2026-12-28"
   },
   "頭痛薬の量が増えている人へ。": {
     "segment": "T2",

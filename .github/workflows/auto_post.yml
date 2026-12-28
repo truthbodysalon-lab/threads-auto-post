@@ -64,7 +64,11 @@ jobs:
 
       - name: Install dependencies
         if: steps.keeper.outputs.skip != '1'
-        run: pip install PyNaCl --quiet
+        run: |
+          pip install PyNaCl --quiet
+          # 写真・解説スライド用（2026-12-29）。入らなくても文字だけの投稿は続ける
+          pip install pillow --quiet || echo "::warning::Pillow導入失敗（画像なしで投稿する）"
+          { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; } || echo "::warning::フォント導入失敗（画像なしで投稿する）"
 
       - name: Create .env from secrets
         if: steps.keeper.outputs.skip != '1'
@@ -97,6 +101,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           # 2026-10-18: dispatcher.py が呼ぶ ops_deadman.py(Mac死活監視)の通知先。公開ログには値は出ない(Secretsはマスクされる)
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          # 写真・解説スライド（threads_media.py）。THREADS_MEDIA を 0 にすると全部文字だけに戻る。キーはGemini無料枠・スライドの要約だけに使う
+          THREADS_MEDIA: '1'
+          THREADS_SLIDE_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

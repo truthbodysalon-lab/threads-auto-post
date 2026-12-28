@@ -41,8 +41,17 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install fonts and Pillow (解説スライド用・朝昼夜の3回だけ使う)
+        run: |
+          case "$(date +%H)" in
+            07|08|09|10|12|13|14|15|18|19|20|21)
+              pip install -q pillow || echo "::warning::Pillow導入失敗（文字だけで投稿する）"
+              { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; } || echo "::warning::フォント導入失敗（文字だけで投稿する）" ;;
+          esac
+
       - name: Run diet_threads
         env:
+          THREADS_MEDIA: '1'
           THREADS_ACCESS_TOKEN_DIET: ${{ secrets.THREADS_ACCESS_TOKEN_DIET }}
           THREADS_USER_ID_DIET: ${{ secrets.THREADS_USER_ID_DIET }}
           # 2026-11-26 masa指示「課金はなし」: Anthropic API（従量課金）をやめ、Gemini の無料枠で生成する

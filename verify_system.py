@@ -1066,7 +1066,7 @@ def check_execution_gaps():
                 for line in pfile.read_text(encoding="utf-8").splitlines()[-200:]:
                     try:
                         e = json.loads(line)
-                        if e.get("kind") == "image" and e.get("date", "") >= cutoff2:
+                        if (e.get("kind") == "image" or e.get("media")) and e.get("date", "") >= cutoff2:
                             recent_img = True
                     except Exception:
                         pass
@@ -1078,6 +1078,23 @@ def check_execution_gaps():
             add("exec:imagepost", "C.実行ギャップ", "PASS", "画像在庫なし（投稿待ちなし）")
     except Exception as e:
         add("exec:imagepost", "C.実行ギャップ", "WARN", f"確認不可: {e}")
+
+    # C14b: 写真・解説スライドつき投稿（threads_media.py・2026-12-29）。文字だけに戻り続けていないか
+    try:
+        since = (date.today() - timedelta(days=1)).isoformat()
+        if date.today() >= date(2027, 1, 1):
+            n = {}
+            for acct in ("truth", "nagaoka", "masa", "zutsu", "diet"):
+                pfile = BASE / f"log_{acct}_posted.jsonl"
+                rows = [json.loads(x) for x in pfile.read_text(encoding="utf-8").splitlines()[-80:] if x.strip()] if pfile.exists() else []
+                rows = [e for e in rows if str(e.get("date") or e.get("ts") or "")[:10] >= since]
+                if rows:
+                    n[acct] = sum(1 for e in rows if e.get("media"))
+            zero = [a for a, c in n.items() if not c]
+            add("exec:threads_media", "C.実行ギャップ", "WARN" if zero else "PASS",
+                f"写真・スライドつき投稿 昨日から{n}" + (f" ／0本: {zero}（auto_post・diet・zutsu のログで理由を確認）" if zero else ""))
+    except Exception as e:
+        add("exec:threads_media", "C.実行ギャップ", "WARN", f"確認不可: {e}")
 
     # C15: セグメントテスト（小川さんセッション2026-09-22・masa=S1-S5→2026-10-04からInstagram悩みI01-I16。
     #      2026-09-23にtruth/nagaoka=T1-T6へ拡張）が実際に回っているか、acctごとに判定。

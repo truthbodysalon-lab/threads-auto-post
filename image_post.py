@@ -40,7 +40,9 @@ STATE = BASE / "image_post_state.json"     # 日次カウント・使用ログ�
 RAW = "https://raw.githubusercontent.com/truthbodysalon-lab/threads-auto-post/main/images"
 DAILY_IMG_CAP = {"truth": 1, "nagaoka": 1}   # アカウント別の1日上限（2026-11-14 1日10本化で2→1枚。2026-11-11 1日20本化で4→2枚。画像も合計20本の内数・内訳は daily_budget.py）
 TIMEOUT = 30
-RECYCLE_DAYS = 7            # 使用済み画像の再利用しきい値（日）。適格0なら最終手段でLRU再利用
+RECYCLE_DAYS = 14           # 使用済み画像の再利用しきい値（日）。2026-12-29 7→14・足りない日は出さない
+                            # （毎日の写真・解説スライドはクラウド側 threads_media.py が出すので、ここで無理に使い回さない）
+RESTING = ("天気",)          # 使い回さない種類。同じ文がくり返し出る・その日の長岡の天気と合わないため休み（2026-12-29）
                             # するため実質の間隔は 画像枚数÷日次上限（例: 8枚÷2本=4日）に収束する
                             # （2026-08-27 masa指示「定期的に何度も使える様に」＝常設ローテーション化）
 NOTIFY_SCRIPT = Path("/Users/mt112/.claude/scripts/notify.sh")
@@ -183,7 +185,7 @@ def recycle_candidates(st, acct: str, min_days: float = RECYCLE_DAYS) -> list[tu
     for p in sorted(used_dir.iterdir()):
         if p.name.startswith(".") or p.name.startswith("SKIP_"):
             continue
-        if p.suffix.lower() not in IMG_EXTS:
+        if p.suffix.lower() not in IMG_EXTS or category_of(p.name) in RESTING:
             continue
         entry = _last_used(st, acct, p.name)
         if entry and entry.get("used_at"):
@@ -276,8 +278,9 @@ def pick_caption(acct: str, cat: str, name: str = "") -> str:
     return cap
 
 
-def _last_image_category(st, acct: str) -> str | None:
-    """直近に投稿した画像のカテゴリ（使用記録の中で最も新しいもの）。無ければ None。"""
+def _last_image_category(st, acct: str, within_days: int | None = None) -> str | None:
+    """直近に投稿した画像のカテゴリ（使用記録の中で最も新しいもの）。無ければ None。
+    within_days を渡すと、その日数より前の投稿は「無い」とみなす（1=昨日・今日だけ）。"""
     best = None
     for name, e in st.get("used_log", {}).get(acct, {}).items():
         try:
@@ -286,6 +289,8 @@ def _last_image_category(st, acct: str) -> str | None:
             continue
         if best is None or t > best[0]:
             best = (t, category_of(name))
+    if best and within_days is not None and (date.today() - best[0].date()).days > within_days:
+        return None
     return best[1] if best else None
 
 
@@ -295,8 +300,8 @@ def choose_source(st, acct: str, imgs: list) -> tuple[Path, bool, str | None] | 
     基本は「新しい画像が先・無ければ使用済みを古い順」。
     ただし「不安」カードは2日続けない（2026-12-05）: 12枚を一度に置くと12日間Q&Aカードだけになり、
     天気・院内の写真が止まるため。直前が不安なら、不安以外の新規→不安以外の使用済みの順で探し、
-    どちらも無い時だけ不安を出す。"""
-    prev_anxiety = _last_image_category(st, acct) == "不安"
+    どちらも無ければその日は休む（2026-12-29〜。画像の投稿は threads_media.py が毎日出している）。"""
+    prev_anxiety = _last_image_category(st, acct, within_days=1) == "不安"
     if imgs:
         first = imgs[0]
         if not (prev_anxiety and category_of(first.name) == "不安"):
@@ -305,17 +310,12 @@ def choose_source(st, acct: str, imgs: list) -> tuple[Path, bool, str | None] | 
             if category_of(p.name) != "不安":
                 return p, False, None
     candidates = recycle_candidates(st, acct)
-    if not candidates:
-        # クールダウン適格が無くても止めない: 前日以前に使った中で最も古いものを再利用
-        candidates = recycle_candidates(st, acct, min_days=1)
     if prev_anxiety:
         others = [c for c in candidates if category_of(c[1].name) != "不安"]
         if not others:
-            others = [c for c in recycle_candidates(st, acct, min_days=1)
-                      if category_of(c[1].name) != "不安"]
-        if others:
-            _used_at, src, last_cat = others[0]
-            return src, True, last_cat
+            return None
+        _used_at, src, last_cat = others[0]
+        return src, True, last_cat
     if imgs:
         return imgs[0], False, None
     if not candidates:
@@ -453,6 +453,9 @@ def main():
 
         # 新規が先・無ければ使用済みを古い順（不安カードは2日続けない。choose_source 参照）
         chosen = choose_source(st, acct, imgs)
+        if chosen is None and (imgs or recycle_candidates(st, acct, min_days=0)):
+            log(f"{acct}: 今日は画像を休む（不安カードを続けない・使った画像は{RECYCLE_DAYS}日休ませる）")
+            continue
         if chosen is None:
             log(f"{acct}: 使える画像が1枚も無い（新規在庫0・使用済みも空/本日使用のみ）")
             exhausted.append(acct)

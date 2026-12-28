@@ -84,13 +84,14 @@ with tempfile.TemporaryDirectory() as td:
         used.mkdir(parents=True)
         for n in ("不安_t01.png", "不安_t02.png"):
             (new / n).write_bytes(b"x")
-        for n in ("天気_雨_t01.png", "不安_t03.png"):
+        for n in ("天気_雨_t01.png", "外観_o.jpg", "不安_t03.png"):
             (used / n).write_bytes(b"x")
         now = datetime.now()
 
         def st_with(last_name):
             return {"used_log": {"truth": {
-                "天気_雨_t01.png": {"used_at": (now - timedelta(days=9)).isoformat(), "category": "天気"},
+                "天気_雨_t01.png": {"used_at": (now - timedelta(days=90)).isoformat(), "category": "天気"},
+                "外観_o.jpg": {"used_at": (now - timedelta(days=20)).isoformat(), "category": "外観"},
                 "不安_t03.png": {"used_at": (now - timedelta(days=8)).isoformat(), "category": "不安"},
                 last_name: {"used_at": (now - timedelta(days=1)).isoformat(),
                             "category": ip.category_of(last_name)},
@@ -100,26 +101,32 @@ with tempfile.TemporaryDirectory() as td:
         # 直前が不安以外 → 新しい不安カードを出す
         src, recycled, _ = ip.choose_source(st_with("外観_a.jpg"), "truth", imgs)
         check(src.name == "不安_t01.png" and not recycled, f"直前が写真の日: {src.name}")
-        # 直前が不安 → 使用済みの不安以外を出す
+        # 直前が不安 → 使用済みの不安以外を出す（天気は休み。2026-12-29）
         src, recycled, _ = ip.choose_source(st_with("不安_t09.png"), "truth", imgs)
-        check(src.name == "天気_雨_t01.png" and recycled, f"直前が不安の日: {src.name}")
+        check(src.name == "外観_o.jpg" and recycled, f"直前が不安の日: {src.name}")
         # 直前が不安・新規に写真あり → その写真を出す
         (new / "内装_new.jpg").write_bytes(b"x")
         src, recycled, _ = ip.choose_source(st_with("不安_t09.png"), "truth", sorted(new.iterdir()))
         check(src.name == "内装_new.jpg" and not recycled, f"新しい写真を優先: {src.name}")
         (new / "内装_new.jpg").unlink()
-        # 不安しか残っていなければ止めずに不安を出す
-        (used / "天気_雨_t01.png").unlink()
-        src, recycled, _ = ip.choose_source(st_with("不安_t09.png"), "truth", imgs)
-        check(src.name == "不安_t01.png", f"不安しか無い日: {src.name}")
+        # 不安しか残っていなければその日は休み、次の日に不安を出す（2026-12-29）
+        (used / "外観_o.jpg").unlink()
+        st = st_with("不安_t09.png")
+        check(ip.choose_source(st, "truth", imgs) is None, "不安を2日続けて出している")
+        st["used_log"]["truth"]["不安_t09.png"]["used_at"] = (now - timedelta(days=2)).isoformat()
+        src, recycled, _ = ip.choose_source(st, "truth", imgs)
+        check(src.name == "不安_t01.png", f"不安しか無い日の翌日: {src.name}")
         # 新規が空・使用済みだけ（直前が不安）→ 不安以外があればそれ
         for p in new.iterdir():
             p.unlink()
         (used / "外観_b.jpg").write_bytes(b"x")
         st = st_with("不安_t09.png")
-        st["used_log"]["truth"]["外観_b.jpg"] = {"used_at": (now - timedelta(days=3)).isoformat(), "category": "外観"}
+        st["used_log"]["truth"]["外観_b.jpg"] = {"used_at": (now - timedelta(days=15)).isoformat(), "category": "外観"}
         src, recycled, _ = ip.choose_source(st, "truth", [])
         check(src.name == "外観_b.jpg" and recycled, f"使用済みだけの日: {src.name}")
+        # 14日たっていない画像は使い回さない
+        st["used_log"]["truth"]["外観_b.jpg"]["used_at"] = (now - timedelta(days=10)).isoformat()
+        check(ip.choose_source(st, "truth", []) is None, "14日たたずに使い回している")
         # 何も無ければ None
         for p in used.iterdir():
             p.unlink()

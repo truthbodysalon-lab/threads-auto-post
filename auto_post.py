@@ -76,6 +76,11 @@ def inspect_before_post(text: str, acct: str):
             pass
     return ok, reasons
 
+def _inspect_slide(text: str, acct: str) -> list[str]:
+    """スライドの文字の検品。1行目の長さなど投稿文だけの決まりを除き、投稿文と同じ基準で見る"""
+    ok, reasons = inspect_before_post(text, acct)
+    return [] if ok else [r for r in reasons if "1行目" not in r and "抽象度" not in r]
+
 # get_next_post / get_posted_texts で使う正規化（duplicate_guard と同じロジック）
 _normalize_post_key = dg_normalize
 
@@ -353,8 +358,12 @@ def _legacy_posted_indices(acct: str, today: str) -> set:
             out.add(e["index"])
     return out
 
-def mark_posted(acct: str, today: str, index: int, post_id: str, text: str = "", is_line: bool = False, is_shindan: bool = False, orig_text: str = ""):
+def mark_posted(acct: str, today: str, index: int, post_id: str, text: str = "", is_line: bool = False, is_shindan: bool = False, orig_text: str = "",
+                media: dict | None = None):
     entry = {"date": today, "index": index, "post_id": post_id, "text": text}
+    if media:
+        import threads_media
+        entry.update(threads_media.ledger_fields(media))   # 写真・スライドの記録（2026-12-29）
     # 2026-10-20: 台帳の text は最初の段落(clean_text)だけで全文が残らないため、ヒーロー照合用に
     # 「キューから選んだ原文全体」のキー(hk)を併記する（_hero_key。ヒーローの投稿済み判定・優先順位で使う）。
     if orig_text:
@@ -1699,11 +1708,12 @@ def _recent_api_firstlines(acct: str, hours: int = 12) -> set:
         return set()
 
 
-def post_to_threads(acct: str, text: str, skip_dup: bool = False) -> str:
+def post_to_threads(acct: str, text: str, skip_dup: bool = False, media: dict | None = None) -> str:
     """Threads に投稿して post ID を返す。
     重複チェックをここで行う — run_account の実装に関わらず必ず通る。
     重複の場合は DuplicatePost 例外を投げる（呼び出し側でログしてスキップ）。
     skip_dup=True（LINEリストイン等の意図的な定期投稿）は重複ガードを免除する。
+    media（threads_media.plan の結果）があれば写真・スライド付きで出す。画像の準備に失敗したら文字だけで出す。
     """
     norm = dg_normalize(text)
     if not skip_dup:
@@ -1721,14 +1731,28 @@ def post_to_threads(acct: str, text: str, skip_dup: bool = False) -> str:
 
     token = os.environ[ACCOUNTS[acct]["token_key"]]
     user_id = os.environ[ACCOUNTS[acct]["uid_key"]]
-    data = urllib.parse.urlencode({"media_type": "TEXT", "text": text, "access_token": token}).encode()
-    container_id = api_request(f"{BASE_URL}/{user_id}/threads", data)["id"]
-    time.sleep(2)
+    container_id = None
+    if media:
+        import threads_media
+        container_id = threads_media.prepare(
+            acct, user_id, token, text, media,
+            lambda u, d: api_request(u, urllib.parse.urlencode(d).encode() if d else None),
+            lambda m: log_info(acct, m), is_fatal=_is_auth_error)
+    if not container_id:
+        data = urllib.parse.urlencode({"media_type": "TEXT", "text": text, "access_token": token}).encode()
+        container_id = api_request(f"{BASE_URL}/{user_id}/threads", data)["id"]
+        time.sleep(2)
     data2 = urllib.parse.urlencode({"creation_id": container_id, "access_token": token}).encode()
     post_id = api_request(f"{BASE_URL}/{user_id}/threads_publish", data2)["id"]
     if not skip_dup:
         dg_mark_posted(norm, acct, post_id)   # 成功後に確定記録
     return post_id
+
+
+def _is_auth_error(e: Exception) -> bool:
+    """トークン切れ・本人確認待ち（code=190）は画像のせいではないので、従来の処理へそのまま渡す"""
+    body = getattr(e, "threads_body", "") or ""
+    return isinstance(e, urllib.error.HTTPError) and '"code":190' in body.replace(" ", "")
 
 
 class _DuplicatePost(Exception):
@@ -1903,10 +1927,18 @@ def run_account(acct: str):
             except Exception as ce:
                 log_error(f"{name} URL投稿失敗{suffix}: {ce}")
 
+    # 写真・解説スライド（2026-12-29 masa指示）。案内の投稿（LINE・診断・予約・アクセス等）には付けない
+    media = None
+    if not (is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine or is_present or cta_block):
+        import threads_media
+        media = threads_media.plan(acct, clean_text, comment_parts, datetime.now(_JST),
+                                   lambda t: _inspect_slide(t, acct), lambda m: log_info(acct, f"{name} {m}"))
+    media_kw = {"media": media} if media else {}
+
     try:
         # post_to_threads 内部で重複チェック・pending・posted を一括処理
-        post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine))
-        mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text)
+        post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine), **media_kw)
+        mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text, **media_kw)
         if is_line:
             _mark_line_done(acct, today)
         log_info(acct, f"{name} ✓ 完了 (ID: {post_id})")
@@ -1952,8 +1984,8 @@ def run_account(acct: str):
             log_info(acct, f"{name} トークン期限切れ → 自動リフレッシュ...")
             if refresh_token(acct):
                 try:
-                    post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine))
-                    mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text)
+                    post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine), **media_kw)
+                    mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text, **media_kw)
                     if is_line:
                         _mark_line_done(acct, today)
                     log_info(acct, f"{name} ✓ 完了（リフレッシュ後） (ID: {post_id})")

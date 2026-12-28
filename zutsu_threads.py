@@ -1093,6 +1093,14 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
             cta_id = oid
 
     fig_path = None
+    media = None   # 解説スライド（2026-12-29 masa指示）。作れない・出せない時は従来の図解カード1枚に戻る
+    import threads_media
+    if fmt == "image":
+        from zutsu_figure import figure_text as _ft
+        media = threads_media.slot_media(
+            "zutsu", strip_ctas(post["text"]).replace(safety or SAFETY_LINE, "").strip(), now,
+            lambda t: [e for e in inspect_text(t, False) if "短すぎ" not in e and "長すぎ" not in e], log,
+            extra=_ft(post.get("figure")), use_photo=slot == "14:30")
     if fmt == "image" and post.get("figure"):
         try:
             from zutsu_figure import render
@@ -1105,6 +1113,8 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
     if dry_run:
         print("----- DRY_RUN 生成結果 -----")
         print(f"[枠 {slot} / 型 {post['type'] or typ} / テーマ {theme} / 形式 {fmt} / 案内 {post['has_cta']} / 締め {cta_id or 'なし'}]")
+        if media:
+            print(f"[スライド] {json.dumps(media['deck'], ensure_ascii=False)} -> {[str(f) for f in media['files']]}")
         if post.get("figure"):
             print(f"[図] {json.dumps(post['figure'], ensure_ascii=False)} -> {fig_path}")
         print(post["text"])
@@ -1114,7 +1124,12 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         return 0
 
     try:
-        if fig_path and push_figure(fig_path):
+        cid = threads_media.prepare("zutsu", uid, token, post["text"], media, lambda u, d: _http(u, d, "POST" if d else "GET"), log,
+                                    is_fatal=lambda e: is_pause_error(str(e))) if media else None
+        if cid:
+            pid = _http(f"{BASE_URL}/{uid or 'me'}/threads_publish", {"creation_id": cid, "access_token": token}, "POST")["id"]
+            fig_path = None
+        elif fig_path and push_figure(fig_path):
             try:
                 pid = image_publisher(token, uid, post["text"], f"{RAW_IMG}/{fig_path.name}")
             except Exception as e:
@@ -1159,9 +1174,10 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         "text": post["text"], "fmt": fmt, "cta_id": cta_id,
         **({"replies": post.get("replies"), "reply_ids": reply_ids} if post.get("replies") else {}),
         **({"image": fig_path.name, "figure": post.get("figure")} if fig_path else {}),
+        **threads_media.ledger_fields(media, now),
     }, log_path)
     log(f"投稿完了 id={pid} 型={post['type'] or typ} 案内={post['has_cta']}")
-    if image_slot and not fig_path:
+    if image_slot and not fig_path and not (media or {}).get("used"):
         why_text = image_miss or "図を作れなかった"
         log(f"図解の枠が文字だけになりました: {why_text}")
         if os.environ.get("GITHUB_ACTIONS"):

@@ -24,3 +24,5 @@ inspection_log.jsonl
 watchdog_state.json
 uplink_history300.json
 selfwatch_state.json
+reel_preview/
+reel_new.json

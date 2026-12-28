@@ -2,8 +2,8 @@
 """解説画像の在庫（reel_decks.json）を見る・足す固定の入口（毎週の定期タスク threads-reel-deck-weekly が使う）。
 
   python3 reel_deck_add.py status              在庫の一覧（元のリール・最後に出した日・残り）
-  python3 reel_deck_add.py check <new.json>    新しい中身の検品と見本づくり（在庫には入れない）
-  python3 reel_deck_add.py add <new.json>      検品に通ったものだけを在庫の先頭側へ足し、GitHubへ送る
+  python3 reel_deck_add.py check reel_new.json    新しい中身の検品と見本づくり（在庫には入れない）
+  python3 reel_deck_add.py add reel_new.json      検品に通ったものだけを在庫の先頭側へ足し、GitHubへ送る
 new.json は reel_decks.json と同じ形の配列。公開の場所に置くので、再生数などの数字は src に書かない。
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 import reel_deck as rd
 
 BASE = Path(__file__).parent
-OUT = Path.home() / "Threads投稿画像" / "リール解説の見本"
+OUT = BASE / "reel_preview"   # git には入れない
 STORE = re.compile(r"整体|トゥルース|長岡|肩こり|頭痛|施術")
 
 

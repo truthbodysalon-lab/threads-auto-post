@@ -884,7 +884,7 @@
   "頭痛薬をお守りのように持ち歩く人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-12-12",
+    "created": "2026-12-28",
     "acct": "nagaoka",
     "variant": 0
   },
@@ -944,7 +944,7 @@
   "頭痛薬が手放せない人へ。": {
     "segment": "T2",
     "hook": "low",
-    "created": "2026-12-04",
+    "created": "2026-12-28",
     "acct": "truth",
     "variant": 1
   },
@@ -2709,7 +2709,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 19,
-    "created": "2026-12-20",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "インスタで、ハッシュタグと投稿時間で伸ばそうとしている院長へ。": {
@@ -5109,7 +5109,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 11,
-    "created": "2026-12-21",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "『頭痛薬が手放せなくて、外出が不安』という声を、よく聞きます。": {
@@ -5646,14 +5646,14 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 11,
-    "created": "2026-12-21",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "【首こりを遠ざける枕と寝姿勢のチェック項目6選】": {
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 11,
-    "created": "2026-12-18",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "【片側だけで荷物を持つクセがある人の習慣6選】": {
@@ -6966,7 +6966,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 13,
-    "created": "2026-12-27"
+    "created": "2026-12-28"
   },
   "【出した投稿を、AIに直してもらう3本】": {
     "segment": "PRESENT_CTA",
@@ -8041,7 +8041,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 5,
-    "created": "2026-12-15",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "眠気覚ましを飲む前に、まず外の空気を吸ってみて。": {
@@ -9538,7 +9538,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 17,
-    "created": "2026-12-13",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "ストレッチを始める前に、まず足首を5回まわしてみて。": {
@@ -9679,7 +9679,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 34,
-    "created": "2026-12-15",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "お風呂に入る前に、まず首の後ろに蒸しタオルを当ててみて。": {
@@ -11515,7 +11515,7 @@
     "hook": "present",
     "present_key": "free_shindan",
     "variant": 3,
-    "created": "2026-12-27"
+    "created": "2026-12-28"
   },
   "『朝起きた瞬間から、首が固まっている』という声を、よく聞きます。": {
     "segment": "own_adapt",
@@ -14649,7 +14649,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 44,
-    "created": "2026-12-06",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "小千谷市で頭痛に悩んでいるスマホをよく見る方必見": {
@@ -14941,7 +14941,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 44,
-    "created": "2026-12-06",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "冬の曇り空が続くと、体が重い人いますか？": {
@@ -15543,7 +15543,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 36,
-    "created": "2026-12-09",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "年末の片づけをする前に、まず踏み台の場所を決めてみて。": {
@@ -15739,7 +15739,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-kata-a-kashiwazaki",
-    "created": "2026-12-25",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "甘いパンで昼を済ませる前に、まず卵や汁物を一つ足してみて。": {
@@ -16773,7 +16773,7 @@
   "ストーリーズは、2枚目から頑張っても見てもらえません。": {
     "segment": "I09",
     "hook": "high",
-    "created": "2026-12-18",
+    "created": "2026-12-28",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -17569,7 +17569,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N162",
-    "created": "2026-12-26",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる立ち仕事の方へ": {
@@ -17667,7 +17667,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N134",
-    "created": "2026-12-26",
+    "created": "2026-12-28",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず鏡で肩の高さを見てみて。": {
@@ -17968,7 +17968,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "omoide",
     "variant": "S72b",
-    "created": "2026-12-27",
+    "created": "2026-12-28",
     "acct": "nagaoka"
   },
   "布団から出る前に、まず両手を上に伸ばしてみて。": {
@@ -18210,6 +18210,111 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "omoide",
     "variant": "S72a",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "長岡市の農家で機械に乗った日は": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N163",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "長岡市で夜勤を終えて帰る朝に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N202",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "長岡市で凍った車の窓を削る朝に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N119",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "見附市で目の疲れに悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-me-a-mitsuke",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "三条市で目の疲れに悩んでいる保育士さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-hoiku-me-b-sanjo",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "小千谷市で目の疲れに悩んでいるデスクワークの方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-me-a-ojiya",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "長岡市で院長として体をみていて思うのは": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O115",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず足先の冷えを確かめてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "『仕事納めまで、頭痛が出ないか気が気じゃない』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "【年内最後の仕事で首を固めないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-28",
+    "acct": "truth"
+  },
+  "雪国の冬の玄関、長靴や傘で": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "genkan",
+    "variant": "S76a",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "長岡の里芋は、煮っころがし派？": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "satoimo",
+    "variant": "S62a",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "年末の買い出しに出る前に、まず首をゆっくり左右に向けてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "『雪や雨の前の日は、朝から首が締めつけられる』": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-28",
+    "acct": "nagaoka"
+  },
+  "【お正月に肩こりをためない習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
     "created": "2026-12-28",
     "acct": "nagaoka"
   }

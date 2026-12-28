@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3293,
- "own_posts": 65,
+ "fetched_posts": 3297,
+ "own_posts": 66,
  "classification": {
-  "exact_body80": 3202,
-  "OWN": 65,
+  "exact_body80": 3205,
+  "OWN": 66,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 30.0,
- "winner_threshold": 45.0,
+ "account_median_views": 31.0,
+ "winner_threshold": 46.5,
  "winners": [
   {
    "id": "18125202077514991",

@@ -1079,20 +1079,20 @@ def check_execution_gaps():
     except Exception as e:
         add("exec:imagepost", "C.実行ギャップ", "WARN", f"確認不可: {e}")
 
-    # C14b: 写真・解説スライドつき投稿（threads_media.py・2026-12-29）。文字だけに戻り続けていないか
+    # C14b: 写真・リール解説画像つき投稿（threads_media.py・2026-12-29）。文字だけに戻り続けていないか
     try:
-        since = (date.today() - timedelta(days=1)).isoformat()
-        if date.today() >= date(2027, 1, 1):
+        since = (date.today() - timedelta(days=6)).isoformat()   # 頭痛・ダイエットは2日に1回・在庫切れの日もある
+        if date.today() >= date(2027, 1, 4):
             n = {}
             for acct in ("truth", "nagaoka", "masa", "zutsu", "diet"):
                 pfile = BASE / f"log_{acct}_posted.jsonl"
-                rows = [json.loads(x) for x in pfile.read_text(encoding="utf-8").splitlines()[-80:] if x.strip()] if pfile.exists() else []
+                rows = [json.loads(x) for x in pfile.read_text(encoding="utf-8").splitlines()[-300:] if x.strip()] if pfile.exists() else []
                 rows = [e for e in rows if str(e.get("date") or e.get("ts") or "")[:10] >= since]
                 if rows:
                     n[acct] = sum(1 for e in rows if e.get("media"))
             zero = [a for a, c in n.items() if not c]
             add("exec:threads_media", "C.実行ギャップ", "WARN" if zero else "PASS",
-                f"写真・スライドつき投稿 昨日から{n}" + (f" ／0本: {zero}（auto_post・diet・zutsu のログで理由を確認）" if zero else ""))
+                f"写真・リール解説画像つき投稿 7日間{n}" + (f" ／0本: {zero}（auto_post・diet・zutsu のログで理由を確認）" if zero else ""))
     except Exception as e:
         add("exec:threads_media", "C.実行ギャップ", "WARN", f"確認不可: {e}")
 

@@ -76,11 +76,6 @@ def inspect_before_post(text: str, acct: str):
             pass
     return ok, reasons
 
-def _inspect_slide(text: str, acct: str) -> list[str]:
-    """スライドの文字の検品。1行目の長さなど投稿文だけの決まりを除き、投稿文と同じ基準で見る"""
-    ok, reasons = inspect_before_post(text, acct)
-    return [] if ok else [r for r in reasons if "1行目" not in r and "抽象度" not in r]
-
 # get_next_post / get_posted_texts で使う正規化（duplicate_guard と同じロジック）
 _normalize_post_key = dg_normalize
 
@@ -1738,6 +1733,8 @@ def post_to_threads(acct: str, text: str, skip_dup: bool = False, media: dict | 
             acct, user_id, token, text, media,
             lambda u, d: api_request(u, urllib.parse.urlencode(d).encode() if d else None),
             lambda m: log_info(acct, m), is_fatal=_is_auth_error)
+        if not container_id and media["kind"] == "reel":   # 画像が無いと意味が通らない文なので出さない（次の回はいつもの投稿）
+            raise _DuplicatePost(f"[解説画像を付けられない] {text[:40]}")
     if not container_id:
         data = urllib.parse.urlencode({"media_type": "TEXT", "text": text, "access_token": token}).encode()
         container_id = api_request(f"{BASE_URL}/{user_id}/threads", data)["id"]
@@ -1927,17 +1924,25 @@ def run_account(acct: str):
             except Exception as ce:
                 log_error(f"{name} URL投稿失敗{suffix}: {ce}")
 
-    # 写真・解説スライド（2026-12-29 masa指示）。案内の投稿（LINE・診断・予約・アクセス等）には付けない
+    # 反応が良かったリールの解説画像（この投稿と入れ替え。キューの投稿は次の回に残る）か、院の写真（2026-12-29 masa指示）。
+    # 案内の投稿（LINE・診断・予約・アクセス等）には付けない・入れ替えない
     media = None
     if not (is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine or is_present or cta_block):
         import threads_media
-        media = threads_media.plan(acct, clean_text, comment_parts, datetime.now(_JST),
-                                   lambda t: _inspect_slide(t, acct), lambda m: log_info(acct, f"{name} {m}"))
+        _now, _log = datetime.now(_JST), lambda m: log_info(acct, f"{name} {m}")
+        media = threads_media.reel(acct, _now, _log)
+        if media:
+            text = clean_text = media["text"]
+            index, comment_parts = -1, []
+            log_info(acct, f"{name} リールの解説画像に入れ替え: {media['deck']}")
+        else:
+            media = threads_media.plan(acct, clean_text, _now, _log)
+    is_reel = bool(media and media["kind"] == "reel")
     media_kw = {"media": media} if media else {}
 
     try:
         # post_to_threads 内部で重複チェック・pending・posted を一括処理
-        post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine), **media_kw)
+        post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine or is_reel), **media_kw)
         mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text, **media_kw)
         if is_line:
             _mark_line_done(acct, today)
@@ -1984,7 +1989,7 @@ def run_account(acct: str):
             log_info(acct, f"{name} トークン期限切れ → 自動リフレッシュ...")
             if refresh_token(acct):
                 try:
-                    post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine), **media_kw)
+                    post_id = post_to_threads(acct, clean_text, skip_dup=(is_line or is_shindan or is_hpb or is_access or is_ctaprofile or is_aicontent or is_seitailine or is_reel), **media_kw)
                     mark_posted(acct, today, index, post_id, clean_text, is_line=is_line, is_shindan=is_shindan, orig_text=text, **media_kw)
                     if is_line:
                         _mark_line_done(acct, today)

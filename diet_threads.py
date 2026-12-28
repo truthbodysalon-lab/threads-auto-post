@@ -891,15 +891,22 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
     if ba:
         return post_ba(ba, slot, now, dry_run, token, uid, publisher, log_path, pause_path)
 
+    import threads_media
+    done = threads_media.post_reel("diet", slot, now, uid, token, entries, recent, _http, log, dry_run, is_pause_error, extra={"topic_tag": TOPIC_TAG})
+    if done is not None:   # 反応が良かったリールの解説画像を、この枠の投稿の代わりに出した（2026-12-29）
+        if done.get("pause"):
+            pause_and_notify(done["pause"], slot, now, pause_path)
+        elif done.get("error"):
+            notify(f"{slot}枠の解説画像の投稿に失敗: {done['error'][:150]}")
+        elif not dry_run:
+            append_log(done, log_path)
+        return 0
+
     cta_ok, cta_reason = cta_status(recent, now)
     allow_cta = cta_ok and slot in CTA_SLOTS
     log(f"枠{slot} / 案内: {'可' if allow_cta else '不可'}({cta_reason}{'' if slot in CTA_SLOTS else '・この枠は案内なし'})")
 
     fmt, typ = choose_format_and_type(recent, slot, rng, entries)
-    import threads_media
-    slides_on = threads_media.slides_due(entries, now)
-    if slides_on:
-        fmt = "tree"   # 解説スライドを付ける回（1日3本まで）は、説明のある形式で書く（2026-12-29）
     topic = pick_topic(entries, rng)
     rs = sorted_recent(recent)
     recent_texts = [p.get("text") or "" for p in rs if p.get("text")]
@@ -912,19 +919,8 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
             notify(f"{slot}枠を見送り: 3回生成しても合格しませんでした({reason[:150]})")
         return 0
 
-    media = None
-    if slides_on:
-        t_id = (topic or {}).get("id") if typ != NAGAOKA_TYPE else None
-        pic = BASE / "assets" / "diet" / f"{t_id}.jpg"
-        media = threads_media.slot_media(
-            "diet", strip_cta(full_text(post)), now,
-            lambda t: [e for e in inspect_text(t, False) if "短すぎ" not in e and "長すぎ" not in e], log,
-            extra=topic_block(topic) if t_id else "", picture=pic if t_id and pic.exists() else None)
-
     if dry_run:
         print("----- DRY_RUN 生成結果 -----")
-        if media:
-            print(f"[スライド] {json.dumps(media['deck'], ensure_ascii=False)} -> {[str(f) for f in media['files']]}")
         fmt = post.get("fmt", fmt)
         print(f"[枠 {slot} / テーマ {post['type'] or typ} / 形式 {fmt} / 題材 {(topic or {}).get('id')} / 案内 {post['has_cta']} {cta_id_of(full_text(post))}]")
         print(post["text"])
@@ -934,12 +930,7 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         return 0
 
     try:
-        cid = threads_media.prepare("diet", uid, token, post["text"], media, lambda u, d: _http(u, d, "POST" if d else "GET"), log,
-                                    is_fatal=lambda e: is_pause_error(str(e)), extra={"topic_tag": TOPIC_TAG}) if media else None
-        if cid:
-            pid = _http(f"{BASE_URL}/{uid or 'me'}/threads_publish", {"creation_id": cid, "access_token": token}, "POST")["id"]
-        else:
-            pid = publisher(token, uid, post["text"], "", TOPIC_TAG) if publisher is publish_text else publisher(token, uid, post["text"])
+        pid = publisher(token, uid, post["text"], "", TOPIC_TAG) if publisher is publish_text else publisher(token, uid, post["text"])
     except Exception as e:
         log(f"投稿失敗: {e}")
         if is_pause_error(e):   # 再試行しない。停止して本人に報告
@@ -969,7 +960,6 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
         "topic_id": None if typ == NAGAOKA_TYPE else (topic or {}).get("id"), "type": post["type"] or typ, "has_cta": post["has_cta"],
         "cta_id": cta_id_of(whole),
         "text_hash": hashlib.sha256(whole.encode("utf-8")).hexdigest()[:16],
-        **threads_media.ledger_fields(media, now),
         "text": whole, **({"reply_error": reply_err[:200]} if reply_err else {}),
     }, log_path)
     log(f"投稿完了 id={pid} 形式={fmt} ツリー={len(reply_ids)}/{len(post['replies'])} 題材={(topic or {}).get('id')} 案内={post['has_cta']}")

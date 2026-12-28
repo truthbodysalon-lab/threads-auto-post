@@ -59,7 +59,7 @@ jobs:
 
       - name: Run zutsu_threads
         env:
-          THREADS_MEDIA: '1'   # 図解の枠を解説スライドにする（threads_media.py・0で従来の1枚図解）
+          THREADS_MEDIA: '1'   # 2日に1回、20:15の枠をリールの解説画像にする（threads_media.py・0で止まる）
           THREADS_ACCESS_TOKEN_ZUTSU: ${{ secrets.THREADS_ACCESS_TOKEN_ZUTSU }}
           THREADS_USER_ID_ZUTSU: ${{ secrets.THREADS_USER_ID_ZUTSU }}
           # 2026-11-26 masa指示「課金はなし」: Anthropic API（従量課金）をやめ、Gemini の無料枠で生成する

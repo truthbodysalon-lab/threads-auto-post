@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Threadsの自動投稿に、院の写真や「文章を解説するスライド」を付ける共通部品（2026-12-29 masa指示
-「写真を使ったり 文章を解説するようなスライド画像を投稿するようにして」）。
+"""Threadsの自動投稿に、反応が良かったリールの解説画像と院の写真を付ける共通部品（2026-12-29 masa指示
+「リール投稿で反応良かったやつを解説画像で解説するようにして」「最後アカウントのフォロー誘導をCTAに」）。
 
-- 本数は増やさない。もともと出す投稿の一部に画像を付けるだけ（PLAN）。
-- スライドの文は投稿文（と渡した題材）にあることだけ。free_llm（Gemini無料枠）で要約し、各アカウントの検品も通す。
+- 本数は増やさない。解説画像はいつもの投稿1本と入れ替え（REEL）、写真はもともと出す投稿に付けるだけ（PHOTO）。
+- 解説画像の中身は reel_decks.json（人とClaudeが書いて検品したもの）。その場でAIに書かせない。描くのは reel_deck.py。
 - 画像の置き場は本体と別の枝 threads-media-<acct>（毎回その回の画像だけ＝mainの履歴は太らない）。
-- うまくいかない時は必ず文字だけの投稿に戻る（画像のために投稿を落とさない）。公開は1回だけ＝二重投稿しない。
+- 画像が用意できない時は、いつもの投稿に戻る（投稿を落とさない）。公開は1回だけ＝二重投稿しない。
 - 動くのは環境変数 THREADS_MEDIA=1 の時だけ（ワークフローが付ける。0にすれば全部止まる）。
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import random
@@ -32,13 +33,13 @@ LEDGERS = {"truth": "log_truth_posted.jsonl", "nagaoka": "log_nagaoka_posted.jso
 PHOTO_REST_DAYS = 7      # 同じアカウントで同じ写真を使うのは7日以上あけてから（空かなければ写真なし）
 OTHER_ACCT_DAYS = 1      # ほかのアカウントが今日・昨日使った写真も避ける
 
-# 時間帯（始, 終）ごとに1本。写真の時間帯はスライドが済んでから見る
-PLAN = {
-    "truth": {"slides": [(7, 11), (12, 16), (18, 22)], "photo": [(9, 15), (16, 22)]},
-    "nagaoka": {"slides": [(7, 11), (12, 16), (18, 22)], "photo": [(9, 15), (16, 22)]},
-    "masa": {"slides": [(8, 15), (16, 23)], "photo": []},
-}
-MAX_TRIES = 3            # 1つの時間帯でスライド作りを試す回数（1回の実行の間）
+REEL_REST_DAYS = 14      # 同じ解説画像をまた出すのは14日以上あけてから
+
+# 反応が良かったリールの解説画像: (始, 終, 何日に1回)。その時間帯の最初の1本を、いつもの投稿の代わりに出す＝本数は増えない
+REEL = {"truth": (18, 22, 1), "nagaoka": (11, 16, 1), "masa": (17, 22, 1), "zutsu": (20, 21, 2), "diet": (18, 22, 2)}
+# 写真1枚: 時間帯（始, 終）ごとに1本
+PHOTO = {"truth": [(9, 15), (15, 18)], "nagaoka": [(8, 11), (16, 22)]}
+MAX_TRIES = 2            # 1日に試す回数（画像の置き場の不調などで出せなかった時）
 _tries: dict[tuple, int] = {}
 
 # 写真の印 → 本文にこの言葉があれば合う
@@ -47,13 +48,6 @@ TAG_WORDS = {
     "背中": r"背中|姿勢|背もたれ", "相談": r"相談|カウンセリング|話を聞|伺", "施術": r"施術|整体師|整体で|揉",
     "院": r"当院|うちの院|整体院|院内|入口|入り口", "僕": r"僕",
 }
-# スライドには書かない言葉（各アカウントの検品に足す分）
-NG = re.compile(r"治る|治す|完治|治療|絶対|必ず|劇的|根本改善|根本から|改善率|共通点|\d[\d,]*人|無料|割引|円|クーポン|%|％|LINE|https?:|予約|"
-                r"プロフィール|口コミ|お客様|患者|コメント|フォロー|保存")
-NG_COMMON = re.compile(r"絶対|必ず|劇的|無料|割引|円|LINE|https?:")   # masa（集客の話）は「予約」「プロフィール」等が中身なので許す
-NG_MASA = re.compile(r"整体|トゥルース|長岡|肩こり|頭痛|施術")
-
-
 def enabled() -> bool:
     return os.environ.get("THREADS_MEDIA", "") == "1"
 
@@ -94,136 +88,53 @@ def pick_photo(acct: str, text: str, now: datetime, need_match: bool = True) -> 
     return min(cand, key=lambda c: c[:3])[3] if cand else None
 
 
-# ── スライドの中身 ────────────────────────────────
+# ── 反応が良かったリールの解説画像 ─────────────────────
 
-SYSTEM = """あなたはSNSの図解スライドの編集者。渡されたThreadsの投稿文を、読んだ人がすぐ分かる解説スライドにまとめ直す。
-守ること:
-- 使ってよいのは【投稿文】と【補足】に書いてあることだけ。書いていない事実・数字・理由・効果・やり方・体験談は足さない。言葉もなるべく投稿文のものを使う
-- 原因と結果の向きを変えない（「AだとBになる」を「BだとAになる」にしない）。字数を埋めるための文は書かない
-- 気持ちや宣言だけの文、体験談だけの文は解説にしない
-- 書いてある内容だけで points を2つ以上作れない時は {"skip": true} だけを返す
-- 投稿文の丸写しにせず、短く分かりやすい言葉に直す。話し言葉の「です・ます」で、中学生でも分かる言葉
-- 体の不調の話は言い切らない（「〜のことがあります」「〜しやすいです」）。やることは「〜しましょう」「〜してみてください」と書く（「回すことがあります」のような変な日本語にしない）。文の終わりには「。」を付ける。治る・必ず・絶対などの約束や、数字の実績、料金、予約・LINE・プロフィールの案内は書かない
-- 絵文字・記号の飾り・改行は使わない
-出力はJSONオブジェクト1つだけ:
-{"title": "表紙の見出し。何の話か一目で分かる 10〜18字。意味の切れ目に / を入れて2〜3行にする（1行は8字まで。例: 夕方の首こり/画面の高さから）", "points": [{"head": "読むだけで中身が分かる要点 5〜12字（例: 画面を目の高さに。「対策」「理由」だけの見出しは不可）", "body": "その説明 18〜45字"}], "action": "今日ひとつだけやること 10〜30字"}
-points は2〜3個で、それぞれ違う内容にする。action は投稿文にある行動から選ぶ"""
-
-
-# 頭痛・ダイエットの文章づくりが先に使うモデル（3.6・3-flash-preview）の無料枠を食わないよう、別のモデルだけを使う
-MODELS = "gemini-3.1-flash-lite,gemini-2.5-flash,gemini-3.5-flash"
-
-
-def _llm(system: str, user: str, log) -> str | None:
-    import free_llm
-    # ほかの処理の動きを変えないよう、キーとモデルの指定はこの呼び出しの間だけ
-    new = {"GEMINI_MODELS": MODELS}
-    if os.environ.get("THREADS_SLIDE_GEMINI_KEY", "").strip():
-        new["GEMINI_API_KEY"] = os.environ["THREADS_SLIDE_GEMINI_KEY"].strip()
-    old = {k: os.environ.get(k) for k in new}
-    os.environ.update(new)
-    try:
-        return free_llm.generate(system, user, temperature=0.4, max_tokens=1200, log=log)
-    finally:
-        for k, v in old.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
-
-
-def _numbers(t: str) -> set[str]:
-    return set(re.findall(r"\d+(?:\.\d+)?", t.translate(str.maketrans("０１２３４５６７８９①②③④⑤", "012345678912345"))))
-
-
-_STOP = {"大切", "対策", "方法", "理由", "原因", "場合", "時間", "習慣", "姿勢", "必要", "意識", "一度", "最初", "自分", "毎日", "今日", "無理", "コツ", "ポイント", "ラク", "スマホ", "スマートフォン"}
-
-
-def new_words(body: str, source: str) -> list[str]:
-    """投稿文に無い漢字2字以上・カタカナ3字以上の語（話を足していないかの目安）"""
-    ws = re.findall(r"[一-鿿々]{2,}|[ァ-ヺー]{3,}", body)
-    return sorted({w for w in ws if w not in source and w not in _STOP
-                   and not all(w[i:i + 2] in source for i in range(len(w) - 1))})
-
-
-def make_deck(acct: str, text: str, inspect, log, extra: str = "", llm=None) -> dict | None:
-    """投稿文 → スライドの中身。inspect(str)->[不合格の理由]。だめなら None"""
-    from slide_deck import deck_text, validate
-    source, feedback = text + "\n" + extra, ""
-    for _ in range(3):
-        user = f"【投稿文】\n{text}\n" + (f"\n【補足】\n{extra}\n" if extra else "") + (f"\n前回の不合格の理由（直すこと）: {feedback}\n" if feedback else "")
-        raw = (llm or _llm)(SYSTEM, user, log)
-        m = re.search(r"\{.*\}", raw or "", re.S)
-        if not m:
-            return None
-        try:
-            deck = json.loads(m.group(0))
-        except Exception:
-            feedback = "JSONとして読めない"
-            continue
-        if deck.get("skip"):
-            log("スライド: 投稿文だけでは解説にできない")
-            return None
-        errs = validate(deck)
-        if not errs:
-            body = deck_text(deck)
-            errs = [f"使わない言葉「{x}」" for x in (NG_COMMON if acct == "masa" else NG).findall(body)]
-            added = new_words(body, source)
-            if len(added) > 2:
-                errs.append("投稿文に無い言葉が多い（話を足さず、投稿文の言葉で書く）: " + "・".join(added[:8]))
-            if acct == "masa":
-                errs += [f"使わない言葉「{x}」" for x in NG_MASA.findall(body)]
-            errs += [f"投稿文に無い数字「{n}」" for n in sorted(_numbers(body) - _numbers(source))]
-            heads = [p["head"].strip() for p in deck["points"]]
-            errs += ["points の見出しが重複"] if len(set(heads)) < len(heads) else []
-            errs += list(inspect(body))
-        if not errs:
-            return deck
-        feedback = " / ".join(errs)[:300]
-        log(f"スライドの検品NG: {feedback[:160]}")
-    return None
-
-
-def build_slides(acct: str, text: str, now: datetime, inspect, log, extra: str = "", picture: Path | None = None,
-                 use_photo: bool = False, llm=None) -> dict | None:
-    """{"kind":"slides","files":[...],"photo":id,"deck":…}。作れなければ None"""
-    from slide_deck import render
-    deck = make_deck(acct, text, inspect, log, extra, llm)
-    if not deck:
+def reel(acct: str, now: datetime, log, past: list[dict] | None = None) -> dict | None:
+    """今この枠で出す解説画像。{"kind":"reel","text":投稿文,"files":[...],"deck":id}。出さない時は None。例外は出さない"""
+    if not enabled():
         return None
-    ph = pick_photo(acct, text, now) if use_photo and not picture else None
-    files = render(deck, acct, Path(tempfile.mkdtemp(prefix="slides_")), f"{acct}_{now:%m%d_%H%M}",
-                   picture or (PHOTOS / f"{ph['id']}.jpg" if ph else None), ph["focus"] if ph else 0.5,
-                   pose=("present", "point", "idea", "greet")[now.toordinal() * 3 % 4 if now.hour < 12 else (now.toordinal() + now.hour) % 4])
-    return {"kind": "slides", "files": files, "photo": ph["id"] if ph else None, "deck": deck}
+    try:
+        lo, hi, gap = REEL[acct]
+        today = now.strftime("%Y-%m-%d")
+        if not lo <= now.hour < hi or _tries.get((acct, today), 0) >= MAX_TRIES:
+            return None
+        used: dict[str, str] = {}
+        for e in past if past is not None else rows(acct, 3000):
+            if e.get("media") == "reel":
+                used[e.get("deck", "")] = max(used.get(e.get("deck", ""), ""), _date(e))
+        if used and max(used.values()) > (now - timedelta(days=gap)).strftime("%Y-%m-%d"):
+            return None
+        import reel_deck
+        limit = (now - timedelta(days=REEL_REST_DAYS)).strftime("%Y-%m-%d")
+        cand = [e for e in reel_deck.bank(acct) if used.get(e["id"], "") <= limit and now.month in e.get("months", [now.month])]
+        if not cand:
+            return None
+        _tries[(acct, today)] = _tries.get((acct, today), 0) + 1
+        e = min(cand, key=lambda x: used.get(x["id"], ""))   # まだ出していないもの（登録順）→ 間が空いたもの
+        errs = reel_deck.validate(e)
+        if errs:
+            log(f"解説画像の中身が不備: {e['id']} {errs[:2]}")
+            return None
+        files = reel_deck.render(e, Path(tempfile.mkdtemp(prefix="reel_")), f"{acct}_{now:%m%d_%H%M}")
+        return {"kind": "reel", "text": e["post"], "files": files, "deck": e["id"], "photo": None}
+    except Exception as x:
+        log(f"解説画像の準備に失敗({type(x).__name__}: {str(x)[:120]})。いつもの投稿にする")
+        return None
 
 
-# ── どの投稿に付けるか（truth / nagaoka / masa） ──────────
+# ── 写真1枚を付ける（truth / nagaoka） ─────────────────
 
-def _window(ws, hour: int):
-    return next((w for w in ws if w[0] <= hour < w[1]), None)
-
-
-def plan(acct: str, text: str, comments: list[str], now: datetime, inspect, log, llm=None) -> dict | None:
-    """この投稿に付ける画像。付けない時は None。例外は出さない"""
-    if not enabled() or acct not in PLAN:
+def plan(acct: str, text: str, now: datetime, log) -> dict | None:
+    """この投稿に付ける院の写真。付けない時は None。例外は出さない"""
+    if not enabled() or acct not in PHOTO:
         return None
     try:
         today = [e for e in rows(acct) if _date(e) == now.strftime("%Y-%m-%d")]
         if today and (today[-1].get("media") or today[-1].get("kind") == "image"):
             return None   # 画像の投稿は続けない
-        whole = "\n".join([text] + comments)
-        done = lambda kind, w: any(e.get("media") == kind and w[0] <= int(e.get("mh", -1)) < w[1] for e in today)  # noqa: E731
-        w = _window(PLAN[acct]["slides"], now.hour)
-        key = (acct, now.strftime("%Y-%m-%d"), w)
-        if w and not done("slides", w) and len(whole) >= 80 and _tries.get(key, 0) < MAX_TRIES:
-            _tries[key] = _tries.get(key, 0) + 1
-            # 写真の表紙は1日1本（最初の時間帯）。残りはキャラクター＝同じ写真ばかりにしない
-            got = build_slides(acct, whole, now, inspect, log, use_photo=acct != "masa" and w == PLAN[acct]["slides"][0], llm=llm)
-            if got:
-                return got
-        w = _window(PLAN[acct]["photo"], now.hour)
-        if w and not done("photo", w):
+        w = next((w for w in PHOTO[acct] if w[0] <= now.hour < w[1]), None)
+        if w and not any(e.get("media") == "photo" and w[0] <= int(e.get("mh", -1)) < w[1] for e in today):
             ph = pick_photo(acct, text, now)
             if ph:
                 from slide_deck import photo_page
@@ -242,7 +153,7 @@ def ledger_fields(media: dict | None, now: datetime | None = None) -> dict:
     if media.get("photo"):
         out["photo"] = media["photo"]
     if media.get("deck"):
-        out["deck_title"] = media["deck"]["title"].replace("/", "")
+        out["deck"] = media["deck"]
     return out
 
 
@@ -317,20 +228,34 @@ def prepare(acct: str, uid: str, token: str, text: str, media: dict | None, http
         return None
 
 
-def slides_due(entries: list[dict], now: datetime) -> bool:
-    """ダイエット用: 朝・昼・夜の時間帯に1本ずつ（枠が見送られても次の枠で出せるよう、時刻は固定しない）"""
-    w = _window([(7, 11), (12, 16), (18, 22)], now.hour)
-    return bool(enabled() and w and not any(
-        e.get("media") and _date(e) == now.strftime("%Y-%m-%d") and w[0] <= int(e.get("mh", -1)) < w[1] for e in entries))
-
-
-def slot_media(acct: str, text: str, now: datetime, inspect, log, extra: str = "", picture: Path | None = None,
-               use_photo: bool = False, llm=None) -> dict | None:
-    """頭痛・ダイエットの決まった枠用。例外は出さない"""
-    if not enabled():
+def post_reel(acct: str, slot: str, now: datetime, uid: str, token: str, entries: list[dict], recent: list[dict], http, log,
+              dry_run: bool, is_pause, extra: dict | None = None) -> dict | None:
+    """頭痛・ダイエットの枠用: 解説画像を1本出して台帳の1行を返す。None=出さなかった（いつもの投稿へ進む）。
+    公開の呼び出しで失敗した時は、出ている可能性があるので {"error"} / {"pause"} を返す（その枠はもう出さない＝二重投稿しない）"""
+    media = reel(acct, now, log, entries)
+    if not media:
+        return None
+    if any((p.get("text") or "").strip()[:30] == media["text"][:30] for p in recent):
+        log(f"解説画像 {media['deck']} は最近出ている。いつもの投稿にする")
+        return None
+    if dry_run:
+        print(f"----- DRY_RUN 解説画像 [枠 {slot}] {media['deck']} -----\n{media['text']}\n{[str(f) for f in media['files']]}")
+        if os.environ.get("GITHUB_ACTIONS"):   # クラウドの字体での見え方を確かめる用（投稿はしない）
+            print("[画像] " + " ".join(host(acct, media["files"], log)))
+        return {}
+    call = lambda u, d: http(u, d, "POST" if d else "GET")  # noqa: E731
+    try:
+        cid = prepare(acct, uid, token, media["text"], media, call, log, lambda e: is_pause(str(e)), extra)
+    except Exception as e:
+        return {"pause": str(e)}
+    if not cid:
         return None
     try:
-        return build_slides(acct, text, now, inspect, log, extra, picture, use_photo, llm)
+        pid = call(f"{API}/{uid or 'me'}/threads_publish", {"creation_id": cid, "access_token": token})["id"]
     except Exception as e:
-        log(f"スライドの準備に失敗({type(e).__name__}: {str(e)[:120]})")
-        return None
+        log(f"解説画像の投稿失敗: {e}")
+        return {"pause" if is_pause(str(e)) else "error": str(e)}
+    log(f"解説画像を投稿: {media['deck']} → {pid}")
+    return {"ts": now.isoformat(timespec="seconds"), "slot": slot, "id": pid, "type": "リール解説", "theme": "リール解説", "has_cta": False,
+            "text": media["text"], "fmt": "reel", "cta_id": "", "text_hash": hashlib.sha256(media["text"].encode()).hexdigest()[:16],
+            **ledger_fields(media, now)}

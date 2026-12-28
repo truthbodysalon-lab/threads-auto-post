@@ -34,6 +34,7 @@ PHOTO_REST_DAYS = 7      # 同じアカウントで同じ写真を使うのは7�
 OTHER_ACCT_DAYS = 1      # ほかのアカウントが今日・昨日使った写真も避ける
 
 REEL_REST_DAYS = 14      # 同じ解説画像をまた出すのは14日以上あけてから
+WEAK, WEAK_REST_DAYS = 0.7, 60   # 2回以上出して、ふだんの投稿の0.7倍に届かないものは60日休ませる（成績は reel_deck_learn.py が毎週書く）
 
 # 反応が良かったリールの解説画像: (始, 終, 何日に1回)。その時間帯の最初の1本を、いつもの投稿の代わりに出す＝本数は増えない
 REEL = {"truth": (18, 22, 1), "nagaoka": (11, 16, 1), "masa": (17, 22, 1), "zutsu": (20, 21, 2), "diet": (18, 22, 2)}
@@ -67,6 +68,14 @@ def rows(acct: str, tail: int = 700) -> list[dict]:
 
 def _date(e: dict) -> str:
     return str(e.get("date") or e.get("ts") or "")[:10]
+
+
+def scores() -> dict:
+    """解説画像ごとの成績 {id: {"n": 回数, "x": ふだんの投稿の何倍}}。読めなければ空＝登録順に出す"""
+    try:
+        return json.loads((BASE / "reel_deck_scores.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
 
 
 def pick_photo(acct: str, text: str, now: datetime, need_match: bool = True) -> dict | None:
@@ -106,12 +115,17 @@ def reel(acct: str, now: datetime, log, past: list[dict] | None = None) -> dict 
         if used and max(used.values()) > (now - timedelta(days=gap)).strftime("%Y-%m-%d"):
             return None
         import reel_deck
-        limit = (now - timedelta(days=REEL_REST_DAYS)).strftime("%Y-%m-%d")
-        cand = [e for e in reel_deck.bank(acct) if used.get(e["id"], "") <= limit and now.month in e.get("months", [now.month])]
+        sc = scores()
+
+        def rested(e):   # 反応が悪かったものは長く休ませる
+            weak = sc.get(e["id"], {}).get("n", 0) >= 2 and sc[e["id"]]["x"] < WEAK
+            return used.get(e["id"], "") <= (now - timedelta(days=WEAK_REST_DAYS if weak else REEL_REST_DAYS)).strftime("%Y-%m-%d")
+        cand = [e for e in reel_deck.bank(acct) if rested(e) and now.month in e.get("months", [now.month])]
         if not cand:
             return None
         _tries[(acct, today)] = _tries.get((acct, today), 0) + 1
-        e = min(cand, key=lambda x: used.get(x["id"], ""))   # まだ出していないもの（登録順）→ 間が空いたもの
+        # まだ出していないもの（登録順）→ 2回目以降は反応が良かったものから（同じなら間が空いたもの）
+        e = min(cand, key=lambda x: (x["id"] in used, -sc.get(x["id"], {}).get("x", 1.0) if x["id"] in used else 0, used.get(x["id"], "")))
         errs = reel_deck.validate(e)
         if errs:
             log(f"解説画像の中身が不備: {e['id']} {errs[:2]}")

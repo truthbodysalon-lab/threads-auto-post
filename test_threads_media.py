@@ -73,6 +73,34 @@ class T(unittest.TestCase):
         os.environ["THREADS_MEDIA"] = "0"
         self.assertIsNone(tm.reel("truth", AT(19), LOG))
 
+    def test_reel_order_by_score(self):
+        """2回目以降は反応が良かったものから。反応が悪いものは長く休ませる。まだ出していないものが最優先"""
+        ids = [e["id"] for e in rd.bank("truth")]
+        old, tm.scores = tm.scores, lambda: {ids[2]: {"n": 2, "x": 2.5}, ids[0]: {"n": 2, "x": 0.4}}
+        try:
+            row = lambda i: {"date": "2026-12-01", "media": "reel", "deck": i}  # noqa: E731
+            self.led = {"truth": [row(i) for i in ids]}
+            self.assertEqual(tm.reel("truth", AT(19), LOG)["deck"], ids[2])
+            tm._tries.clear()
+            self.led = {"truth": [row(i) for i in ids[:-1]]}
+            self.assertEqual(tm.reel("truth", AT(19), LOG)["deck"], ids[-1])
+            tm._tries.clear()
+            self.led = {"truth": [row(ids[0])] + [dict(row(i), date="2026-12-29") for i in ids[1:]]}
+            self.assertIsNone(tm.reel("truth", AT(19), LOG))
+        finally:
+            tm.scores = old
+
+    def test_learn(self):
+        """反応の集計: 解説画像は同じころのふだんの投稿とくらべ、使い済みの投稿は候補に出さない"""
+        import reel_deck_learn as L
+        P = lambda i, v, t="本文": {"id": i, "text": t + i, "timestamp": "2026-12-20T10:00:00+0000", "m": {"views": v}}  # noqa: E731
+        ps = [P(f"n{k}", 10) for k in range(9)] + [P("big", 90, "当たり"), P("used", 80, "使った"), P("d1", 30, "画像")]
+        cand, decks, kinds = L.analyze("truth", ps, [{"post_id": "d1", "media": "reel", "deck": "t-x"}], {"used"})
+        self.assertEqual([c["id"] for c in cand], ["big"])
+        self.assertEqual((decks, kinds), ({"t-x": [3.0]}, {"reel": [3.0]}))
+        self.assertEqual(L.score([3.0]), 1.67)
+        self.assertLess(L.score([0.1, 0.1]), tm.WEAK)
+
     def test_photo(self):
         meta = json.loads((tm.BASE / "assets/photos.json").read_text())
         self.assertTrue(all((tm.PHOTOS / f"{p['id']}.jpg").exists() and set(p["tags"]) <= set(tm.TAG_WORDS) for p in meta))

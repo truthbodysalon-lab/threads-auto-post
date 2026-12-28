@@ -3,6 +3,7 @@
 
   python3 reel_deck_add.py status              在庫の一覧（元のリール・最後に出した日・残り）
   python3 reel_deck_add.py check reel_new.json    新しい中身の検品と見本づくり（在庫には入れない）
+  python3 reel_deck_add.py scores             成績（reel_deck_scores.json）だけをGitHubへ送る（足すものが無い週）
   python3 reel_deck_add.py add reel_new.json      検品に通ったものだけを在庫の先頭側へ足し、GitHubへ送る
 new.json は reel_decks.json と同じ形の配列。公開の場所に置くので、再生数などの数字は src に書かない。
 """
@@ -17,6 +18,7 @@ from pathlib import Path
 import reel_deck as rd
 
 BASE = Path(__file__).parent
+SCORES = "reel_deck_scores.json"   # reel_deck_learn.py が書いた成績も一緒に送る
 OUT = BASE / "reel_preview"   # git には入れない
 STORE = re.compile(r"整体|トゥルース|長岡|肩こり|頭痛|施術")
 
@@ -69,6 +71,15 @@ def main(argv: list[str]) -> int:
             for e in b:
                 print(f"  {e['id']}｜{''.join(e['cover']['rows']).replace('*', '')}｜元: {e['src']}｜最後: {used.get(e['id'], 'まだ')}")
         return 0
+    if argv == ["scores"]:
+        if not subprocess.run(["git", "status", "--porcelain", "--", SCORES], cwd=BASE, timeout=60, capture_output=True, text=True).stdout:
+            print("成績に変わりなし")
+            return 0
+        for c in (["git", "add", SCORES], ["git", "commit", "-q", "-m", "解説画像の成績を更新", "--", SCORES],
+                  ["git", "pull", "-q", "--rebase", "--autostash", "origin", "main"], ["git", "push", "-q", "origin", "HEAD:main"]):
+            subprocess.run(c, cwd=BASE, timeout=120, check=True)
+        print("成績をGitHubへ送った")
+        return 0
     if len(argv) != 2 or argv[0] not in ("check", "add"):
         print(__doc__)
         return 2
@@ -88,7 +99,7 @@ def main(argv: list[str]) -> int:
     if argv[0] == "add" and ok:
         bank = ok + rd.bank()   # 新しいものから先に出す
         rd.BANK.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        for c in (["git", "add", rd.BANK.name], ["git", "commit", "-q", "-m", f"リールの解説画像を{len(ok)}本足す", "--", rd.BANK.name],
+        for c in (["git", "add", rd.BANK.name, SCORES], ["git", "commit", "-q", "-m", f"解説画像を{len(ok)}本足す", "--", rd.BANK.name, SCORES],
                   ["git", "pull", "-q", "--rebase", "--autostash", "origin", "main"], ["git", "push", "-q", "origin", "HEAD:main"]):
             subprocess.run(c, cwd=BASE, timeout=120, check=True)
         print(f"在庫に{len(ok)}本足してGitHubへ送った")

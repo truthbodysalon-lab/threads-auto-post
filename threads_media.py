@@ -43,12 +43,43 @@ PHOTO = {"truth": [(9, 15), (15, 18)], "nagaoka": [(8, 11), (16, 22)]}
 MAX_TRIES = 2            # 1日に試す回数（画像の置き場の不調などで出せなかった時）
 _tries: dict[tuple, int] = {}
 
-# 写真の印 → 本文にこの言葉があれば合う
-TAG_WORDS = {
-    "首": r"首|枕|スマホ|うなじ", "肩": r"肩|猫背|腕", "頭": r"頭痛|頭が|頭の|こめかみ|目の疲れ|眼精", "腰": r"腰(?!掛)",
-    "背中": r"背中|姿勢|背もたれ", "相談": r"相談|カウンセリング|話を聞|伺", "施術": r"施術|整体師|整体で|揉",
-    "院": r"当院|うちの院|整体院|院内|入口|入り口", "僕": r"僕",
+# 写真に写っているもの（assets/photos.json の shows・tags）→ 本文にこの言葉があれば合う。
+# 写真を足す時は、必ず画像を開いて見てから shows に書く（2026-12-29 院長指示「画像の内容ちゃんと把握して」）
+PARTS = {
+    "首": r"(?<![足手])首|うなじ", "肩": r"肩|猫背", "頭": r"頭痛|頭が|頭の(?!位置)|頭を重|こめかみ|目の疲れ|目の奥|眼精",
+    "腰": r"腰(?!掛)", "背中": r"背中|背骨", "脚": r"股関節|膝|太もも|足を組",
 }
+SCENES = {
+    "外": r"院の前|駐車場|駅から車|入口|入り口", "兄妹": r"兄妹", "相談": r"相談|カウンセリング|話を聞|伺",
+    "僕": r"^(実は|じつは)?僕(は|も|が|に)", "院内": r"院内|当院|うちの院",
+}
+TAG_WORDS = {**PARTS, **SCENES}
+# 体の写真を付けると話と食い違う文（食べ物・飲み物の話）
+FOOD = r"食(?!いしば)|ごはん|ご飯|おにぎり|味噌汁|納豆|さば|レバー|あさり|小魚|おやつ|間食|マグネシウム|鉄の|鉄分|カルシウム|水を|水分|脂っこ|脂の|胃"
+# 「揉んでも戻る」「強く揉みません」「触られるのが心配」に、体を押している写真は付けない
+NO_TREAT = r"揉|もみ|もん(で|だ)|鳴ら|強く|触られ|痛くない"
+WOMAN, MAN = r"女性|ママ|主婦|お母さん|産後", r"男性|パパ|お父さん"
+WORRY = r"人(、)?い(ませんか|ますか)|つらい|重い|悩|張る|疲れ|こり"
+
+
+def fit(p: dict, text: str) -> int | None:
+    """写真 p が本文に合う度合い（大きいほど合う）。食い違う時は None"""
+    has = lambda r, t=text: re.search(r, t, re.M) is not None  # noqa: E731
+    if has(FOOD) or (p["kind"] == "施術" and has(NO_TREAT)):
+        return None
+    if p["who"] == "男" and has(WOMAN) or p["who"] == "女" and has(MAN):
+        return None
+    if has(SCENES["外"]):                       # 駐車場・通いやすさの話は、入口の写真だけ
+        return 5 if "外" in p["tags"] else None
+    lead = text.strip().splitlines()[0] if text.strip() else ""
+    want = [k for k, r in PARTS.items() if has(r, lead)] or [k for k, r in PARTS.items() if has(r)]
+    if want:                                    # 体の話には、その部位が写っている写真だけ（1行目の部位を優先）
+        n = len(set(want) & set(p["tags"]))
+        return None if not n else 2 * n + (p["kind"] == "悩み" and has(WORRY))
+    want = next((k for k, r in SCENES.items() if has(r)), None)
+    return 1 if want and want in p["tags"] else None
+
+
 def enabled() -> bool:
     return os.environ.get("THREADS_MEDIA", "") == "1"
 
@@ -78,8 +109,8 @@ def scores() -> dict:
         return {}
 
 
-def pick_photo(acct: str, text: str, now: datetime, need_match: bool = True) -> dict | None:
-    """本文に合う写真を1枚。合うものの中で、休ませた時間が長い順。無ければ None"""
+def pick_photo(acct: str, text: str, now: datetime) -> dict | None:
+    """本文に合う写真を1枚（fit）。いちばん合うものの中で、休ませた時間が長い順。無ければ None"""
     last: dict[str, str] = {}
     for e in rows(acct):
         if e.get("photo"):
@@ -91,8 +122,8 @@ def pick_photo(acct: str, text: str, now: datetime, need_match: bool = True) -> 
     for p in json.loads((BASE / "assets" / "photos.json").read_text(encoding="utf-8")):
         if acct not in p["accts"] or p["id"] in others or last.get(p["id"], "") > limit:
             continue
-        hits = sum(1 for t in p["tags"] if re.search(TAG_WORDS[t], text))
-        if hits or not need_match:
+        hits = fit(p, text)
+        if hits:
             cand.append((-hits, last.get(p["id"], ""), random.random(), p))
     return min(cand, key=lambda c: c[:3])[3] if cand else None
 
@@ -152,7 +183,8 @@ def plan(acct: str, text: str, now: datetime, log) -> dict | None:
             ph = pick_photo(acct, text, now)
             if ph:
                 from slide_deck import photo_page
-                f = photo_page(PHOTOS / f"{ph['id']}.jpg", Path(tempfile.mkdtemp(prefix="photo_")) / f"{acct}_{now:%m%d_%H%M}.jpg")
+                f = photo_page(PHOTOS / f"{ph['id']}.jpg", Path(tempfile.mkdtemp(prefix="photo_")) / f"{acct}_{now:%m%d_%H%M}.jpg", ph["y"])
+                log(f"写真を付ける: {ph['id']}（{ph['shows']}）")
                 return {"kind": "photo", "files": [f], "photo": ph["id"]}
     except Exception as e:
         log(f"画像の準備に失敗({type(e).__name__}: {str(e)[:120]})。文字だけで投稿する")

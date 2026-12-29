@@ -117,6 +117,23 @@ class T(unittest.TestCase):
         self.led["zutsu"] = [{"ts": "2026-12-30T08:00", "photo": p["id"]} for p in meta]
         self.assertIsNone(tm.pick_photo("truth", "首がつらい", AT(9)))          # ほかのアカウントが今日使った写真は避ける
 
+    def test_photo_content(self):
+        """写真の中身と本文が食い違わない（2026-12-29 院長指示「画像の内容ちゃんと把握して」）"""
+        meta = json.loads((tm.BASE / "assets/photos.json").read_text())
+        self.assertTrue(all(len(p["shows"]) >= 8 and p["kind"] in ("悩み", "施術", "相談", "人", "場所") and p["who"] in ("", "男", "女") for p in meta))
+        ok = lambda t: {p["id"] for p in meta if tm.fit(p, t)}  # noqa: E731
+        kinds = lambda t: {p["kind"] for p in meta if p["id"] in ok(t)}  # noqa: E731
+        self.assertEqual(ok("肩こりがある日の味噌汁は、わかめと豆腐を足してみて。"), set())
+        self.assertEqual(ok("当院は、強く揉んだり骨を鳴らしたりする施術はしていません。") & {p["id"] for p in meta if p["kind"] == "施術"}, set())
+        self.assertEqual(kinds("首こりで揉みに行って、3日で戻る。"), {"悩み"})
+        self.assertFalse({"neck_m1", "neck_m2", "arm_w1"} & ok("肩こりに悩んでいる50代の女性必見"))
+        self.assertEqual(ok("雪の日も通いやすいように、院の前に専用駐車場があります。"), {"entrance"})
+        self.assertEqual(ok("頭痛と肩こり、どこがいい？\n長岡駅から車で5分"), {"entrance"})
+        self.assertTrue(all("腰" in p["tags"] for p in meta if p["id"] in ok("腰がつらい人いませんか？\n肩も張ります")))
+        self.assertEqual(ok("手首が疲れる人へ"), set())
+        self.assertEqual(ok("年末の予定を入れる前に、まず休む半日を先に決めてみて。"), set())
+        self.assertTrue(ok("長岡市でお客さま対応を終えると\nあごや肩が疲れる人いませんか？"))
+
     def test_container(self):
         calls = []
 

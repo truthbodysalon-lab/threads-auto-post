@@ -38,8 +38,8 @@ def _char(img, t: dict, pose: str, cx: int, height: int) -> None:
     img.paste(c, (cx - c.width // 2, H - BAND - height), c)
 
 
-def photo_page(photo: Path, out: Path) -> Path:
-    """写真1枚の投稿用。横1600x900に切り抜くだけ（加工はしない）"""
+def photo_page(photo: Path, out: Path, y: float = .3) -> Path:
+    """写真1枚の投稿用。横1600x900に切り抜くだけ（加工はしない）。y=縦の位置（0=上・1=下。施術の写真は手元が切れないよう下寄り）"""
     out.parent.mkdir(parents=True, exist_ok=True)
-    ImageOps.fit(Image.open(photo).convert("RGB"), (W, H), Image.LANCZOS, centering=(.5, .3)).save(out, "JPEG", quality=90, optimize=True)
+    ImageOps.fit(Image.open(photo).convert("RGB"), (W, H), Image.LANCZOS, centering=(.5, y)).save(out, "JPEG", quality=90, optimize=True)
     return out

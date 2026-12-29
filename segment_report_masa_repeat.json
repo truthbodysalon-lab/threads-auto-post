@@ -1,6 +1,6 @@
 {
   "acct": "masa_repeat",
-  "generated_at": "2026-12-28 10:43",
+  "generated_at": "2026-12-29 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -13,17 +13,17 @@
     ]
   },
   "registry_loaded": 58,
-  "log_entries": 8991,
+  "log_entries": 9001,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 51,
-        "median_views": 7,
-        "mean_views": 7.8,
+        "n": 41,
+        "median_views": 6,
+        "mean_views": 7.9,
         "p90_views": 14.0
       },
-      "immature_excluded_n": 19,
-      "unregistered_n": 51,
+      "immature_excluded_n": 20,
+      "unregistered_n": 41,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -735,13 +735,13 @@
     },
     "14d": {
       "baseline": {
-        "n": 115,
-        "median_views": 10,
-        "mean_views": 11.1,
-        "p90_views": 23.2
+        "n": 107,
+        "median_views": 9,
+        "mean_views": 10.9,
+        "p90_views": 22.8
       },
-      "immature_excluded_n": 19,
-      "unregistered_n": 115,
+      "immature_excluded_n": 20,
+      "unregistered_n": 107,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -1458,7 +1458,7 @@
         "mean_views": 127.1,
         "p90_views": 40.0
       },
-      "immature_excluded_n": 19,
+      "immature_excluded_n": 20,
       "unregistered_n": 221,
       "segment_hook": {
         "R01__low": {
@@ -2636,13 +2636,13 @@
   },
   "past_baseline": null,
   "evidence_7d": {
-    "n": 51,
-    "median_views": 7,
+    "n": 41,
+    "median_views": 6,
     "top": {
       "first_line": "プロフィール設計を毎日やるより、",
       "views": 28,
       "date": "2026-12-25",
-      "days_ago": 3
+      "days_ago": 4
     }
   }
 }

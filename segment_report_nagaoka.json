@@ -1,6 +1,6 @@
 {
   "acct": "nagaoka",
-  "generated_at": "2026-12-28 10:43",
+  "generated_at": "2026-12-29 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -12,18 +12,18 @@
       30
     ]
   },
-  "registry_loaded": 560,
-  "log_entries": 6580,
+  "registry_loaded": 570,
+  "log_entries": 6610,
   "windows": {
     "7d": {
       "baseline": {
-        "n": 156,
-        "median_views": 13.0,
-        "mean_views": 65.7,
-        "p90_views": 171.5
+        "n": 127,
+        "median_views": 13,
+        "mean_views": 69.3,
+        "p90_views": 183.2
       },
-      "immature_excluded_n": 61,
-      "unregistered_n": 155,
+      "immature_excluded_n": 60,
+      "unregistered_n": 126,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -456,13 +456,13 @@
     },
     "14d": {
       "baseline": {
-        "n": 287,
-        "median_views": 18,
-        "mean_views": 70.8,
-        "p90_views": 202.6
+        "n": 288,
+        "median_views": 18.0,
+        "mean_views": 70.6,
+        "p90_views": 202.2
       },
-      "immature_excluded_n": 61,
-      "unregistered_n": 284,
+      "immature_excluded_n": 60,
+      "unregistered_n": 285,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -895,13 +895,13 @@
     },
     "30d": {
       "baseline": {
-        "n": 287,
-        "median_views": 18,
-        "mean_views": 70.8,
-        "p90_views": 202.6
+        "n": 288,
+        "median_views": 18.0,
+        "mean_views": 70.6,
+        "p90_views": 202.2
       },
-      "immature_excluded_n": 61,
-      "unregistered_n": 284,
+      "immature_excluded_n": 60,
+      "unregistered_n": 285,
       "segment_hook": {
         "T1_desk__low": {
           "n": 0,
@@ -1885,19 +1885,19 @@
     "generated": "2026-09-23"
   },
   "evidence_7d": {
-    "n": 156,
-    "median_views": 13.0,
+    "n": 127,
+    "median_views": 13,
     "top": {
       "first_line": "頭痛は体質ではなく、原因があります。",
       "views": 1083,
       "date": "2026-12-22",
-      "days_ago": 6
+      "days_ago": 7
     }
   },
   "type_report": {
     "7d": {
-      "baseline_median": 13.0,
-      "n": 156,
+      "baseline_median": 13,
+      "n": 127,
       "types": {
         "MAE_MAZU": {
           "n": 1,
@@ -1915,9 +1915,9 @@
           "index": 0.69
         },
         "QUESTION": {
-          "n": 6,
-          "median_views": 41.0,
-          "index": 3.15
+          "n": 5,
+          "median_views": 13,
+          "index": 1.0
         },
         "CUSTOMER_VOICE": {
           "n": 0,
@@ -1945,15 +1945,15 @@
           "index": 0.0
         },
         "image": {
-          "n": 6,
-          "median_views": 3.5,
-          "index": 0.27
+          "n": 5,
+          "median_views": 5,
+          "index": 0.38
         }
       }
     },
     "14d": {
-      "baseline_median": 18,
-      "n": 287,
+      "baseline_median": 18.0,
+      "n": 288,
       "types": {
         "MAE_MAZU": {
           "n": 1,
@@ -2008,8 +2008,8 @@
       }
     },
     "30d": {
-      "baseline_median": 18,
-      "n": 287,
+      "baseline_median": 18.0,
+      "n": 288,
       "types": {
         "MAE_MAZU": {
           "n": 1,

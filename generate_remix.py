@@ -76,6 +76,22 @@ def _get_recent_first_lines(acct: str, days: int = 4) -> set:
             pass
     return result
 
+def _posted_first_lines_before(acct: str, today: str) -> set:
+    """today より前に投稿した1文目のset（全期間）。"""
+    pfile = BASE / f"log_{acct}_posted.jsonl"
+    result = set()
+    if not pfile.exists():
+        return result
+    for l in pfile.read_text().splitlines():
+        try:
+            e = json.loads(l)
+        except Exception:
+            continue
+        t = e.get("text") or ""
+        if t and str(e.get("date", "")) < today:
+            result.add(t.split("\n")[0].strip())
+    return result
+
 def _monthly_line_url_count(acct: str, month: str = None) -> int:
     """当月、既に投稿済みのLINE URL付き投稿（lin.ee を含む本文）の本数を数える。
     feedbackルール『masa: LINE URLありは月間2本以下』をバッチ跨ぎで守るための実績カウント。"""
@@ -3986,6 +4002,10 @@ def _insert_segment_tests(posts: list[str], acct: str, today: str, axis: str | N
     per_day = int(cfg.get("per_day", len(share)))
     segments = _rotate_segments(share, per_day, cfg.get("rotation"), day_num, skip_zero=pain_axis)
 
+    # 2026-12-29: 投稿済みの原稿は auto_post が二度と出さない（全期間の重複除外）ため候補から外す。
+    # 外さないと投稿済みが選ばれ続け、テスト投稿が0本になる。当日分は作り直しで入れ替わらないよう残す。
+    used_before_today = _posted_first_lines_before(acct, today)
+
     selected = []
     for seg in segments:
         seg_hook = hook
@@ -3998,32 +4018,38 @@ def _insert_segment_tests(posts: list[str], acct: str, today: str, axis: str | N
                          and v.get("segment") == seg and v.get("hook") == "high" and (v.get("acct") or "masa") == acct)
             if n_low != n_high:
                 seg_hook = "low" if n_low < n_high else "high"
-        pool = _build_segment_candidates(seg, seg_hook, all_hypotheses, acct)
         chosen = None
-        while pool:
-            cand = _pick_segment_candidate(seg, seg_hook, pool, registry, today_date, acct)
-            if cand is None:
+        # 決めたhookの未投稿原稿が尽きたら、もう一方のhookから出す（0本にしない・2026-12-29）
+        for try_hook in (seg_hook, "high" if seg_hook == "low" else "low"):
+            pool = [c for c in _build_segment_candidates(seg, try_hook, all_hypotheses, acct)
+                    if c["text"].split("\n")[0].strip() not in used_before_today]
+            while pool:
+                cand = _pick_segment_candidate(seg, try_hook, pool, registry, today_date, acct)
+                if cand is None:
+                    break
+                text = cand["text"]
+                if acct == "masa":
+                    ng = _is_masa_sales_ng(text) or _is_ng(text) or not _masa_len_ok(text) or _is_abstract_masa(text)
+                    if pain_axis:
+                        ng = ng or _is_masa_yokokoku_ng(text) \
+                            or (axis_name == "insta_pain" and not _is_insta_theme(text)) \
+                            or not _inspect_ok(text, "masa", log=False)
+                else:
+                    # truth/nagaoka: 面談・金額NG(_is_masa_sales_ng)は対象外。
+                    # 代わりに症状不整合(_is_ngが内包する_is_incoherent)と
+                    # 整体予約導線ルール違反(_is_seitai_reserve_violation)を検査する。
+                    ng = _is_ng(text) or _is_seitai_reserve_violation(text) or len(text) > 250
+                if cand["source"] == "hypo" and not ng:
+                    ng = not _hypothesis_first_line_names_segment(text)
+                if ng:
+                    # NG候補は除外して次点へ（仮説投稿がNGなら固定テンプレへフォールバックする）
+                    pool = [c for c in pool if c is not cand]
+                    continue
+                chosen = cand
                 break
-            text = cand["text"]
-            if acct == "masa":
-                ng = _is_masa_sales_ng(text) or _is_ng(text) or not _masa_len_ok(text) or _is_abstract_masa(text)
-                if pain_axis:
-                    ng = ng or _is_masa_yokokoku_ng(text) \
-                        or (axis_name == "insta_pain" and not _is_insta_theme(text)) \
-                        or not _inspect_ok(text, "masa", log=False)
-            else:
-                # truth/nagaoka: 面談・金額NG(_is_masa_sales_ng)は対象外。
-                # 代わりに症状不整合(_is_ngが内包する_is_incoherent)と
-                # 整体予約導線ルール違反(_is_seitai_reserve_violation)を検査する。
-                ng = _is_ng(text) or _is_seitai_reserve_violation(text) or len(text) > 250
-            if cand["source"] == "hypo" and not ng:
-                ng = not _hypothesis_first_line_names_segment(text)
-            if ng:
-                # NG候補は除外して次点へ（仮説投稿がNGなら固定テンプレへフォールバックする）
-                pool = [c for c in pool if c is not cand]
-                continue
-            chosen = cand
-            break
+            if chosen is not None:
+                seg_hook = try_hook
+                break
         if chosen is None:
             # 候補プールが空（truth/nagaokaのプレースホルダ段階等）またはNG全滅の層は
             # スキップし、生成全体は落とさない。

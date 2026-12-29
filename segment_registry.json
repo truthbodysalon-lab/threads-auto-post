@@ -2688,7 +2688,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 8,
-    "created": "2026-12-23",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "【抱っこで肩がつらいママの習慣6選】": {
@@ -2769,7 +2769,7 @@
   "毎回「次はどうします？」と聞いている院長へ。": {
     "segment": "R01",
     "hook": "high",
-    "created": "2026-10-07",
+    "created": "2026-12-30",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -3511,7 +3511,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 11,
-    "created": "2026-12-22",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "インスタで、「DMください」だけで動かしている院長へ。": {
@@ -4232,7 +4232,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 29,
-    "created": "2026-12-19",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "【頭痛を遠ざける朝の習慣7選】": {
@@ -5758,7 +5758,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 36,
-    "created": "2026-12-18",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "【座った後に腰が伸びない人の習慣6選】": {
@@ -6787,14 +6787,14 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 10,
-    "created": "2026-12-21"
+    "created": "2026-12-30"
   },
   "ハイライトを、後回しにしない。": {
     "segment": "PRESENT_CTA",
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 11,
-    "created": "2026-11-30"
+    "created": "2026-12-30"
   },
   "自己紹介の1行目は、名刺です。": {
     "segment": "INSTA_EASY",
@@ -8332,7 +8332,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 11,
-    "created": "2026-12-23"
+    "created": "2026-12-30"
   },
   "インスタで予約を増やすのに、新しい機能は要りません。": {
     "segment": "WIN_HOOK",
@@ -9352,7 +9352,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 10,
-    "created": "2026-12-23"
+    "created": "2026-12-30"
   },
   "写真を並べれば、動画は撮らなくていい。": {
     "segment": "INSTA_EASY",
@@ -9756,7 +9756,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 20,
-    "created": "2026-12-14",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "車を降りたら、まず肩を耳から遠ざけて落としてみて。": {
@@ -13861,7 +13861,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "hatsukai-nagare-A",
-    "created": "2026-12-20",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "Googleマップで選ばれるお店の写真は、これです。": {
@@ -13992,7 +13992,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "photo-B",
-    "created": "2026-12-21",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "ストーリーズで反応が来るのは、": {
@@ -14006,7 +14006,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "ichi-joho-b",
-    "created": "2026-12-22",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "リールは、冒頭1秒に": {
@@ -14027,7 +14027,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "ai-caption-A",
-    "created": "2026-12-21",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "見附市で肩こりに悩んでいる看護師さんへ": {
@@ -14183,7 +14183,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "hozon-B",
-    "created": "2026-12-22",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "ストーリーズから予約を取りたいなら、": {
@@ -14393,7 +14393,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 46,
-    "created": "2026-12-17",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "見附市で肩こりに悩んでいる40代の女性へ": {
@@ -14463,7 +14463,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 51,
-    "created": "2026-12-17",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるママさんへ": {
@@ -14969,7 +14969,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 53,
-    "created": "2026-12-07",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいるデスクワークの方必見": {
@@ -15139,7 +15139,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 59,
-    "created": "2026-12-07",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "吹雪の運転のあと、首がガチガチになる人へ。": {
@@ -15839,7 +15839,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "repeat-A",
-    "created": "2026-12-20",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "お客様がインスタで予約したくなるハイライトは、これです。": {
@@ -15888,14 +15888,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w40-zutsu-a-kashiwazaki",
-    "created": "2026-12-12",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "雪の予報を見ると、肩に力が入る人いますか？": {
     "segment": "WEATHER",
     "hook": "type",
     "variant": 33,
-    "created": "2026-12-12",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "雪道を歩いた日は、肩までこわばる人いますか？": {
@@ -16520,7 +16520,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "douga_koukoku",
     "variant": "DK06",
-    "created": "2026-12-16",
+    "created": "2026-12-30",
     "acct": "masa"
   },
   "長岡市で、クリスマスの準備をしながら": {
@@ -17338,7 +17338,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-zutsu-b-ojiya",
-    "created": "2026-12-29",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる50代の女性必見": {
@@ -17863,7 +17863,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N200",
-    "created": "2026-12-29",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "長岡の年末の買い出し": {
@@ -18003,7 +18003,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-me-a-mitsuke",
-    "created": "2026-12-27",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "長岡市の工場で下を向いて作業して": {
@@ -18168,7 +18168,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N186",
-    "created": "2026-12-28",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "長岡市で重い箱を運ぶ仕事をして": {
@@ -18182,7 +18182,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N209",
-    "created": "2026-12-28",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "見附市で目の疲れに悩んでいるママさんへ": {
@@ -18573,7 +18573,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "shosetsu",
     "variant": "S42c",
-    "created": "2026-12-29",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "お味噌汁の味噌は、地元の": {
@@ -18652,5 +18652,121 @@
     "variant": "S67b",
     "created": "2026-12-29",
     "acct": "nagaoka"
+  },
+  "抱っこのあと首がつらいママへ。": {
+    "segment": "T3",
+    "hook": "low",
+    "created": "2026-12-30",
+    "acct": "truth",
+    "variant": null,
+    "hypothesis_id": "DR1229_T3"
+  },
+  "三条市で目の疲れに悩んでいる看護師さん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-me-a-sanjo",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡市で雪の夜、除雪の当番を思って": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N151",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡市で雨の日に傘と荷物を持つと": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N201",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡市で整体院をやっている私のお願いは": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O117",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "いろいろ試しても体の不調が変わらない、という方へ。": {
+    "segment": "OWNER_VOICE",
+    "hook": "自分の経験",
+    "variant": "OV-G06",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "背中の張りが、首や肩に出てくることもあります。": {
+    "segment": "OWNER_VOICE",
+    "hook": "考え方",
+    "variant": "OV-K09",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "頭痛で病院に行くのを迷っている方へ。": {
+    "segment": "OWNER_VOICE",
+    "hook": "向き合い方",
+    "variant": "OV-H10",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "新しいことを始めるのがおっくうな方へ。": {
+    "segment": "OWNER_VOICE",
+    "hook": "人柄",
+    "variant": "OV-J09",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "僕が何も気づかずにあきらめていたら、まだ体の不調に悩んでいたかもしれません。": {
+    "segment": "OWNER_VOICE",
+    "hook": "自分の経験",
+    "variant": "OV-G07",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "年末の準備で、自分の肩は後回しになっていませんか？": {
+    "segment": "T3",
+    "hook": "low",
+    "created": "2026-12-30",
+    "acct": "nagaoka",
+    "variant": null,
+    "hypothesis_id": "DR1229_N3"
+  },
+  "新潟の年越しの食卓": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "shiozake",
+    "variant": "S52a",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "大手通側のスカイデッキ": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "nagaokaeki",
+    "variant": "S36c",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "長岡の冬の鍋に": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "nabe",
+    "variant": "S61a",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "長岡の図書館は、借りる派？": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "miraie",
+    "variant": "S39b",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "【インスタの案内が伝わらない店主さんへ】": {
+    "segment": "I12",
+    "hook": "low",
+    "created": "2026-12-30",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP93"
   }
 }

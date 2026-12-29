@@ -1,9 +1,9 @@
 {
   "account": "@masahide_takahashi_",
-  "updated_at": "2026-12-29 12:46",
+  "updated_at": "2026-12-29 13:04",
   "total_posts": 200,
   "total_likes": 10,
-  "total_views": 3567,
+  "total_views": 3569,
   "total_replies": 310,
   "avg_likes": 0.05,
   "avg_views": 17.84,
@@ -55,7 +55,7 @@
     {
       "text": "実はコツコツKindleで本出版してるんですけど\nこれがちゃっかり売れてるんですよね。\n\n本当に雀の涙ですけど馬鹿にならないですね。",
       "likes": 0,
-      "views": 15,
+      "views": 17,
       "replies": 0,
       "date": "2026-12-29"
     },
@@ -199,7 +199,7 @@
     "50〜100字": {
       "count": 90,
       "avg_likes": 0.01,
-      "avg_views": 16.68
+      "avg_views": 16.7
     },
     "〜50字": {
       "count": 66,

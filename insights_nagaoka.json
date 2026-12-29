@@ -1,19 +1,19 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-29 12:45",
+  "updated_at": "2026-12-29 13:03",
   "total_posts": 200,
   "total_likes": 4,
-  "total_views": 11898,
-  "total_replies": 290,
+  "total_views": 11894,
+  "total_replies": 289,
   "avg_likes": 0.02,
-  "avg_views": 59.49,
+  "avg_views": 59.47,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.02,
   "top10_by_likes": [
     {
       "text": "長生橋の形を見ると\n長岡だなと感じる人いますか？",
       "likes": 3,
-      "views": 1180,
+      "views": 1182,
       "replies": 2,
       "date": "2026-12-28"
     },
@@ -25,16 +25,23 @@
       "date": "2026-12-27"
     },
     {
-      "text": "首や肩のことで気になる点がある方へ、整体院からの読み物です。\n\nくわしくはnoteにまとめました。返信欄からどうぞ。",
+      "text": "学生の頃、長岡で\nバス通学していた人いますか？",
       "likes": 0,
       "views": 0,
       "replies": 1,
       "date": "2026-12-29"
     },
     {
+      "text": "首や肩のことで気になる点がある方へ、整体院からの読み物です。\n\nくわしくはnoteにまとめました。返信欄からどうぞ。",
+      "likes": 0,
+      "views": 1,
+      "replies": 1,
+      "date": "2026-12-29"
+    },
+    {
       "text": "大掃除を始める前に、まず両肩を後ろに一周ゆっくり回してみて。\n固いまま高い所に手を伸ばすと、首の横が張ることがあります。\nご予約はプロフィールのリンクから。",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "replies": 0,
       "date": "2026-12-29"
     },
@@ -72,19 +79,12 @@
       "views": 15,
       "replies": 3,
       "date": "2026-12-29"
-    },
-    {
-      "text": "長岡市で首こりのご相談が増えてます。\nデスクワークが続いているサインです。",
-      "likes": 0,
-      "views": 5,
-      "replies": 2,
-      "date": "2026-12-28"
     }
   ],
   "top10_by_views": [
     {
       "text": "長生橋の形を見ると\n長岡だなと感じる人いますか？",
-      "views": 1180,
+      "views": 1182,
       "likes": 3,
       "date": "2026-12-28"
     },
@@ -196,15 +196,15 @@
     }
   ],
   "performance_by_length": {
-    "50〜100字": {
-      "count": 97,
-      "avg_likes": 0.0,
-      "avg_views": 26.28
-    },
     "〜50字": {
-      "count": 95,
+      "count": 96,
       "avg_likes": 0.04,
-      "avg_views": 97.71
+      "avg_views": 96.71
+    },
+    "50〜100字": {
+      "count": 96,
+      "avg_likes": 0.0,
+      "avg_views": 26.49
     },
     "100〜150字": {
       "count": 6,

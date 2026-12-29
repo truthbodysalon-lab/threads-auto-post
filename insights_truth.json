@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-29 12:44",
+  "updated_at": "2026-12-29 13:01",
   "total_posts": 200,
   "total_likes": 1,
-  "total_views": 16180,
-  "total_replies": 284,
+  "total_views": 16196,
+  "total_replies": 286,
   "avg_likes": 0.01,
-  "avg_views": 80.9,
+  "avg_views": 80.98,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
@@ -18,16 +18,23 @@
       "date": "2026-12-26"
     },
     {
+      "text": "三条市で肩こりに悩んでいる立ち仕事の方必見\nその肩こり、もむ前にできることがあります。",
+      "likes": 0,
+      "views": 0,
+      "replies": 2,
+      "date": "2026-12-29"
+    },
+    {
       "text": "長岡市で犬の散歩から帰ってくると\n片方の肩が重い人いませんか？",
       "likes": 0,
-      "views": 2,
+      "views": 17,
       "replies": 2,
       "date": "2026-12-29"
     },
     {
       "text": "頭痛薬を飲む前に、まず食事の間があきすぎていないか確かめてみて。\n忙しくて昼を抜くと、夕方に頭が重くなることがあります。",
       "likes": 0,
-      "views": 247,
+      "views": 284,
       "replies": 0,
       "date": "2026-12-29"
     },
@@ -71,13 +78,6 @@
       "likes": 0,
       "views": 3,
       "replies": 1,
-      "date": "2026-12-28"
-    },
-    {
-      "text": "長岡市で首と肩をみている整体師ですが\n気を張る日ほど、肩は上がったままになります。",
-      "likes": 0,
-      "views": 6,
-      "replies": 2,
       "date": "2026-12-28"
     }
   ],
@@ -197,14 +197,14 @@
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 101,
+      "count": 102,
       "avg_likes": 0.0,
-      "avg_views": 58.89
+      "avg_views": 58.46
     },
     "50〜100字": {
-      "count": 88,
+      "count": 87,
       "avg_likes": 0.0,
-      "avg_views": 103.18
+      "avg_views": 104.38
     },
     "150字以上": {
       "count": 2,

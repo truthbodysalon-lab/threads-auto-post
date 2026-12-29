@@ -1019,6 +1019,11 @@
       "date": "2026-12-28",
       "followers": 1421,
       "delta": 1
+    },
+    {
+      "date": "2026-12-29",
+      "followers": 1423,
+      "delta": 2
     }
   ],
   "masa": [
@@ -2041,6 +2046,11 @@
       "date": "2026-12-28",
       "followers": 231,
       "delta": 0
+    },
+    {
+      "date": "2026-12-29",
+      "followers": 232,
+      "delta": 1
     }
   ],
   "nagaoka": [
@@ -3027,6 +3037,11 @@
     {
       "date": "2026-12-28",
       "followers": 551,
+      "delta": 1
+    },
+    {
+      "date": "2026-12-29",
+      "followers": 552,
       "delta": 1
     }
   ]

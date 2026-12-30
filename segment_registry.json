@@ -2408,7 +2408,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 30,
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "【水をほとんど飲まない人が始める習慣7選】": {
@@ -4015,7 +4015,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 13,
-    "created": "2026-12-23",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "インスタ運用で、100点にならないと出せない院長へ質問です。": {
@@ -6266,7 +6266,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 12,
-    "created": "2026-12-24",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "【重い荷物をよく持つ人の習慣5選】": {
@@ -7118,7 +7118,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 7,
-    "created": "2026-11-27"
+    "created": "2026-12-31"
   },
   "ハッシュタグは、3個から始めて足ります。": {
     "segment": "INSTA_EASY",
@@ -7520,7 +7520,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 5,
-    "created": "2026-12-23"
+    "created": "2026-12-31"
   },
   "ネタが尽きたのは、あなたが飽きたから。": {
     "segment": "HAKASE",
@@ -8169,7 +8169,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 8,
-    "created": "2026-12-24"
+    "created": "2026-12-31"
   },
   "フォロワーが増えない店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -8181,7 +8181,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 9,
-    "created": "2026-12-24"
+    "created": "2026-12-31"
   },
   "インスタを続けるのに、新しいネタは要りません。": {
     "segment": "WIN_HOOK",
@@ -8775,7 +8775,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 11,
-    "created": "2026-12-13",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "今日は一度でも、肩を落としましたか？": {
@@ -9447,7 +9447,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 35,
-    "created": "2026-12-18",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "頭痛薬を飲んだ時間を、スマホにメモしてみて。": {
@@ -10007,7 +10007,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 15,
-    "created": "2026-12-15",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "仕事の合間に、肩が上がっていると気づく人いますか？": {
@@ -12910,7 +12910,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "catch_copy",
     "variant": "CC03",
-    "created": "2026-12-17",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "柏崎市で首こりに悩んでいる看護師さん必見": {
@@ -13007,7 +13007,7 @@
   "肩が重い夕方に、つい強い言い方になる方へ。": {
     "segment": "T4",
     "hook": "high",
-    "created": "2026-12-15",
+    "created": "2026-12-31",
     "acct": "nagaoka",
     "variant": null,
     "hypothesis_id": "SN07_nagaoka"
@@ -14265,7 +14265,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "ai-reel-a",
-    "created": "2026-12-22",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "ストーリーズが毎日続く1日の出し方は、これです。": {
@@ -14279,7 +14279,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "hashtag-A",
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "インスタのコメントに返すときの一言は、これです。": {
@@ -14372,7 +14372,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "feed-9mai-b",
-    "created": "2026-12-23",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "起き上がる前に、まず両肩を布団に預けてみて。": {
@@ -14593,7 +14593,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "profile-B",
-    "created": "2026-12-23",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "年末年始の営業時間は、": {
@@ -14635,7 +14635,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 47,
-    "created": "2026-12-18",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今日いちばん長く座った時間を思い出してみて。": {
@@ -14766,7 +14766,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "kotei-B",
-    "created": "2026-12-23",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "日にちを出しても「また連絡します」と言われたら、": {
@@ -15090,7 +15090,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w40-kubi-b-mitsuke",
-    "created": "2026-12-07",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいる介護のお仕事の方へ": {
@@ -15239,7 +15239,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 43,
-    "created": "2026-12-08",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "【インスタの見られ方を直す3ステップ】": {
@@ -15395,7 +15395,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 50,
-    "created": "2026-12-09",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今日お茶やコーヒーだけで過ごしていないか確かめてみて。": {
@@ -15480,7 +15480,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "kuchikomi-henshin-A",
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "masa"
   },
   "インスタに使う時間は、": {
@@ -16485,7 +16485,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-kaigo-zutsu-a-kashiwazaki",
-    "created": "2026-12-15",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいる介護のお仕事の方必見": {
@@ -17576,14 +17576,14 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-me-b-sanjo",
-    "created": "2026-12-26",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "小国に和紙の里があること": {
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "oguni",
     "variant": "S45a",
-    "created": "2026-12-26",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "長岡で野菜を買うなら": {
@@ -17919,7 +17919,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N197",
-    "created": "2026-12-27",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市の介護の現場で体を支えたあと": {
@@ -18210,7 +18210,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "omoide",
     "variant": "S72a",
-    "created": "2026-12-28",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "長岡市の農家で機械に乗った日は": {
@@ -18444,7 +18444,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O106",
-    "created": "2026-12-29",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市で車を洗った休日の夕方に": {
@@ -18859,7 +18859,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-me-b-ojiya",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる車通勤の方へ": {
@@ -18968,5 +18968,90 @@
     "axis": "insta_pain",
     "variant": null,
     "hypothesis_id": "IP35"
+  },
+  "年末の立ち仕事が続く方へ。": {
+    "segment": "T4",
+    "hook": "high",
+    "created": "2026-12-31",
+    "acct": "truth",
+    "variant": null,
+    "hypothesis_id": "DR1229_T4"
+  },
+  "長岡市の実家の片づけをした日に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N179",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "長岡市の学校の参観日から帰ると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N187",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "長岡市で冬の朝のお弁当作りに": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N129",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "長岡市で親の通院に付き添った日": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N177",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "昔のけがを、今の肩こりと関係ないと思っている方へ。": {
+    "segment": "OWNER_VOICE",
+    "hook": "考え方",
+    "variant": "OV-K10",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "僕が目指しているのは、不調のために通うだけではない場所です。": {
+    "segment": "OWNER_VOICE",
+    "hook": "向き合い方",
+    "variant": "OV-H11",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "開業したころの僕は、伝えたいことをうまく言葉にできませんでした。": {
+    "segment": "OWNER_VOICE",
+    "hook": "人柄",
+    "variant": "OV-J11",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "僕が今の施術に出会ったのは、自分の不調を何とかしたくて方法を探していた時です。": {
+    "segment": "OWNER_VOICE",
+    "hook": "自分の経験",
+    "variant": "OV-G08",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "長岡の家の冬は、こたつと": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "kotatsu",
+    "variant": "S67a",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "関原の県立歴史博物館": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "rekishihaku",
+    "variant": "S40a",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "新潟の大みそか、年をまたぐ": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "hatsumode",
+    "variant": "S73b",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
   }
 }

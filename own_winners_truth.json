@@ -1,19 +1,19 @@
 {
  "account": "truth",
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3267,
- "own_posts": 68,
+ "fetched_posts": 3248,
+ "own_posts": 69,
  "classification": {
-  "exact_body80": 3173,
-  "OWN": 68,
+  "exact_body80": 3153,
+  "OWN": 69,
   "exact_line1": 16,
   "skeleton": 4,
   "tail_sig": 6
  },
- "account_median_views": 31.0,
- "winner_threshold": 46.5,
+ "account_median_views": 36.0,
+ "winner_threshold": 54.0,
  "winners": [
   {
    "id": "18125202077514991",
@@ -27,6 +27,18 @@
    ],
    "repeats_in_window": 1,
    "text": "長岡市でランチ行くなら\nここがオススメ！\nって場所どこですか？"
+  },
+  {
+   "id": "17899462680437523",
+   "views": 943,
+   "date": "2026-12-29",
+   "media": "TEXT_POST",
+   "first_line": "開志国際ウィンターカップ",
+   "labels": [
+    "短文"
+   ],
+   "repeats_in_window": 1,
+   "text": "開志国際ウィンターカップ\n優勝おめでとう！！！"
   },
   {
    "id": "17896381050611682",
@@ -206,7 +218,7 @@
   },
   {
    "id": "18141974752787926",
-   "views": 143,
+   "views": 144,
    "date": "2026-12-28",
    "media": "TEXT_POST",
    "first_line": "今日は嫁ちゃんとランチでしたが",
@@ -376,19 +388,6 @@
    ],
    "repeats_in_window": 1,
    "text": "これはショックだった、、、"
-  },
-  {
-   "id": "18174726736486111",
-   "views": 50,
-   "date": "2026-12-25",
-   "media": "TEXT_POST",
-   "first_line": "タモリさんMステ卒業",
-   "labels": [
-    "開いた問い",
-    "短文"
-   ],
-   "repeats_in_window": 1,
-   "text": "タモリさんMステ卒業\n次の司会誰やるのかな？？"
   }
  ]
 }

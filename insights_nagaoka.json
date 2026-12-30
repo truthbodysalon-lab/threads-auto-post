@@ -1,19 +1,19 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2026-12-30 10:55",
+  "updated_at": "2026-12-30 11:17",
   "total_posts": 200,
   "total_likes": 4,
-  "total_views": 10826,
-  "total_replies": 278,
+  "total_views": 10825,
+  "total_replies": 279,
   "avg_likes": 0.02,
-  "avg_views": 54.13,
+  "avg_views": 54.12,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.02,
   "top10_by_likes": [
     {
       "text": "長生橋の形を見ると\n長岡だなと感じる人いますか？",
       "likes": 3,
-      "views": 1265,
+      "views": 1267,
       "replies": 2,
       "date": "2026-12-28"
     },
@@ -25,9 +25,16 @@
       "date": "2026-12-27"
     },
     {
-      "text": "年末の準備で、自分の肩は後回しになっていませんか？\n当院はお子さま連れでも来院できます。",
+      "text": "寝ても取れない肩の重さ、\n実は睡眠不足が原因のことがほとんどです。",
       "likes": 0,
       "views": 0,
+      "replies": 3,
+      "date": "2026-12-30"
+    },
+    {
+      "text": "年末の準備で、自分の肩は後回しになっていませんか？\n当院はお子さま連れでも来院できます。",
+      "likes": 0,
+      "views": 1,
       "replies": 0,
       "date": "2026-12-30"
     },
@@ -72,19 +79,12 @@
       "views": 10,
       "replies": 2,
       "date": "2026-12-29"
-    },
-    {
-      "text": "水分が足りていない人は、肩と首の張りの合図を見逃していないですか？\n肩が耳に近づいたら、原因を整える時間の合図です。",
-      "likes": 0,
-      "views": 20,
-      "replies": 2,
-      "date": "2026-12-29"
     }
   ],
   "top10_by_views": [
     {
       "text": "長生橋の形を見ると\n長岡だなと感じる人いますか？",
-      "views": 1265,
+      "views": 1267,
       "likes": 3,
       "date": "2026-12-28"
     },
@@ -197,9 +197,9 @@
   ],
   "performance_by_length": {
     "〜50字": {
-      "count": 96,
+      "count": 97,
       "avg_likes": 0.04,
-      "avg_views": 88.65
+      "avg_views": 87.76
     },
     "100〜150字": {
       "count": 9,
@@ -207,9 +207,9 @@
       "avg_views": 7.67
     },
     "50〜100字": {
-      "count": 93,
+      "count": 92,
       "avg_likes": 0.0,
-      "avg_views": 24.06
+      "avg_views": 24.28
     },
     "150字以上": {
       "count": 2,

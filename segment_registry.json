@@ -2461,7 +2461,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 40,
-    "created": "2026-12-20",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "【スマホ首を防ぐ習慣6選】": {
@@ -3763,7 +3763,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 22,
-    "created": "2026-12-22",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "インスタ運用で、他店のアカウントと比べて、怖くなる院長へ質問です。": {
@@ -4497,7 +4497,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 47,
-    "created": "2026-12-13",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "『年齢のせいだと、半分あきらめていた』という声を、よく聞きます。": {
@@ -5751,7 +5751,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 13,
-    "created": "2026-12-23",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "【猫背が気になる人の習慣6選】": {
@@ -5832,7 +5832,7 @@
   "説明が丁寧すぎる院長へ。": {
     "segment": "R01",
     "hook": "high",
-    "created": "2026-10-13",
+    "created": "2026-12-30",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6433,7 +6433,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 15,
-    "created": "2026-12-29"
+    "created": "2026-12-30"
   },
   "ぶっちゃけ、次に何を出すかの答えは、過去の投稿にあります。": {
     "segment": "PRESENT_CTA",
@@ -8193,7 +8193,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 2,
-    "created": "2026-12-17",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "頭痛が出る前の合図を、薬を飲む前に探してみて。": {
@@ -8320,7 +8320,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 9,
-    "created": "2026-11-27"
+    "created": "2026-12-30"
   },
   "ストーリーズが続かない店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -8659,7 +8659,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 12,
-    "created": "2026-12-23"
+    "created": "2026-12-30"
   },
   "リールを始めるのに、新しい機材は要りません。": {
     "segment": "WIN_HOOK",
@@ -8677,7 +8677,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 26,
-    "created": "2026-12-17",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "頭痛薬の箱が空になるのが早くなったら、薬のほかの原因も探すタイミングです。": {
@@ -9903,7 +9903,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 13,
-    "created": "2026-12-14",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "風が強い日に、首がこわばる人いますか？": {
@@ -9994,7 +9994,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 14,
-    "created": "2026-12-23"
+    "created": "2026-12-30"
   },
   "仕事の合間に、首を回したのはいつですか？": {
     "segment": "QUESTION",
@@ -15004,7 +15004,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 56,
-    "created": "2026-12-07",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "インスタが続かないのは、意志の弱さではありません。": {
@@ -15297,7 +15297,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 39,
-    "created": "2026-12-08",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "子どもの行事の前に、頭痛薬の残りを数えていませんか？": {
@@ -15802,7 +15802,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 45,
-    "created": "2026-12-12",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "長靴をはく前に、まず首をゆっくり左右に向けてみて。": {
@@ -16711,7 +16711,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-kubi-a-mitsuke",
-    "created": "2026-12-17",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるデスクワークの方必見": {
@@ -17569,7 +17569,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N162",
-    "created": "2026-12-28",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる立ち仕事の方へ": {
@@ -17667,7 +17667,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N134",
-    "created": "2026-12-28",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず鏡で肩の高さを見てみて。": {
@@ -17702,7 +17702,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hogen",
     "variant": "S71c",
-    "created": "2026-12-26",
+    "created": "2026-12-30",
     "acct": "nagaoka"
   },
   "雪かきに出る前に、まず腕を大きく回してみて。": {
@@ -17884,7 +17884,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w50-me-b-sanjo",
-    "created": "2026-12-27",
+    "created": "2026-12-30",
     "acct": "truth"
   },
   "柏崎市で目の疲れに悩んでいるママさん必見": {
@@ -18768,5 +18768,77 @@
     "axis": "insta_pain",
     "variant": null,
     "hypothesis_id": "IP93"
+  },
+  "長岡市から東京へ日帰りした夜に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N184",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡市で親戚の集まりの準備をすると": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N205",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "小千谷市で目の疲れに悩んでいる介護のお仕事の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-me-b-ojiya",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡市で雪かき道具を片付けたあと": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N149",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡市で眠りと肩こりをみている院長ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O119",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "柏崎市で目の疲れに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-me-a-kashiwazaki",
+    "created": "2026-12-30",
+    "acct": "truth"
+  },
+  "長岡の冬の食卓に": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "tsukemono",
+    "variant": "S57a",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "火焔型土器は長岡で出たと": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "rekishihaku",
+    "variant": "S40b",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "冬の長岡の買い物は": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "kaimono",
+    "variant": "S60b",
+    "created": "2026-12-30",
+    "acct": "nagaoka"
+  },
+  "【プロフィール3行の3ステップ】": {
+    "segment": "I12",
+    "hook": "low",
+    "created": "2026-12-30",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "IP34"
   }
 }

@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2026-12-30 10:54",
+  "updated_at": "2026-12-30 11:16",
   "total_posts": 200,
   "total_likes": 1,
-  "total_views": 17840,
+  "total_views": 17923,
   "total_replies": 274,
   "avg_likes": 0.01,
-  "avg_views": 89.2,
+  "avg_views": 89.61,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.01,
   "top10_by_likes": [
@@ -20,14 +20,14 @@
     {
       "text": "整体に行くほどなのか、まだ迷っている方へ。\nいまの症状をLINEで送ってもらえれば、来院が必要かどうかも正直にお答えします。",
       "likes": 0,
-      "views": 0,
+      "views": 9,
       "replies": 2,
       "date": "2026-12-30"
     },
     {
       "text": "抱っこのあと首がつらいママへ。\n下ろしたら、肩を後ろに一度回してみてください。",
       "likes": 0,
-      "views": 1,
+      "views": 72,
       "replies": 0,
       "date": "2026-12-30"
     },
@@ -138,7 +138,7 @@
     },
     {
       "text": "長岡市の図書館や喫茶店で読書すると\n首が下がる人いませんか？",
-      "views": 351,
+      "views": 352,
       "likes": 0,
       "date": "2026-12-29"
     }
@@ -199,12 +199,12 @@
     "50〜100字": {
       "count": 87,
       "avg_likes": 0.0,
-      "avg_views": 104.05
+      "avg_views": 104.17
     },
     "〜50字": {
       "count": 100,
       "avg_likes": 0.0,
-      "avg_views": 73.83
+      "avg_views": 74.55
     },
     "100〜150字": {
       "count": 11,

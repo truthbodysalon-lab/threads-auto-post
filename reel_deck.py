@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""反応が良かったリールの中身を、Threadsの解説画像（横1600x900・5〜7枚）にして描く（2026-12-29 masa指示
+"""反応が良かったリールの中身を、Threadsの解説画像（横1600x1200＝4:3・5〜9枚）にして描く（2026-12-29 masa指示
 「最後アカウントのフォロー誘導をCTAにして」「リール投稿で反応良かったやつを解説画像で解説するようにして」）。
 
 中身は reel_decks.json（1本＝1つの解説）。最後のページは必ずフォローのお願い（このファイルが自動で付ける）。
@@ -19,7 +19,8 @@ from zutsu_figure import _font, draw_lines, fit_text
 
 BANK = Path(__file__).parent / "reel_decks.json"
 BODY_H = H - BAND
-PANEL = 720      # 右の写真の幅
+HEAD = 224       # 見出しの帯の高さ
+PANEL = 700      # 右の写真の幅
 FOLLOW = {       # 最後のページ。毎日投稿しているのは事実（1日10〜30本）
     "truth": ("@truth_body_salon", ["整体師の本音と、", "*自分でできる体のケア*を", "毎日投稿しています"]),
     "nagaoka": ("@truth_nagaoka", ["首・肩がつらい人へ", "*今日できること*を", "毎日投稿しています"]),
@@ -27,6 +28,9 @@ FOLLOW = {       # 最後のページ。毎日投稿しているのは事実（1
     "diet": ("@truth_nagaoka_daietto", ["がまんしない", "*食べ方のコツ*を", "毎日投稿しています"]),
     "masa": ("@masahide_takahashi_", ["小さなお店の", "*集客のコツ*を", "毎日投稿しています"]),
 }
+# 表紙は写真を縦長に切り抜くので、人や手が真ん中にない写真は横の位置を決めておく（0=左・1=右。書いていない写真は真ん中）
+FOCUS_X = {"neck_m1": 1, "neck_m2": .92, "neck_m3": .05, "neck_m4": .1, "neck_w1": .76, "neck_w2": .75, "counsel_m": .26,
+           "treat_m1": .72, "head_3": .57, "head_4": .65, "yubi": .25, "senaka": .35}
 LIMITS = {"kick": 14, "row": 12, "say": 14, "sub": 44, "head": 16, "body": 78, "item": 22, "step": 30, "side": 9, "vbody": 40}
 
 
@@ -148,7 +152,7 @@ def panel(img, d, t, pic: Path | None, pose: str, focus=(.5, .35), x0: int = W -
         d.rectangle([x0, 0, W, BODY_H - 1], fill=t["bg"])
         d.polygon([(x0 - 2, 0), (x0 + 74, 0), (x0 - 2, BODY_H)], fill=t["main"])
         d.line([(x0 + 74, 0), (x0 - 2, BODY_H)], fill=t["acc"], width=10)
-        _char(img, t, pose, (x0 + 40 + W) // 2, 730)
+        _char(img, t, pose, (x0 + 40 + W) // 2, 960)
     d.rectangle([0, BODY_H, W, H], fill=t["main"])   # 帯は写真の上に描き直す
 
 
@@ -160,21 +164,21 @@ def bright(t) -> tuple:
 def band(d, t, page, total, last=False):
     d.rectangle([0, BODY_H, W, H], fill=t["main"])
     d.rectangle([0, BODY_H, W, BODY_H + 5], fill=t["acc"])
-    d.text((56, BODY_H + BAND // 2 + 2), t["name"], font=_font(36), fill=WHITE, anchor="lm")
-    d.text((W - 56, BODY_H + BAND // 2 + 2), f"{page} / {total}" + ("" if last else "　›"), font=_font(36), fill=WHITE, anchor="rm")
+    d.text((56, BODY_H + BAND // 2 + 2), t["name"], font=_font(42), fill=WHITE, anchor="lm")
+    d.text((W - 56, BODY_H + BAND // 2 + 2), f"{page} / {total}" + ("" if last else "　›"), font=_font(42), fill=WHITE, anchor="rm")
 
 
 def p_cover(e, t, total):
     img, d = _base(t, 1, total)
     x0 = W - PANEL
     d.rectangle([0, 0, W, BODY_H - 1], fill=t["main"])
-    panel(img, d, t, picture(e["cover"].get("pic")), e["cover"].get("pose", "think"), (.5, e["cover"].get("fy", .3)))
-    y = rows_block(d, 60, BODY_H // 2 + 50, e["cover"]["rows"], x0 - 70, 560, WHITE, bright(t), range(132, 71, -4))
+    panel(img, d, t, picture(e["cover"].get("pic")), e["cover"].get("pose", "think"), (e["cover"].get("fx", FOCUS_X.get(e["cover"].get("pic"), .5)), e["cover"].get("fy", .3)))
+    y = rows_block(d, 60, BODY_H // 2 + 56, e["cover"]["rows"], x0 - 90, 760, WHITE, bright(t), range(148, 71, -2), lead=1.42)
     k = e["cover"]["kick"]
-    f = _font(42)
-    w = int(d.textlength(k, font=f)) + 60
-    d.rounded_rectangle([60, y - 104, 60 + w, y - 28], radius=38, fill=bright(t))
-    d.text((60 + w // 2, y - 65), k, font=f, fill=(40, 36, 40), anchor="mm")
+    f = _font(50)
+    w = int(d.textlength(k, font=f)) + 68
+    d.rounded_rectangle([60, y - 128, 60 + w, y - 36], radius=46, fill=bright(t))
+    d.text((60 + w // 2, y - 82), k, font=f, fill=(40, 36, 40), anchor="mm")
     band(d, t, 1, total)
     return img
 
@@ -183,25 +187,25 @@ def p_say(p, t, page, total):
     img, d = _base(t, page, total)
     d.rectangle([0, 0, W, BODY_H - 1], fill=t["main"])
     sub = p.get("sub")
-    rows_block(d, W // 2, BODY_H // 2 - (90 if sub else 0), p["rows"], W - 220, 520, WHITE, bright(t), range(148, 79, -4), "m")
+    rows_block(d, W // 2, BODY_H // 2 - (120 if sub else 0), p["rows"], W - 180, 700, WHITE, bright(t), range(168, 79, -4), "m")
     if sub:
-        d.rectangle([W // 2 - 60, 606, W // 2 + 60, 612], fill=bright(t))
-        f, ls, lh = fit_text(d, plain(sub), W - 300, 150, range(54, 41, -2), 2, 1.4)
+        d.rectangle([W // 2 - 70, 828, W // 2 + 70, 835], fill=bright(t))
+        f, ls, lh = fit_text(d, plain(sub), W - 240, 190, range(64, 47, -2), 2, 1.4)
         for i, r in enumerate(ls):
-            d.text((W // 2, 702 - lh * len(ls) // 2 + lh * i + lh // 2), r, font=f, fill=WHITE, anchor="mm")
+            d.text((W // 2, 952 - lh * len(ls) // 2 + lh * i + lh // 2), r, font=f, fill=WHITE, anchor="mm")
     band(d, t, page, total)
     return img
 
 
 def _head(d, t, head, n=None):
-    d.rectangle([0, 0, W, 190], fill=t["main"])
+    d.rectangle([0, 0, W, HEAD], fill=t["main"])
     x = 60
     if n:
-        d.ellipse([52, 33, 176, 157], fill=bright(t))
-        d.text((114, 95), str(n), font=_font(80), fill=(40, 36, 40), anchor="mm")
-        x = 212
-    size = next((z for z in range(88, 55, -4) if d.textlength(plain(head), font=_font(z)) <= W - x - 60), 56)
-    rich(d, x, 96, head, _font(size), WHITE, bright(t))
+        d.ellipse([52, 44, 188, 180], fill=bright(t))
+        d.text((120, 112), str(n), font=_font(88), fill=(40, 36, 40), anchor="mm")
+        x = 226
+    size = next((z for z in range(100, 55, -4) if d.textlength(plain(head), font=_font(z)) <= W - x - 60), 56)
+    rich(d, x, HEAD // 2, head, _font(size), WHITE, bright(t))
 
 
 def p_num(p, t, page, total):
@@ -209,12 +213,12 @@ def p_num(p, t, page, total):
     pic = picture(p.get("pic"))
     x1 = 1000 if pic else 1170
     if pic:
-        img.paste(ImageOps.fit(Image.open(pic).convert("RGB"), (W - x1 - 40, BODY_H - 190), Image.LANCZOS, centering=(.5, p.get("fy", .3))), (x1 + 40, 190))
+        img.paste(ImageOps.fit(Image.open(pic).convert("RGB"), (W - x1 - 20, BODY_H - HEAD), Image.LANCZOS, centering=(.5, p.get("fy", .3))), (x1 + 20, HEAD))
     _head(d, t, p["head"], p.get("n"))
-    f, ls, lh = fit_text(d, plain(p["body"]), x1 - 130, 540, range(80, 53, -2), 7, 1.5)
-    draw_lines(d, 72, 190 + (BODY_H - 190) // 2, ls, f, lh, TEXT)
+    f, ls, lh = fit_text(d, plain(p["body"]), x1 - 130, 800, range(86, 65, -2), 8, 1.5)
+    draw_lines(d, 72, HEAD + (BODY_H - HEAD) // 2, ls, f, lh, TEXT)
     if not pic:
-        _char(img, t, p.get("pose") or ("idea", "point", "think")[page % 3], 1390, 540)
+        _char(img, t, p.get("pose") or ("idea", "point", "think")[page % 3], 1390, 780)
     band(d, t, page, total)
     return img
 
@@ -227,23 +231,23 @@ def p_vs(p, t, page, total):
         x = 52 + i * 762
         good = i == 1
         col = ((150, 150, 158) if not good else t["acc"]) if xo else (t["main"] if not good else t["acc"])
-        d.rounded_rectangle([x, 226, x + 734, BODY_H - 30], radius=34, fill=WHITE, outline=col, width=8)
-        d.rounded_rectangle([x, 226, x + 734, 386], radius=34, fill=col)
-        d.rectangle([x, 330, x + 734, 386], fill=col)
+        d.rounded_rectangle([x, HEAD + 40, x + 734, BODY_H - 40], radius=34, fill=WHITE, outline=col, width=8)
+        d.rounded_rectangle([x, HEAD + 40, x + 734, HEAD + 220], radius=34, fill=col)
+        d.rectangle([x, HEAD + 160, x + 734, HEAD + 220], fill=col)
         head = p[s]["head"]
         ink = WHITE if sum(col) <= 480 else (40, 36, 40)
-        size = next((z for z in range(80, 47, -4) if d.textlength(plain(head), font=_font(z)) <= (560 if xo else 670)), 48)
+        size = next((z for z in range(88, 47, -4) if d.textlength(plain(head), font=_font(z)) <= (560 if xo else 670)), 48)
         cx = x + 367 + (52 if xo else 0)
-        d.text((cx, 306), plain(head), font=_font(size), fill=ink, anchor="mm")
+        d.text((cx, HEAD + 130), plain(head), font=_font(size), fill=ink, anchor="mm")
         if xo:
             bx = int(cx - d.textlength(plain(head), font=_font(size)) / 2 - 62)
             if good:
-                d.ellipse([bx - 34, 272, bx + 34, 340], outline=ink, width=12)
+                d.ellipse([bx - 34, HEAD + 96, bx + 34, HEAD + 164], outline=ink, width=12)
             else:
-                d.line([(bx - 30, 276), (bx + 30, 336)], fill=ink, width=12)
-                d.line([(bx + 30, 276), (bx - 30, 336)], fill=ink, width=12)
-        f, ls, lh = fit_text(d, plain(p[s]["body"]), 640, 350, range(72, 47, -2), 5, 1.44)
-        draw_lines(d, x + 48, 386 + (BODY_H - 30 - 386) // 2, ls, f, lh, TEXT)
+                d.line([(bx - 30, HEAD + 100), (bx + 30, HEAD + 160)], fill=ink, width=12)
+                d.line([(bx + 30, HEAD + 100), (bx - 30, HEAD + 160)], fill=ink, width=12)
+        f, ls, lh = fit_text(d, plain(p[s]["body"]), 640, 580, range(80, 61, -2), 7, 1.44)
+        draw_lines(d, x + 48, HEAD + 220 + (BODY_H - 40 - HEAD - 220) // 2, ls, f, lh, TEXT)
     band(d, t, page, total)
     return img
 
@@ -252,38 +256,36 @@ def p_check(p, t, page, total):
     img, d = _base(t, page, total)
     _head(d, t, p["head"])
     n, x1 = len(p["items"]), 1190
-    step = (BODY_H - 190 - 50) // n
+    step = (BODY_H - HEAD - 60) // n
     for i, it in enumerate(p["items"]):
-        cy = 190 + 25 + step * i + step // 2
-        d.rounded_rectangle([52, cy - step // 2 + 8, x1, cy + step // 2 - 8], radius=24, fill=WHITE, outline=(226, 220, 210), width=3)
+        cy = HEAD + 30 + step * i + step // 2
+        d.rounded_rectangle([52, cy - step // 2 + 11, x1, cy + step // 2 - 11], radius=24, fill=WHITE, outline=(226, 220, 210), width=3)
         d.rounded_rectangle([84, cy - 32, 148, cy + 32], radius=12, fill=bright(t))
         if p.get("mark") == "num":
             d.text((116, cy), str(i + 1), font=_font(48), fill=(40, 36, 40), anchor="mm")
         else:
             d.line([(99, cy + 2), (112, cy + 15), (134, cy - 13)], fill=(40, 36, 40), width=9)
-        size = next((z for z in range(64, 39, -2) if d.textlength(plain(it), font=_font(z)) <= x1 - 214), 40)
-        d.text((180, cy), plain(it), font=_font(size), fill=TEXT, anchor="lm")
-    _char(img, t, p.get("pose", "point"), 1400, 540)
+        f, ls, lh = fit_text(d, plain(it), x1 - 214, step - 40, range(76, 51, -2), 2, 1.3)
+        draw_lines(d, 180, cy, ls, f, lh, TEXT)
+    _char(img, t, p.get("pose", "point"), 1400, 780)
     band(d, t, page, total)
     return img
 
 
 def p_pose(p, t, page, total):
     img, d = _base(t, page, total)
-    x0 = 700
-    img.paste(ImageOps.fit(Image.open(picture(p["pic"])).convert("RGB"), (x0, BODY_H), Image.LANCZOS, centering=(.5, p.get("fy", .4))), (0, 0))
-    d.rectangle([x0, 0, x0 + 8, BODY_H], fill=t["acc"])
-    d.rectangle([x0 + 8, 0, W, 190], fill=t["main"])
-    size = next((z for z in range(80, 47, -4) if d.textlength(plain(p["head"]), font=_font(z)) <= W - x0 - 110), 48)
-    rich(d, x0 + 56, 96, p["head"], _font(size), WHITE, bright(t))
+    _head(d, t, p["head"])
+    x0 = 790                                  # 写真は縦横がほぼ同じ。腕を広げた動きが切れない幅にする
+    img.paste(ImageOps.fit(Image.open(picture(p["pic"])).convert("RGB"), (x0, BODY_H - HEAD), Image.LANCZOS, centering=(.5, p.get("fy", .4))), (0, HEAD))
+    d.rectangle([x0, HEAD, x0 + 8, BODY_H], fill=t["acc"])
     n = len(p["steps"])
-    step = (BODY_H - 190 - 40) // n
+    step = (BODY_H - HEAD - 40) // n
     for i, s in enumerate(p["steps"]):
-        cy = 210 + step * i + step // 2
-        d.ellipse([x0 + 52, cy - 44, x0 + 140, cy + 44], fill=bright(t))
-        d.text((x0 + 96, cy), str(i + 1), font=_font(56), fill=(40, 36, 40), anchor="mm")
-        f, ls, lh = fit_text(d, plain(s), W - x0 - 230, step - 16, range(64, 43, -2), 3, 1.32)
-        draw_lines(d, x0 + 176, cy, ls, f, lh, TEXT)
+        cy = HEAD + 20 + step * i + step // 2
+        d.ellipse([x0 + 40, cy - 46, x0 + 132, cy + 46], fill=bright(t))
+        d.text((x0 + 86, cy), str(i + 1), font=_font(58), fill=(40, 36, 40), anchor="mm")
+        f, ls, lh = fit_text(d, plain(s), W - x0 - 206, step - 20, range(68, 47, -2), 4, 1.34)
+        draw_lines(d, x0 + 164, cy, ls, f, lh, TEXT)
     band(d, t, page, total)
     return img
 
@@ -294,11 +296,11 @@ def p_follow(acct, t, total):
     d.rectangle([0, 0, W, BODY_H - 1], fill=t["main"])
     handle, rows = FOLLOW[acct]
     panel(img, d, t, None, "greet")
-    rows_block(d, 60, 262, rows, W - PANEL - 70, 400, WHITE, bright(t), range(96, 63, -4))
-    d.rounded_rectangle([60, 500, 800, 636], radius=68, fill=bright(t))
-    d.text((430, 570), "フォローして受け取る", font=_font(58), fill=(40, 36, 40), anchor="mm")
-    size = next((z for z in range(52, 35, -2) if d.textlength(handle, font=_font(z)) <= 740), 36)
-    d.text((430, 706), handle, font=_font(size), fill=WHITE, anchor="mm")
+    rows_block(d, 60, 360, rows, W - PANEL - 90, 520, WHITE, bright(t), range(112, 63, -2), lead=1.5)
+    d.rounded_rectangle([60, 690, 830, 846], radius=78, fill=bright(t))
+    d.text((445, 770), "フォローして受け取る", font=_font(64), fill=(40, 36, 40), anchor="mm")
+    size = next((z for z in range(58, 35, -2) if d.textlength(handle, font=_font(z)) <= 760), 36)
+    d.text((445, 930), handle, font=_font(size), fill=WHITE, anchor="mm")
     band(d, t, total, total, last=True)
     return img
 

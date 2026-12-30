@@ -8,7 +8,10 @@ from PIL import Image, ImageDraw, ImageOps
 
 from zutsu_figure import _font
 
-W, H, BAND = 1600, 900, 84
+# 解説画像は横1600x1200（4:3）。Threadsは3枚以上の投稿の横長画像を4:3の枠に切って見せるため、16:9だと左右が12.5%ずつ欠けた
+# （2026-12-31 masa指摘「スライド画像サイズが合ってない」・実際の画面で枠245x184を測定）。1枚だけの写真は切られないので16:9のまま
+W, H, BAND = 1600, 1200, 96
+PHOTO_SIZE = (1600, 900)
 ASSETS = Path(__file__).parent / "assets"
 WHITE, TEXT, SUB = (255, 255, 255), (40, 40, 48), (110, 110, 120)
 # main=濃い面, acc=差し色, bg=地, char=キャラクター（s=院長・m=プロフィール画像の人）
@@ -25,8 +28,8 @@ def _base(t: dict, page: int, total: int):
     d = ImageDraw.Draw(img)
     d.rectangle([0, H - BAND, W, H], fill=t["main"])
     d.rectangle([0, H - BAND, W, H - BAND + 5], fill=t["acc"])
-    d.text((56, H - BAND // 2 + 2), t["name"], font=_font(36), fill=WHITE, anchor="lm")
-    d.text((W - 56, H - BAND // 2 + 2), f"{page} / {total}", font=_font(36), fill=WHITE, anchor="rm")
+    d.text((56, H - BAND // 2 + 2), t["name"], font=_font(42), fill=WHITE, anchor="lm")
+    d.text((W - 56, H - BAND // 2 + 2), f"{page} / {total}", font=_font(42), fill=WHITE, anchor="rm")
     return img, d
 
 
@@ -41,5 +44,5 @@ def _char(img, t: dict, pose: str, cx: int, height: int) -> None:
 def photo_page(photo: Path, out: Path, y: float = .3) -> Path:
     """写真1枚の投稿用。横1600x900に切り抜くだけ（加工はしない）。y=縦の位置（0=上・1=下。施術の写真は手元が切れないよう下寄り）"""
     out.parent.mkdir(parents=True, exist_ok=True)
-    ImageOps.fit(Image.open(photo).convert("RGB"), (W, H), Image.LANCZOS, centering=(.5, y)).save(out, "JPEG", quality=90, optimize=True)
+    ImageOps.fit(Image.open(photo).convert("RGB"), PHOTO_SIZE, Image.LANCZOS, centering=(.5, y)).save(out, "JPEG", quality=90, optimize=True)
     return out

@@ -63,6 +63,10 @@ def _break_cost(text: str, i: int) -> float:
     a, b = _kind(prev), _kind(nxt)
     if a == b == "a":
         return 5000.0
+    if prev in "おご" and b != "o" and (i < 2 or _kind(text[i - 2]) != "j"):   # 「お会計」「ご希望」の頭だけを行の終わりに残さない
+        return 900.0
+    if nxt in "らりるれろう" or prev == "っ" or (prev in "きしちみりい" and nxt in "出合重込始続上直"):   # 「もら／える」「書き／出す」「積み／重なる」
+        return 700.0
     if prev in "」』）" and nxt in "はがをもへにでと":            # 閉じかっこの直後の助詞は前の行に残す
         return 500.0
     if prev in "、。！？」』）":
@@ -76,7 +80,7 @@ def _break_cost(text: str, i: int) -> float:
     if a == b == "j":
         return 300.0
     if a in "jka" and b == "h":               # 送りがなや助詞の手前
-        return 500.0
+        return 650.0
     if prev in "をはがもへ":
         return 5.0 if b != "h" else 60.0
     if prev in "のとにでや":

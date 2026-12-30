@@ -49,7 +49,7 @@ class T(unittest.TestCase):
             self.assertLessEqual(len(fs), 20)
             for f in fs:
                 with Image.open(f) as im:
-                    self.assertEqual(im.size, (1600, 900))
+                    self.assertEqual(im.size, (1600, 1200))   # Threadsの複数枚は4:3の枠に切られる
 
     def test_reel_schedule(self):
         for a, (lo, hi, gap) in tm.REEL.items():

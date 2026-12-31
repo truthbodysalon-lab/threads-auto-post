@@ -3210,7 +3210,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-24",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "『仕事の後半になると、足腰がきつい』という声を、よく聞きます。": {
@@ -4525,7 +4525,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 3,
-    "created": "2026-12-23",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "インスタ運用で、外注すると自分らしさが消えると思っている院長へ質問です。": {
@@ -5737,7 +5737,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 17,
-    "created": "2026-12-24",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "【冷たい飲み物ばかり選ぶ人が見直すこと5選】": {
@@ -7111,7 +7111,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 9,
-    "created": "2026-12-29"
+    "created": "2026-12-31"
   },
   "【今日のストーリーズ、4枚の空欄埋め】": {
     "segment": "PRESENT_CTA",
@@ -7272,7 +7272,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 12,
-    "created": "2026-12-25"
+    "created": "2026-12-31"
   },
   "ぶっちゃけ、プロフィールは自分で悩むほど遠回りです。": {
     "segment": "PRESENT_CTA",
@@ -7736,7 +7736,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 17,
-    "created": "2026-11-26"
+    "created": "2026-12-31"
   },
   "頼み方は、普通の言葉で通じる。": {
     "segment": "INSTA_EASY",
@@ -8083,7 +8083,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 6,
-    "created": "2026-12-15",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "天気予報で「低気圧」と聞いたら、その日の朝に首を温めてみて。": {
@@ -9049,7 +9049,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 19,
-    "created": "2026-12-01"
+    "created": "2026-12-31"
   },
   "結論、最初の1枚は、3タップで終わる。": {
     "segment": "INSTA_EASY",
@@ -12686,7 +12686,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-zutsu-a-mitsuke",
-    "created": "2026-11-28",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "小千谷市で首こりに悩んでいる40代の女性へ": {
@@ -14780,7 +14780,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 50,
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず甘い飲み物の本数を数えてみて。": {
@@ -14920,7 +14920,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 66,
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいるスマホをよく見る方へ": {
@@ -15452,7 +15452,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 45,
-    "created": "2026-12-09",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "インスタの投稿時間は、": {
@@ -15494,7 +15494,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 45,
-    "created": "2026-12-09",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいる立ち仕事の方必見": {
@@ -15508,7 +15508,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w50-kata-b-ojiya",
-    "created": "2026-12-09",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "見附市で肩こりに悩んでいるデスクワークの方必見": {
@@ -15739,7 +15739,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-kata-a-kashiwazaki",
-    "created": "2026-12-28",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "甘いパンで昼を済ませる前に、まず卵や汁物を一つ足してみて。": {
@@ -15951,7 +15951,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 46,
-    "created": "2026-12-13",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "こたつで座るとき、背中は丸まっていますか？": {
@@ -17611,7 +17611,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N131",
-    "created": "2026-12-28",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市で体の姿勢をみている院長ですが": {
@@ -17702,7 +17702,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hogen",
     "variant": "S71c",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "雪かきに出る前に、まず腕を大きく回してみて。": {
@@ -18045,7 +18045,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N122",
-    "created": "2026-12-27",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "インスタの作業は、減らして任せます。": {
@@ -18245,7 +18245,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-hoiku-me-b-sanjo",
-    "created": "2026-12-28",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "小千谷市で目の疲れに悩んでいるデスクワークの方必見": {
@@ -18545,7 +18545,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N135",
-    "created": "2026-12-29",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "柏崎市で目の疲れに悩んでいるデスクワークの方へ": {
@@ -18845,7 +18845,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N206",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "柏崎市で目の疲れに悩んでいるスマホをよく見る方必見": {
@@ -18894,7 +18894,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N124",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市で信濃川を渡る風が強い日に": {
@@ -19051,6 +19051,69 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hatsumode",
     "variant": "S73b",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "長岡市で姿勢の相談を受ける院長ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O113",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず今日のお昼を何時に食べたか思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "休み明けになると決まって頭が痛くなる人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "【寝正月のあとに首を固めないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "良寛さんの話、子どもの頃に": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "washima",
+    "variant": "S46b",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "長岡から東京へ行くなら": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "shinkansen",
+    "variant": "S35a",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "台所に長く立つ前に、まず肩をすくめてストンと落としてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "雪の朝、起きた瞬間から首がガチガチで動かない人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "長岡の冬、こたつでうたた寝して首が固まった人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
     "created": "2026-12-31",
     "acct": "nagaoka"
   }

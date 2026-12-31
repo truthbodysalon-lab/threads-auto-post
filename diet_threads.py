@@ -333,6 +333,27 @@ def fetch_recent(token: str, limit: int = 50) -> list[dict]:
     return d.get("data") or []
 
 
+def wait_container(token: str, cid: str, tries: int = 10, sleeper=time.sleep) -> bool:
+    """公開の前に、作ったコンテナが使える状態(FINISHED)になるまで最長約30秒待つ（読み取りだけ）。
+    2026-12-31 20:00枠: 作成2秒後の公開で「Media Not Found」(code 24 / 4279009)になり、投稿が止まった。
+    確認できなくても例外は出さず、従来どおり公開を1回だけ試す（再投稿はしない）"""
+    q = urllib.parse.urlencode({"fields": "status", "access_token": token})
+    for i in range(tries):
+        try:
+            st = _http(f"{BASE_URL}/{cid}?{q}").get("status")
+            if st == "FINISHED":
+                return True
+            if st in ("ERROR", "EXPIRED"):
+                return False
+        except Exception as e:
+            if is_pause_error(e) and "4279009" not in str(e):
+                return False   # 制限・認証切れは読み直さない。直後の公開で従来どおり停止判定する
+            # まだ見えない・通信エラー → 待って確認し直す
+        if i < tries - 1:
+            sleeper(3)
+    return False
+
+
 def publish_text(token: str, user_id: str, text: str, reply_to: str = "", topic_tag: str = "") -> str:
     """2段階投稿(コンテナ作成→公開)。公開後の投稿IDを返す。再試行しない(二重投稿防止)。reply_to があればその投稿へのツリー"""
     uid = user_id or "me"
@@ -351,6 +372,7 @@ def publish_text(token: str, user_id: str, text: str, reply_to: str = "", topic_
         c = _http(f"{BASE_URL}/{uid}/threads", data, "POST")
     cid = c["id"]
     time.sleep(2)
+    wait_container(token, cid)
     p = _http(f"{BASE_URL}/{uid}/threads_publish", {"creation_id": cid, "access_token": token}, "POST")
     return p["id"]
 

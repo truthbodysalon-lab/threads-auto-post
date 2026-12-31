@@ -6682,7 +6682,7 @@
     "segment": "INSTA_EASY",
     "hook": "fixed",
     "variant": 72,
-    "created": "2026-11-22"
+    "created": "2026-12-31"
   },
   "フォロワー数は、毎日見なくていい。": {
     "segment": "INSTA_EASY",
@@ -7526,7 +7526,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 2,
-    "created": "2026-12-29"
+    "created": "2026-12-31"
   },
   "投稿ネタは、考えるものではなく拾うものです。": {
     "segment": "PRESENT_CTA",
@@ -7755,7 +7755,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 5,
-    "created": "2026-11-30"
+    "created": "2026-12-31"
   },
   "結論、加工しない写真の方が、お店は伝わる。": {
     "segment": "INSTA_EASY",

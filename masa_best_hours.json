@@ -1,8 +1,8 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-30 11:26",
+  "updated_at": "2026-12-31 10:46",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
-  "posts_counted": 180,
+  "posts_counted": 179,
   "min_posts_per_hour": 5,
   "best_hours": [
     "14時台",
@@ -10,15 +10,15 @@
     "20時台"
   ],
   "weak_hours": [
-    "12時台",
-    "16時台",
-    "21時台"
+    "21時台",
+    "06時台",
+    "19時台"
   ],
   "hours": {
     "06": {
       "posts": 18,
-      "avg_views": 13.7,
-      "median_views": 9.5
+      "avg_views": 10.4,
+      "median_views": 8.0
     },
     "07": {
       "posts": 1,
@@ -36,9 +36,9 @@
       "median_views": 1
     },
     "10": {
-      "posts": 18,
-      "avg_views": 33.6,
-      "median_views": 9.0
+      "posts": 17,
+      "avg_views": 35.3,
+      "median_views": 10
     },
     "11": {
       "posts": 1,
@@ -47,8 +47,8 @@
     },
     "12": {
       "posts": 16,
-      "avg_views": 11.6,
-      "median_views": 7.0
+      "avg_views": 13.2,
+      "median_views": 8.5
     },
     "13": {
       "posts": 1,
@@ -57,7 +57,7 @@
     },
     "14": {
       "posts": 17,
-      "avg_views": 46.6,
+      "avg_views": 46.9,
       "median_views": 7
     },
     "15": {
@@ -67,27 +67,27 @@
     },
     "16": {
       "posts": 17,
-      "avg_views": 10.8,
+      "avg_views": 10.9,
       "median_views": 8
     },
     "17": {
       "posts": 18,
-      "avg_views": 11.9,
+      "avg_views": 12.1,
       "median_views": 7.0
     },
     "19": {
       "posts": 17,
-      "avg_views": 12.4,
+      "avg_views": 8.6,
       "median_views": 8
     },
     "20": {
       "posts": 18,
-      "avg_views": 16.1,
+      "avg_views": 15.2,
       "median_views": 10.5
     },
     "21": {
       "posts": 18,
-      "avg_views": 10.7,
+      "avg_views": 10.6,
       "median_views": 8.5
     }
   },

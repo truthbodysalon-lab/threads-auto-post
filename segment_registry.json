@@ -4987,7 +4987,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 6,
-    "created": "2026-12-23",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "インスタで、プロフィールが合っているか不安な院長へ質問です。": {
@@ -5216,7 +5216,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 13,
-    "created": "2026-12-14",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "【産後ママの頭痛を遠ざける習慣6選】": {
@@ -7279,7 +7279,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 1,
-    "created": "2026-11-28"
+    "created": "2026-12-31"
   },
   "顔なしでも、お店の雰囲気は伝わる。": {
     "segment": "INSTA_EASY",
@@ -7545,7 +7545,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 7,
-    "created": "2026-12-26"
+    "created": "2026-12-31"
   },
   "ぶっちゃけ、続かない人は、次に何をやるかが決まっていません。": {
     "segment": "PRESENT_CTA",
@@ -9749,7 +9749,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 14,
-    "created": "2026-12-15",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "朝いちばんに、肩が軽い日と重い日はありますか？": {
@@ -14407,7 +14407,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-kata-a-sanjo",
-    "created": "2026-12-29",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "柏崎市で首こりに悩んでいる介護のお仕事の方へ": {
@@ -14519,7 +14519,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 53,
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいる看護師さん必見": {
@@ -14642,7 +14642,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 54,
-    "created": "2026-12-19",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "肩を叩く前に、まず左右の腕の上がり方を比べてみて。": {
@@ -15550,7 +15550,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 52,
-    "created": "2026-12-09",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "子どもの話を、肩に力を入れたまま聞いていませんか？": {
@@ -15578,7 +15578,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 55,
-    "created": "2026-12-10",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "柏崎市で肩こりに悩んでいる40代の女性へ": {
@@ -16168,7 +16168,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 41,
-    "created": "2026-12-14",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "朝の首の重さと夕方の肩の重さ、どちらが気になりますか？": {
@@ -17856,7 +17856,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N207",
-    "created": "2026-12-27",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市で金曜の夜にほっとすると": {
@@ -17912,7 +17912,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N182",
-    "created": "2026-12-27",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市で休日の長いドライブのあと": {
@@ -18017,7 +18017,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N160",
-    "created": "2026-12-27",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいるママさん必見": {
@@ -18224,7 +18224,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N202",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "長岡市で凍った車の窓を削る朝に": {
@@ -18294,7 +18294,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "satoimo",
     "variant": "S62a",
-    "created": "2026-12-29",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "年末の買い出しに出る前に、まず首をゆっくり左右に向けてみて。": {
@@ -18601,7 +18601,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-zutsu-b-mitsuke",
-    "created": "2026-12-29",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる40代の女性へ": {
@@ -18901,7 +18901,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N145",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今朝から水を何杯飲んだか数えてみて。": {
@@ -18929,7 +18929,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "italian",
     "variant": "S54c",
-    "created": "2026-12-30",
+    "created": "2026-12-31",
     "acct": "nagaoka"
   },
   "子どもの頃の体育、長岡では": {
@@ -19114,6 +19114,41 @@
     "segment": "own_adapt",
     "hook": "adapt",
     "variant": "hero",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "柏崎市で目の疲れに悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-me-a-kashiwazaki",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "小千谷市で目の疲れに悩んでいる車通勤の方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-car-me-b-ojiya",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "長岡市で整体院を開いている僕から": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O15",
+    "created": "2026-12-31",
+    "acct": "truth"
+  },
+  "へぎに並んだそばの最後の一口": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "hegisoba",
+    "variant": "S50b",
+    "created": "2026-12-31",
+    "acct": "nagaoka"
+  },
+  "栃尾の雁木通りを": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "tochio",
+    "variant": "S43a",
     "created": "2026-12-31",
     "acct": "nagaoka"
   }

@@ -1,6 +1,6 @@
 {
   "account": "masa",
-  "updated_at": "2026-12-31 11:00",
+  "updated_at": "2027-01-01 10:57",
   "source": "past_posts_masa.json（Threads APIの直近の投稿）",
   "posts_counted": 180,
   "min_posts_per_hour": 5,
@@ -10,14 +10,14 @@
     "20時台"
   ],
   "weak_hours": [
-    "21時台",
     "06時台",
-    "19時台"
+    "08時台",
+    "21時台"
   ],
   "hours": {
     "06": {
       "posts": 18,
-      "avg_views": 10.4,
+      "avg_views": 11.3,
       "median_views": 8.0
     },
     "07": {
@@ -27,8 +27,8 @@
     },
     "08": {
       "posts": 18,
-      "avg_views": 11.6,
-      "median_views": 10.0
+      "avg_views": 10.9,
+      "median_views": 9.5
     },
     "09": {
       "posts": 1,
@@ -41,14 +41,14 @@
       "median_views": 9.0
     },
     "11": {
-      "posts": 1,
-      "avg_views": 1.0,
-      "median_views": 1
+      "posts": 2,
+      "avg_views": 19.0,
+      "median_views": 19.0
     },
     "12": {
-      "posts": 16,
-      "avg_views": 13.2,
-      "median_views": 8.5
+      "posts": 15,
+      "avg_views": 13.9,
+      "median_views": 10
     },
     "13": {
       "posts": 1,
@@ -57,8 +57,8 @@
     },
     "14": {
       "posts": 17,
-      "avg_views": 46.9,
-      "median_views": 7
+      "avg_views": 47.2,
+      "median_views": 9
     },
     "15": {
       "posts": 1,
@@ -67,28 +67,28 @@
     },
     "16": {
       "posts": 17,
-      "avg_views": 10.9,
+      "avg_views": 12.6,
       "median_views": 8
     },
     "17": {
       "posts": 18,
-      "avg_views": 12.1,
-      "median_views": 7.0
+      "avg_views": 13.3,
+      "median_views": 8.0
     },
     "19": {
       "posts": 17,
-      "avg_views": 8.6,
+      "avg_views": 11.5,
       "median_views": 8
     },
     "20": {
       "posts": 18,
-      "avg_views": 15.2,
+      "avg_views": 14.9,
       "median_views": 10.5
     },
     "21": {
       "posts": 18,
       "avg_views": 10.6,
-      "median_views": 8.5
+      "median_views": 9.0
     }
   },
   "note": "平均閲覧数の多い順（本数5本以上の時間帯だけ）。masa本人の指示で、時間帯のルールはこのファイルの実測に合わせて随時更新する。"

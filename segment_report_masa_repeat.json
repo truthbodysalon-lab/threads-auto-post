@@ -1,6 +1,6 @@
 {
   "acct": "masa_repeat",
-  "generated_at": "2026-12-31 10:43",
+  "generated_at": "2027-01-01 10:43",
   "params": {
     "min_n": 5,
     "loser_min_n": 8,
@@ -13,13 +13,13 @@
     ]
   },
   "registry_loaded": 59,
-  "log_entries": 9020,
+  "log_entries": 9030,
   "windows": {
     "7d": {
       "baseline": {
         "n": 41,
-        "median_views": 5,
-        "mean_views": 7.9,
+        "median_views": 7,
+        "mean_views": 8.8,
         "p90_views": 21.0
       },
       "immature_excluded_n": 19,
@@ -737,8 +737,8 @@
       "baseline": {
         "n": 108,
         "median_views": 7.0,
-        "mean_views": 9.6,
-        "p90_views": 21.3
+        "mean_views": 9.5,
+        "p90_views": 21.0
       },
       "immature_excluded_n": 19,
       "unregistered_n": 108,
@@ -1453,13 +1453,13 @@
     },
     "30d": {
       "baseline": {
-        "n": 241,
-        "median_views": 10,
-        "mean_views": 117.2,
-        "p90_views": 37.0
+        "n": 251,
+        "median_views": 9,
+        "mean_views": 113.0,
+        "p90_views": 35.0
       },
       "immature_excluded_n": 19,
-      "unregistered_n": 241,
+      "unregistered_n": 251,
       "segment_hook": {
         "R01__low": {
           "n": 0,
@@ -2637,12 +2637,12 @@
   "past_baseline": null,
   "evidence_7d": {
     "n": 41,
-    "median_views": 5,
+    "median_views": 7,
     "top": {
-      "first_line": "プロフィール設計を毎日やるより、",
-      "views": 28,
-      "date": "2026-12-25",
-      "days_ago": 6
+      "first_line": "また来てもらえるお店ほど、会計のときに絶対やらないことがあります。",
+      "views": 29,
+      "date": "2026-12-28",
+      "days_ago": 4
     }
   }
 }

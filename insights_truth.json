@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2027-01-01 10:56",
+  "updated_at": "2027-01-01 11:10",
   "total_posts": 200,
   "total_likes": 32,
-  "total_views": 18652,
-  "total_replies": 265,
+  "total_views": 18546,
+  "total_replies": 263,
   "avg_likes": 0.16,
-  "avg_views": 93.26,
+  "avg_views": 92.73,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.16,
   "top10_by_likes": [
@@ -96,7 +96,7 @@
     },
     {
       "text": "長い運転に出る前に、まず座席の背もたれの角度を見てみて。",
-      "views": 551,
+      "views": 552,
       "likes": 0,
       "date": "2026-12-31"
     },
@@ -197,9 +197,9 @@
   ],
   "performance_by_length": {
     "50〜100字": {
-      "count": 87,
+      "count": 88,
       "avg_likes": 0.06,
-      "avg_views": 96.56
+      "avg_views": 95.53
     },
     "100〜150字": {
       "count": 10,
@@ -207,9 +207,9 @@
       "avg_views": 113.2
     },
     "〜50字": {
-      "count": 101,
+      "count": 100,
       "avg_likes": 0.24,
-      "avg_views": 89.97
+      "avg_views": 89.75
     },
     "150字以上": {
       "count": 2,

@@ -2348,7 +2348,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 28,
-    "created": "2026-12-10",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "【首こりの人がやめること6選】": {
@@ -5251,7 +5251,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 1,
-    "created": "2026-12-25",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "インスタ運用で、迷って出せない院長へ。": {
@@ -5373,7 +5373,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 35,
-    "created": "2026-12-05",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "『検査では問題ないと言われたのに、つらさが続く』という声を、よく聞きます。": {
@@ -6966,7 +6966,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 13,
-    "created": "2026-12-28"
+    "created": "2027-01-01"
   },
   "【出した投稿を、AIに直してもらう3本】": {
     "segment": "PRESENT_CTA",
@@ -7568,7 +7568,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 12,
-    "created": "2026-11-25"
+    "created": "2027-01-01"
   },
   "写真が撮れない日も、投稿は休まない。": {
     "segment": "INSTA_EASY",
@@ -9020,7 +9020,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 7,
-    "created": "2026-12-14",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "雨が降る前に、頭が重くなる人へ。": {
@@ -9966,7 +9966,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 12,
-    "created": "2026-12-16",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "気温が急に下がった日の朝、肩が上がる人いますか？": {
@@ -11000,7 +11000,7 @@
   "熟睡できていない人へ。": {
     "segment": "T5",
     "hook": "low",
-    "created": "2026-11-14",
+    "created": "2027-01-01",
     "acct": "truth",
     "variant": null,
     "hypothesis_id": "Z17_truth"
@@ -14787,7 +14787,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 56,
-    "created": "2026-12-20",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "年賀状に向かう前に、まず机と目の距離を見てみて。": {
@@ -15076,7 +15076,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 61,
-    "created": "2026-12-20",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "鎮痛剤の箱が早く減る月は、暮らしも一緒に振り返ってみて。": {
@@ -15669,7 +15669,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 51,
-    "created": "2026-12-11",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "三条市で頭痛に悩んでいるママさん必見": {
@@ -15746,7 +15746,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 55,
-    "created": "2026-12-11",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "雷の鳴る朝に、頭が重い人いますか？": {
@@ -17247,7 +17247,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-nurse-me-a-ojiya",
-    "created": "2026-12-25",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "柏崎市で目の疲れに悩んでいる車通勤の方へ": {
@@ -17849,7 +17849,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N173",
-    "created": "2026-12-27",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "長岡市でクローゼットを整理した夜に": {
@@ -18294,7 +18294,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "satoimo",
     "variant": "S62a",
-    "created": "2026-12-31",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "年末の買い出しに出る前に、まず首をゆっくり左右に向けてみて。": {
@@ -18780,7 +18780,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N205",
-    "created": "2026-12-30",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "小千谷市で目の疲れに悩んでいる介護のお仕事の方へ": {
@@ -18901,7 +18901,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N145",
-    "created": "2026-12-31",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今朝から水を何杯飲んだか数えてみて。": {
@@ -19058,7 +19058,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O113",
-    "created": "2026-12-31",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今日のお昼を何時に食べたか思い出してみて。": {
@@ -19377,6 +19377,48 @@
     "segment": "own_adapt",
     "hook": "adapt",
     "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "三条市で目の疲れに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-me-a-sanjo",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "柏崎市で目の疲れに悩んでいる50代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w50-me-b-kashiwazaki",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "見附市で肩こりに悩んでいる立ち仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-stand-kata-a-mitsuke",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "長岡市で毛糸の帽子が手放せない日に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N150",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "長岡の小正月、さいの神で": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "sainokami",
+    "variant": "S74a",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "長岡の冬の朝、靴の中に": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "genkan",
+    "variant": "S76b",
     "created": "2027-01-01",
     "acct": "nagaoka"
   }

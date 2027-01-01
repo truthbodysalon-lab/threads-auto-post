@@ -2951,7 +2951,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 21,
-    "created": "2026-12-18",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "『マッサージに行っても、すぐ元に戻る』という声を、よく聞きます。": {
@@ -3580,7 +3580,7 @@
   "「考えます」と言われて引き下がる院長へ。": {
     "segment": "R04",
     "hook": "low",
-    "created": "2026-10-08",
+    "created": "2027-01-02",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -3994,7 +3994,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 10,
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "【デスクワークの肩こりチェック項目8選】": {
@@ -5137,7 +5137,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 2,
-    "created": "2026-12-25",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "インスタ運用で、プロフィールに自信がない院長へ。": {
@@ -6781,7 +6781,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 8,
-    "created": "2026-12-28"
+    "created": "2027-01-02"
   },
   "フォロワーを増やすだけが、集客じゃない。": {
     "segment": "HAKASE",
@@ -7463,7 +7463,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 10,
-    "created": "2026-11-30"
+    "created": "2027-01-02"
   },
   "ぶっちゃけ、キャプションは、20文字で足ります。": {
     "segment": "INSTA_EASY",
@@ -8270,7 +8270,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 6,
-    "created": "2026-12-14",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "晴れているのに頭が重い日、ありませんか？": {
@@ -8512,7 +8512,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 4,
-    "created": "2026-12-26"
+    "created": "2027-01-02"
   },
   "インスタの更新が続く店ほど、これをやっています。": {
     "segment": "WIN_HOOK",
@@ -9818,7 +9818,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 15,
-    "created": "2026-12-26"
+    "created": "2027-01-02"
   },
   "【3つだけ】お客様に聞かれたことが、3日分のネタになる。": {
     "segment": "INSTA_EASY",
@@ -10000,7 +10000,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 18,
-    "created": "2026-12-16",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "鏡を見て、左右の肩の高さは同じですか？": {
@@ -12637,7 +12637,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-hoiku-kata-b-sanjo",
-    "created": "2026-12-22",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市で頭痛改善専門の整体院をしていますが": {
@@ -13826,7 +13826,7 @@
     "segment": "MASA_OWNER_TOPIC",
     "hook": "catch_copy",
     "variant": "CC04",
-    "created": "2026-12-25",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "インスタの投稿ネタは、": {
@@ -13975,7 +13975,7 @@
   "【インスタに出せない日の3ステップ】": {
     "segment": "I17",
     "hook": "low",
-    "created": "2026-12-14",
+    "created": "2027-01-02",
     "acct": "masa",
     "axis": "insta_pain",
     "variant": null,
@@ -14272,7 +14272,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "story-3mai-B",
-    "created": "2026-12-25",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "インスタのハッシュタグは、": {
@@ -14400,7 +14400,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w40-kata-b-mitsuke",
-    "created": "2026-12-23",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "三条市で肩こりに悩んでいる看護師さん必見": {
@@ -14614,7 +14614,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "caption-A",
-    "created": "2026-12-24",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "Googleの口コミを書いてもらえる頼み方は、これです。": {
@@ -14773,7 +14773,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "jikai-mata-A",
-    "created": "2026-12-24",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "鎮痛剤を飲んだ日は、前の晩の過ごし方も書いてみて。": {
@@ -15041,7 +15041,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "A",
     "variant": "profile-A",
-    "created": "2026-12-24",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "Googleマップの「最新情報」で読まれる書き出しは、これです。": {
@@ -15183,7 +15183,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "insta-1st-B",
-    "created": "2026-12-25",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "寒い朝に飛び起きる前に、まず布団の中で足首を回してみて。": {
@@ -15197,7 +15197,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 65,
-    "created": "2026-12-21",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず今日いちばん冷えた場所を思い出してみて。": {
@@ -15283,7 +15283,7 @@
     "segment": "MASA_DIAGNOSIS",
     "hook": "B",
     "variant": "ai-reply-B",
-    "created": "2026-12-25",
+    "created": "2027-01-02",
     "acct": "masa"
   },
   "Googleの口コミは、": {
@@ -15304,7 +15304,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 68,
-    "created": "2026-12-21",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "痛み止めを持ち歩くのが当たり前になっている人へ。": {
@@ -15697,7 +15697,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 58,
-    "created": "2026-12-11",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "雪の前の晩に、首が張る人へ。": {
@@ -15711,7 +15711,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 57,
-    "created": "2026-12-11",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるスマホをよく見る方必見": {
@@ -16289,7 +16289,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-kubi-b-kashiwazaki",
-    "created": "2026-12-14",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいるママさんへ": {
@@ -17569,7 +17569,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N162",
-    "created": "2026-12-30",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "三条市で目の疲れに悩んでいる立ち仕事の方へ": {
@@ -17590,7 +17590,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "kaimono",
     "variant": "S60a",
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "長岡の冬の空の色を": {
@@ -17625,7 +17625,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N158",
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "小千谷市で目の疲れに悩んでいるママさんへ": {
@@ -18294,7 +18294,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "satoimo",
     "variant": "S62a",
-    "created": "2027-01-01",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "年末の買い出しに出る前に、まず首をゆっくり左右に向けてみて。": {
@@ -18545,7 +18545,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N135",
-    "created": "2026-12-31",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "柏崎市で目の疲れに悩んでいるデスクワークの方へ": {
@@ -18815,7 +18815,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "tsukemono",
     "variant": "S57a",
-    "created": "2026-12-30",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "火焔型土器は長岡で出たと": {
@@ -18894,7 +18894,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N124",
-    "created": "2026-12-31",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市で信濃川を渡る風が強い日に": {
@@ -19241,7 +19241,7 @@
     "segment": "OWNER_VOICE",
     "hook": "考え方",
     "variant": "OV-K13",
-    "created": "2027-01-01",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "寒い朝、首が固くて起き上がりにくい人へ。": {
@@ -19356,7 +19356,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "renkon",
     "variant": "S53b",
-    "created": "2027-01-01",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "初詣に出る前に、まず首を左右にゆっくり向けてみて。": {
@@ -19421,5 +19421,79 @@
     "variant": "S76b",
     "created": "2027-01-01",
     "acct": "nagaoka"
+  },
+  "肩こりがすぐ戻る、と感じている方へ。": {
+    "segment": "T6",
+    "hook": "high",
+    "created": "2027-01-02",
+    "acct": "truth",
+    "variant": null,
+    "hypothesis_id": "DR1229_T6"
+  },
+  "小千谷市で目の疲れに悩んでいるママさん必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-mama-me-a-ojiya",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "長岡市でお米を買って帰る日に": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N181",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "長岡市で冬に体をみている整体師ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O125",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "肩こりの施術の前に、僕は悩みや生活の状況をしっかり聞きます。": {
+    "segment": "OWNER_VOICE",
+    "hook": "向き合い方",
+    "variant": "OV-H13",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "僕は大学まで、ずっと野球を続けてきました。": {
+    "segment": "OWNER_VOICE",
+    "hook": "人柄",
+    "variant": "OV-J15",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "長く続く不調を経験した僕には、忘れられないことがあります。": {
+    "segment": "OWNER_VOICE",
+    "hook": "自分の経験",
+    "variant": "OV-G11",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "マッサージに行ってもすぐ戻る方へ。": {
+    "segment": "T6",
+    "hook": "high",
+    "created": "2027-01-02",
+    "acct": "nagaoka",
+    "variant": null,
+    "hypothesis_id": "DR1229_N6"
+  },
+  "摂田屋の蔵の町並み": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "settaya",
+    "variant": "S48a",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
+  },
+  "インスタで悩む人へ。": {
+    "segment": "I01",
+    "hook": "high",
+    "created": "2027-01-02",
+    "acct": "masa",
+    "axis": "insta_pain",
+    "variant": null,
+    "hypothesis_id": "DR1229_M1"
   }
 }

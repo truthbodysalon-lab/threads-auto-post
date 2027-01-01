@@ -2422,7 +2422,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 5,
-    "created": "2026-12-25",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "座り仕事で肩が重い人へ。": {
@@ -3196,7 +3196,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 14,
-    "created": "2026-12-10",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "【こめかみが痛い日の過ごし方6選】": {
@@ -5660,7 +5660,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 48,
-    "created": "2026-12-20",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "『水分は、コーヒーとお茶ばかり』という声を、よく聞きます。": {
@@ -5877,7 +5877,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 4,
-    "created": "2026-12-24",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "インスタ運用で、気分に左右されて続かない院長へ。": {
@@ -7105,7 +7105,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 0,
-    "created": "2026-12-25"
+    "created": "2027-01-01"
   },
   "売り先は、1つに絞らない。": {
     "segment": "HAKASE",
@@ -8076,7 +8076,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 0,
-    "created": "2026-12-16",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "寝る前に、首の後ろは温かいですか？": {
@@ -9027,7 +9027,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 2,
-    "created": "2026-12-14",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "朝バタバタする前に、まず首を一回だけゆっくり回してみて。": {
@@ -12281,7 +12281,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 4,
-    "created": "2026-11-27"
+    "created": "2027-01-01"
   },
   "頭痛薬に頼る日が多い人へ。": {
     "segment": "T2",
@@ -13327,7 +13327,7 @@
   "朝起きても疲れが残る人へ。": {
     "segment": "T5",
     "hook": "low",
-    "created": "2026-12-16",
+    "created": "2027-01-01",
     "acct": "nagaoka",
     "variant": 1
   },
@@ -14955,14 +14955,14 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 62,
-    "created": "2026-12-20",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "痛み止めを探す前に、まず首の付け根を手で温めてみて。": {
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 52,
-    "created": "2026-12-20",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "大掃除を始める前に、まず肩を後ろへ大きく回してみて。": {
@@ -15648,7 +15648,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 51,
-    "created": "2026-12-10",
+    "created": "2027-01-01",
     "acct": "nagaoka"
   },
   "晴れ間の翌日に荒れると、頭が重くなる人いますか？": {
@@ -15725,7 +15725,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 46,
-    "created": "2026-12-11",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "三条市で頭痛に悩んでいるスマホをよく見る方必見": {
@@ -17240,7 +17240,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-hoiku-me-a-mitsuke",
-    "created": "2026-12-26",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "小千谷市で目の疲れに悩んでいる看護師さん必見": {
@@ -18224,7 +18224,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N202",
-    "created": "2026-12-31",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "長岡市で凍った車の窓を削る朝に": {
@@ -18615,7 +18615,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N142",
-    "created": "2026-12-29",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "長岡市で肩こりをみる整体師として言うと": {
@@ -18845,7 +18845,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N206",
-    "created": "2026-12-31",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "柏崎市で目の疲れに悩んでいるスマホをよく見る方必見": {
@@ -18887,7 +18887,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N140",
-    "created": "2026-12-30",
+    "created": "2027-01-01",
     "acct": "truth"
   },
   "長岡市でフードをかぶって歩く日に": {
@@ -19281,5 +19281,103 @@
     "axis": "insta_pain",
     "variant": null,
     "hypothesis_id": "IP46"
+  },
+  "眠りが浅くて悩んでいる人へ。": {
+    "segment": "T5",
+    "hook": "low",
+    "created": "2027-01-01",
+    "acct": "truth",
+    "variant": 1
+  },
+  "柏崎市で目の疲れに悩んでいる40代の女性へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-me-b-kashiwazaki",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "小千谷市で首こりに悩んでいる介護のお仕事の方必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-kaigo-kubi-a-ojiya",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "三条市で目の疲れに悩んでいるデスクワークの方へ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-desk-me-b-sanjo",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "長岡市で雪の季節に体をみる整体師ですが": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "owner",
+    "variant": "O127",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず今日マフラーを巻いて出たかを思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "お正月なのに、頭が痛くて子どもと遊ぶ気力が出ない人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "笑って新年の挨拶をしているけど": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "truth"
+  },
+  "お正月ののっぺ、あなたの家では": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "noppe",
+    "variant": "S51a",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "長岡の雪の日、学校の": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "yukiguni_school",
+    "variant": "S70a",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "お正月用のれんこんは": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "renkon",
+    "variant": "S53b",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "初詣に出る前に、まず首を左右にゆっくり向けてみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "雪の日の朝に、首の後ろから頭が重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
+  },
+  "家族がそろうお正月ほど、自分のことが後回しになる人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-01",
+    "acct": "nagaoka"
   }
 }

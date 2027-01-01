@@ -72,6 +72,9 @@ def _get_recent_first_lines(acct: str, days: int = 4) -> set:
                     first_line = t.split("\n")[0].strip()
                     if first_line:
                         result.add(first_line)
+                    # 台帳textは投稿時の補正後(「か。→か？」等)なので、原稿側の1行目(pk)も数える
+                    if entry.get("pk"):
+                        result.add(entry["pk"].split("\n")[0].strip())
         except Exception:
             pass
     return result
@@ -90,6 +93,8 @@ def _posted_first_lines_before(acct: str, today: str) -> set:
         t = e.get("text") or ""
         if t and str(e.get("date", "")) < today:
             result.add(t.split("\n")[0].strip())
+            if e.get("pk"):   # 投稿時の補正前の原稿1行目
+                result.add(e["pk"].split("\n")[0].strip())
     return result
 
 def _monthly_line_url_count(acct: str, month: str = None) -> int:
@@ -519,7 +524,7 @@ PATTERNS = {
         "templates": [
             "{symptom}があって\n{life_scene_v}たかったのにできない。\n\n{nagaoka}\n[COMMENT]\n{symptom}の原因の多くは{cause}。\n\n揉んでも治らないのは\n「症状」だけ見ていて\n「原因」を変えていないから。\n[COMMENT]\n当院では{cause}から根本改善します。\n\n・週3あった{symptom} → ほぼゼロ\n・5年続いた症状 → 2ヶ月で改善\n\n諦めないでください。\n変われます。\n[COMMENT]\nプロフィールから予約できます。\n「{symptom}で困っている」とお気軽に。",
 
-            "{symptom}のせいで\n{life_scene_v}きれない。\n\nそんなお声が増えています。\n[COMMENT]\n「年齢のせい」「仕方ない」\nそう諦めていませんか？\n\n実は年齢より{cause}の影響の方が\nはるかに大きいです。\n[COMMENT]\n根本から整えた方の変化：\n\n□ {symptom}がほぼゼロになった\n□ {life_scene_n}が変わった\n□ 朝すっきり起きられるようになった\n\n体は変えられます。\n[COMMENT]\nプロフィールリンクから予約できます。\n初回カウンセリング無料です。",
+            "{symptom}のせいで\n{life_scene_v}きれない。\n[COMMENT]\n「年齢のせい」「仕方ない」\nそう諦めていませんか？\n\n実は年齢より{cause}の影響の方が\nはるかに大きいです。\n[COMMENT]\n根本から整えた方の変化：\n\n□ {symptom}がほぼゼロになった\n□ {life_scene_n}が変わった\n□ 朝すっきり起きられるようになった\n\n体は変えられます。\n[COMMENT]\nプロフィールリンクから予約できます。\n初回カウンセリング無料です。",
         ],
     },
     # ── 親しみ口語×時短セルフケア（@goodbody0614 うっちゃん 参考）──

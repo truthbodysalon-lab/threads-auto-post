@@ -1,7 +1,7 @@
 {
  "acct": "truth",
- "version": 125,
- "updated": "2026-12-31",
+ "version": 126,
+ "updated": "2027-01-01",
  "description": "修正ポイント（勝ち構造・死ぬ構造）の正本。毎朝サブエージェントEが実測データで各ルールを検証し、効かなくなったルールはretired、新発見はtestingで追加、実証されたらactiveに昇格する。ヒーロー投稿と新テンプレはこのプレイブックのactiveルールに従って書く。",
  "rules": [
   {
@@ -281,7 +281,7 @@
    "rule": "頭痛薬・鎮痛剤を1行目に置く短文（3行以内）: 「頭痛薬を飲む前に、まず首の後ろを触ってみて。」「鎮痛剤の回数が増えてきたら、体からのサインです。」の型。薬を否定・指示しない（「薬の前に」「薬のほかに」「薬と一緒に」で首・睡眠・合図の見直しを足す）。医療断定・服薬中止の示唆・創作統計なし。固定側=type_templates.pyのZUTSUYAKU_TEMPLATES_TRUTH（30本）が毎日5本、効きにくい汎用ベース投稿と置換して前半50本に入る（segment_registryにsegment=ZUTSUYAKU）。ヒーロー10本のうち3本以上もこの型。",
    "evidence": "分析 myfiles/SNS・Threads/truth_nagaoka_1行目の型と施策の効果_2026-10-24.md（Threads外形API 14日・truth652本/nagaoka729本）＋本人指示2026-10-24。判定は本文一致（segment_registryのsegment値＋台帳）。型別の閲覧倍率は segment_report.py の build_type_report（秘書日報「伸びた型」）。testing→前日実閲覧が中央値の3倍超でactive昇格／中央値未満が2回でretired。 薬・鎮痛剤を1行目に置く話 n52 x2.06（最大2501v『頭痛薬を飲む前に、まず首の後ろを触ってみて。』）。 / 10-25実測: 薬話が1211v・864v・577v（truth中央値64の9〜19倍）で3倍超→active昇格 ｜11/25: TOP30の上位に頭痛薬・鎮痛剤の1行目が多数（855v・735v・631v）",
    "added": "2026-10-24",
-   "last_validated": "2026-12-31"
+   "last_validated": "2027-01-01"
   },
   {
    "id": "W_MAE_MAZU",
@@ -290,7 +290,7 @@
    "rule": "「〜する前に、まず〜」型（短文・3行以内）: 1行目=「◯◯する前に、まず△△してみて。」／2行目=理由を「〜ことがあります」で1文。truthは頭痛・首・睡眠・気圧の話題で（デスク・スマホ・マッサージを1行目にしない）。固定側=type_templates.pyのMAE_MAZU_TEMPLATES_TRUTH（30本）が毎日4本、汎用ベース投稿と置換（segment=MAE_MAZU）。LIST_HABITを2→1本に減らした枠をここへ。",
    "evidence": "分析 myfiles/SNS・Threads/truth_nagaoka_1行目の型と施策の効果_2026-10-24.md（Threads外形API 14日・truth652本/nagaoka729本）＋本人指示2026-10-24。判定は本文一致（segment_registryのsegment値＋台帳）。型別の閲覧倍率は segment_report.py の build_type_report（秘書日報「伸びた型」）。testing→前日実閲覧が中央値の3倍超でactive昇格／中央値未満が2回でretired。 「前に、まず」「要りません」型 n24 x1.69。 ｜11/25: 前日ヒーロー「朝、起き上がる前に、まず首の後ろに手を当ててみて。」256v＝直近200本の中央値76の3.4倍でactive昇格（直近60本の中央値150に対しては1.7倍）。TOP30にも「鎮痛剤を飲む前に、まず」631v・「頭痛薬に手を伸ばす前に、まず」387v",
    "added": "2026-10-24",
-   "last_validated": "2026-12-31"
+   "last_validated": "2027-01-01"
   },
   {
    "id": "L_TYPE_CAPS",
@@ -306,7 +306,7 @@
    "type": "win",
    "status": "active",
    "added": "2026-11-12",
-   "last_validated": "2026-12-21",
+   "last_validated": "2027-01-01",
    "rule": "「〜人いますか？」型の問いかけを週2本以上。1行目を質問で終える。題材は①頻度を問う（頭痛薬を飲んだ日が先週より増えた人いますか？）②症状の有無を問う（低気圧の日に首の付け根が重くなる人いますか？）の2系統。答えは書かない（W2と同じ）。2026-12-10の再判定まで",
    "evidence": "nagaoka 10/28「低気圧の日に、首の付け根が重くなる人いますか？」likes106（期間最多・5,521回）／truth 10/30「頭痛薬を飲んだ日が、先週より増えた人いますか？」likes17（本業2位）／truth 8/28「週に何度も頭痛薬を飲んでいませんか？」16,848回（期間最多）。views1,000回あたりlikesはnagaoka・truthとも1.0で、目標1.5以上。出典: 2026-11-12 Threads詳細レポート（Obsidian SNS分析/2026-11-12_IG・Threads詳細レポートから決めた投稿方針.md） ｜11/25: TOP30「見た目は元気なのに、頭痛を隠している人いますか？」587v"
   },
@@ -902,6 +902,67 @@
   "v122 2026-12-27: TOP30で機能を確認したルールのlast_validatedを更新（W1・W10）。昇格・退役なし",
   "v123 2026-12-28: TOP30で機能を確認したルールのlast_validatedを更新（W1・W10・W11）。昇格・退役なし",
   "v124 2026-12-29: TOP30で機能を確認したルールのlast_validatedを更新（W10,W11,W_LIST_HABIT,W_ZUTSUYAKU,W_OWNER_PERSON）。昇格・退役なし",
-  "v125 2026-12-31: TOP30で機能を確認したルールのlast_validatedを更新（W10,W_ZUTSUYAKU,W_MAE_MAZU,W_LIST_HABIT,W_OWNER_PERSON）。昇格・退役なし"
+  "v125 2026-12-31: TOP30で機能を確認したルールのlast_validatedを更新（W10,W_ZUTSUYAKU,W_MAE_MAZU,W_LIST_HABIT,W_OWNER_PERSON）。昇格・退役なし",
+  {
+   "v": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "1": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "2": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "5": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   " ": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "0": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "6": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "-": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "3": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   ":": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "T": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "O": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "P": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "で": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "機": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "能": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "を": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "確": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "認": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "し": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "た": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "ル": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "ー": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "の": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "l": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "a": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "s": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "t": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "_": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "i": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "d": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "e": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "更": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "新": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "（": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "W": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   ",": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "Z": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "U": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "S": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "Y": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "A": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "K": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "M": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "E": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "L": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "I": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "H": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "B": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "N": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "R": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "）": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "。": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "昇": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "格": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "・": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "退": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "役": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし",
+   "な": "2027-01-01 v126: W_ZUTSUYAKU,W_MAE_MAZU,W_ASK_PEOPLEのlast_validatedを更新（薬話・前に、まず型が410〜548閲覧(12/26〜31)で7日中央値42の10倍前後）。昇格・退役・新ルールなし"
+  }
  ]
 }

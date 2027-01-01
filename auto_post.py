@@ -76,6 +76,8 @@ def inspect_before_post(text: str, acct: str):
             pass
     return ok, reasons
 
+from truth_owner_voice import to_owner_voice   # truthは「当院」を使わない（キュー・台帳の照合・投稿直前）
+
 # get_next_post / get_posted_texts で使う正規化（duplicate_guard と同じロジック）
 _normalize_post_key = dg_normalize
 
@@ -409,6 +411,8 @@ def get_posted_texts(acct: str) -> set:
                 # 2026-10-24 fix1: キュー原文由来の照合キー（pk 無しの旧エントリーは text のみ＝従来どおり）
                 if entry.get("pk"):
                     texts.add(entry["pk"])
+                # 「当院」で出した過去分も、言い換え後のキューと同じ原稿として数える（truth）
+                texts.update(to_owner_voice(entry[k], acct) for k in ("text", "pk") if entry.get(k))
             except json.JSONDecodeError:
                 pass  # 書き込み競合で生じた不完全行はスキップ
     return texts
@@ -1087,6 +1091,7 @@ def get_next_post(acct: str, today: str, avoid_url: bool = False):
     all_posts = []
     for entry in today_entries:
         for post in entry.get("posts", []):
+            post = to_owner_voice(post, acct)
             key = _normalize_post_key(post)[:80]
             if key not in seen_keys:
                 seen_keys.add(key)
@@ -1100,7 +1105,7 @@ def get_next_post(acct: str, today: str, avoid_url: bool = False):
     # 「全バッチ統合キュー(all_posts)」上の位置であり、最終バッチの位置とは別物。これを最終バッチへ
     # 当てはめると無関係な最終バッチ原稿（前半に差し込まれたヒーロー等）が「投稿済み」扱いで永久に
     # 飛ばされた（模擬で truth のヒーロー4本・nagaoka 1本が出ず）。text 付きは posted_texts で判定済み。
-    last_batch = today_entries[-1].get("posts", [])
+    last_batch = [to_owner_voice(p, acct) for p in today_entries[-1].get("posts", [])]
     old_posted_keys = set()
     for idx in _legacy_posted_indices(acct, today):
         if idx < len(last_batch):
@@ -1347,6 +1352,7 @@ def extract_url_and_cta(text: str):
 
 def post_reply_to_threads(acct: str, reply_to_id: str, text: str) -> str:
     """指定投稿へのコメント（返信）を投稿してpost IDを返す"""
+    text = to_owner_voice(text, acct)
     token = os.environ[ACCOUNTS[acct]["token_key"]]
     user_id = os.environ[ACCOUNTS[acct]["uid_key"]]
 
@@ -1606,7 +1612,7 @@ def _today_ledger_firstline_keys(acct: str, today: str) -> set:
                 continue
             if (e.get("date") or "")[:10] != today or e.get("kind") == "uplink_repost":
                 continue
-            k = _firstline_key(e.get("text", ""))
+            k = _firstline_key(to_owner_voice(e.get("text", ""), acct))
             if k:
                 out.add(k)
     except Exception:
@@ -1629,7 +1635,7 @@ def _today_ledger_pkeys(acct: str, today: str) -> set:
             except Exception:
                 continue
             if (e.get("date") or "")[:10] == today and e.get("pk"):
-                out.add(e["pk"])
+                out.add(to_owner_voice(e["pk"], acct))
     except Exception:
         pass
     return out
@@ -1711,6 +1717,7 @@ def post_to_threads(acct: str, text: str, skip_dup: bool = False, media: dict | 
     skip_dup=True（LINEリストイン等の意図的な定期投稿）は重複ガードを免除する。
     media（threads_media.plan の結果）があれば写真・スライド付きで出す。画像の準備に失敗したら文字だけで出す。
     """
+    text = to_owner_voice(text, acct)   # どの経路から来ても truth は「当院」で出さない
     norm = dg_normalize(text)
     if not skip_dup:
         if dg_is_duplicate(norm, acct):

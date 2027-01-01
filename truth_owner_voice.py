@@ -31,6 +31,12 @@ except Exception:  # 読めなくても既存生成は止めない
     def _normalize(t):
         return (t or "").split("[COMMENT]")[0].strip()
 
+def to_owner_voice(text: str, acct: str) -> str:
+    """truth（院長の個人アカウント）の文だけ「当院」→「僕の院」（2026-12-24 masa決定: 一人称は僕・当院は使わない）。
+    ほかのアカウントは変えない。何度通しても同じ結果。"""
+    return (text or "").replace("当院", "僕の院") if acct == "truth" else text
+
+
 PILLARS = ("考え方", "向き合い方", "人柄", "自分の経験")
 
 # owner_words.md の項目ID（正本に項目が増えたらここも広げる。テストが正本と突き合わせる）

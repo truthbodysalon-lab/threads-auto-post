@@ -4929,6 +4929,9 @@ def _is_anchor_post(p: str) -> bool:
     )
 
 
+from truth_owner_voice import to_owner_voice  # noqa: E402
+
+
 def _final_inspection_pass(posts: list[str], account: str) -> list[str]:
     """書き出し直前の最終検品パス（安全網・2026-07-21）。
     生成ループ内の検品（log=False）は既に大半のNGを弾いているため、ここで拾うのは
@@ -4945,7 +4948,7 @@ def _final_inspection_pass(posts: list[str], account: str) -> list[str]:
         ) else None
         ok = _inspect_ok(p, account, pattern_name=pattern_name, log=True)
         if ok or _is_anchor_post(p):
-            out.append(p)
+            out.append(to_owner_voice(p, account))   # truthは「当院」を使わない
     return out
 
 

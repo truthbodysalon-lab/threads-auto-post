@@ -3742,7 +3742,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 16,
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "【肩こりを遠ざける朝の習慣6選】": {
@@ -5553,7 +5553,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-12-25",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "インスタ運用で、成果が出ず、意味を感じなくなった院長へ質問です。": {
@@ -6074,7 +6074,7 @@
   "説明しすぎて、次が決まらない院長へ。": {
     "segment": "R04",
     "hook": "low",
-    "created": "2026-10-14",
+    "created": "2027-01-02",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -6175,7 +6175,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 8,
-    "created": "2026-12-06",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "『朝起きると、顎がこわばっている』という声を、よく聞きます。": {
@@ -6973,7 +6973,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 18,
-    "created": "2026-11-28"
+    "created": "2027-01-02"
   },
   "インスタ運用で、反応がなくて落ち込む整体院の院長へ。": {
     "segment": "INSTA_EASY",
@@ -7266,7 +7266,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 3,
-    "created": "2026-12-27"
+    "created": "2027-01-02"
   },
   "1週間で結果が出ないのは、普通です。": {
     "segment": "HAKASE",
@@ -8338,7 +8338,7 @@
     "segment": "WIN_HOOK",
     "hook": "winning",
     "variant": 16,
-    "created": "2026-12-26"
+    "created": "2027-01-02"
   },
   "雨の日の頭痛薬は、飲む前に首の後ろを温めておくと楽な人もいます。": {
     "segment": "ZUTSUYAKU",
@@ -8435,7 +8435,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 8,
-    "created": "2026-12-17",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "湿布を貼る前に、まず痛い場所を指で確かめてみて。": {
@@ -8636,7 +8636,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 9,
-    "created": "2026-12-15",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "朝、首が固まったまま起きる人はいますか？": {
@@ -13177,7 +13177,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-car-kubi-b-sanjo",
-    "created": "2026-11-30",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市で頭痛に悩んでいる看護師さん必見": {
@@ -15204,7 +15204,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 58,
-    "created": "2026-12-21",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "三条市で肩こりに悩んでいる車通勤の方必見": {
@@ -15311,7 +15311,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 63,
-    "created": "2026-12-21",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "三条市で首こりに悩んでいるスマホをよく見る方必見": {
@@ -15774,7 +15774,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 43,
-    "created": "2026-12-12",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "見附市で肩こりに悩んでいるスマホをよく見る方必見": {
@@ -15809,7 +15809,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 39,
-    "created": "2026-12-12",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "こたつから出るとき、首が重い人いますか？": {
@@ -16711,7 +16711,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-kubi-a-mitsuke",
-    "created": "2026-12-30",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "小千谷市で肩こりに悩んでいるデスクワークの方必見": {
@@ -17562,7 +17562,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N125",
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市で野菜の袋詰めや出荷をして": {
@@ -17695,7 +17695,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "train",
     "variant": "S38a",
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "長岡の「そいがー」は、県外でも": {
@@ -18231,7 +18231,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N119",
-    "created": "2026-12-28",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "見附市で目の疲れに悩んでいる看護師さん必見": {
@@ -18538,7 +18538,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N121",
-    "created": "2026-12-29",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市の冬の夜、お風呂でスマホを見て": {
@@ -18794,7 +18794,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N149",
-    "created": "2026-12-30",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市で眠りと肩こりをみている院長ですが": {
@@ -18936,7 +18936,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "yukiguni_school",
     "variant": "S70b",
-    "created": "2026-12-30",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "長い運転の前に、まず座席の背もたれを少し起こしてみて。": {
@@ -19495,5 +19495,75 @@
     "axis": "insta_pain",
     "variant": null,
     "hypothesis_id": "DR1229_M1"
+  },
+  "長岡市でお年玉の買い物に付き合い": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "local",
+    "variant": "N106",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "柏崎市で目の疲れに悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-me-b-kashiwazaki",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "小千谷市で目の疲れに悩んでいる40代の女性必見": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-w40-me-a-ojiya",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "頭痛薬を飲む前に、まず昨夜何時間眠れたかを思い出してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "頭が重くて、子どもと遊ぶ時間が減った気がする人へ。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "【食べて飲むお正月に頭を重くしないための習慣5選】": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "長岡の冬、車に積んだままの": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "tsumimono",
+    "variant": "S65a",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
+  },
+  "雪道を歩き出す前に、まず足首をぐるっと回してみて。": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
+  },
+  "雨や雪の前になると、目の奥まで重くなる人いますか？": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
+  },
+  "長岡の雑煮、": {
+    "segment": "own_adapt",
+    "hook": "adapt",
+    "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
   }
 }

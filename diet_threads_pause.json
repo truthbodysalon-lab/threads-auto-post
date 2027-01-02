@@ -1,5 +1,0 @@
-{
-  "since": "2026-12-31T20:03:51+09:00",
-  "reason": "HTTP 400: {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 181711476614944",
-  "slot": "20:00"
-}

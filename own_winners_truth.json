@@ -1,19 +1,17 @@
 {
  "account": "truth",
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "window_days": 90,
  "note": "自動投稿システム以外から出た本人の投稿のうち伸びたもの。翻案必須・同一文面の再投稿は禁止（型疲労L8）。構造（フックの型・展開・締め）だけを借りる",
- "fetched_posts": 3206,
- "own_posts": 67,
+ "fetched_posts": 3185,
+ "own_posts": 66,
  "classification": {
   "exact_body80": 3117,
-  "OWN": 67,
-  "exact_line1": 13,
-  "skeleton": 4,
-  "tail_sig": 5
+  "OWN": 66,
+  "exact_line1": 2
  },
- "account_median_views": 34.0,
- "winner_threshold": 51.0,
+ "account_median_views": 35.0,
+ "winner_threshold": 52.5,
  "winners": [
   {
    "id": "18125202077514991",
@@ -30,7 +28,7 @@
   },
   {
    "id": "17899462680437523",
-   "views": 946,
+   "views": 947,
    "date": "2026-12-29",
    "media": "TEXT_POST",
    "first_line": "開志国際ウィンターカップ",
@@ -77,18 +75,6 @@
    ],
    "repeats_in_window": 1,
    "text": "本日34歳を無事に迎えることができました！\n朝からお祝いのメッセージやら\nプレゼントやらありがとうございます！\n\nちなみに初めましての方も\n今ならお祝いのコメントお待ちしてます！"
-  },
-  {
-   "id": "18135192001629863",
-   "views": 295,
-   "date": "2026-10-03",
-   "media": "TEXT_POST",
-   "first_line": "運動習慣がない人と水分が足りていない人、肩甲骨まわりのこりの出方はまったく違います。原因はそこにあります。",
-   "labels": [
-    "短文"
-   ],
-   "repeats_in_window": 1,
-   "text": "運動習慣がない人と水分が足りていない人、肩甲骨まわりのこりの出方はまったく違います。原因はそこにあります。"
   },
   {
    "id": "18108980978233413",
@@ -318,7 +304,7 @@
   },
   {
    "id": "18123627001800751",
-   "views": 64,
+   "views": 65,
    "date": "2026-12-25",
    "media": "TEXT_POST",
    "first_line": "長岡といえば花火か僕です",

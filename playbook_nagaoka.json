@@ -1,7 +1,7 @@
 {
  "acct": "nagaoka",
- "version": 120,
- "updated": "2027-01-01",
+ "version": 121,
+ "updated": "2027-01-02",
  "description": "修正ポイント（勝ち構造・死ぬ構造）の正本。毎朝サブエージェントEが実測データで各ルールを検証し、効かなくなったルールはretired、新発見はtestingで追加、実証されたらactiveに昇格する。ヒーロー投稿と新テンプレはこのプレイブックのactiveルールに従って書く。",
  "rules": [
   {
@@ -258,7 +258,7 @@
    "rule": "天気・気圧・寒暖差の話と問いかけ（短文・3行以内）: 「雨の日に頭が重くなる人、いますか？」「低気圧の日は、まず首の後ろを温めてみて。」。固定側=type_templates.pyのWEATHER_TEMPLATES_NAGAOKA（20本）が毎日3本・QUESTION_TEMPLATES_NAGAOKA（12本）が毎日2本、汎用ベースと置換（segment=WEATHER／QUESTION）。お客様の声(CUSTOMER_VOICE)は1→3本/日に増やす（既存24本・7日回し）。",
    "evidence": "分析 myfiles/SNS・Threads/truth_nagaoka_1行目の型と施策の効果_2026-10-24.md（Threads外形API 14日・truth652本/nagaoka729本）＋本人指示2026-10-24。判定は本文一致（segment_registryのsegment値＋台帳）。型別の閲覧倍率は segment_report.py の build_type_report（秘書日報「伸びた型」）。testing→前日実閲覧が中央値の3倍超でactive昇格／中央値未満が2回でretired。 天気・気圧 n27 x1.91／自動の問いかけ n33 x1.83／お客様の声（自動）n20 x2.28。",
    "added": "2026-10-24",
-   "last_validated": "2026-12-31"
+   "last_validated": "2027-01-02"
   },
   {
    "id": "W_IMAGE_AUTO",
@@ -384,7 +384,7 @@
    "rule": "【地元の二択・思い込み問い型】長岡・新潟の食べ物や言い方を1行目に置き『AですかBですか？』『〜と思う人いますか？』で答えやすく問う。最後の1〜2行で体や食事の話へ軽くつなぐ（W_OWNER_LOCALの書き方の候補）",
    "evidence": "11/27投稿『お祝いの赤飯は、小豆の赤？それとも醤油の茶色ですか？』449v（中央値14の約32倍・投稿約14時間後）",
    "added": "2026-11-28",
-   "last_validated": "2026-12-21"
+   "last_validated": "2027-01-02"
   }
  ],
  "changelog": [
@@ -861,6 +861,7 @@
   "v117 2026-12-28: TOP30で機能を確認したルールのlast_validatedを更新（W1・W2・W_MAE_MAZU）。昇格・退役なし",
   "v118 2026-12-29: TOP30で機能を確認したルールのlast_validatedを更新（W2,W_WEATHER,W_OWNER_TARGET,W_OWNER_LOCAL）。昇格・退役なし",
   "v119 2026-12-31: TOP30で機能を確認したルールのlast_validatedを更新（W2,W_WEATHER,W_OWNER_LOCAL）。昇格・退役なし",
-  "2027-01-01 v120: W_ASK_PEOPLE,W7,W_OWNER_LOCALのlast_validatedを更新（地元の「〜人いますか？」が1,268・1,137閲覧(12/27〜28)で7日中央値13を大きく超過）。昇格・退役・新ルールなし"
+  "2027-01-01 v120: W_ASK_PEOPLE,W7,W_OWNER_LOCALのlast_validatedを更新（地元の「〜人いますか？」が1,268・1,137閲覧(12/27〜28)で7日中央値13を大きく超過）。昇格・退役・新ルールなし",
+  "2027-01-02 E: breakout(直近200本)で検証。W_LOCAL_NIKAKU, W_WEATHER は上位に該当投稿を確認。昇格・退役なし"
  ]
 }

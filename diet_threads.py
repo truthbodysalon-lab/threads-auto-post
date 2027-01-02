@@ -26,6 +26,8 @@ import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import threads_ready
+
 BASE = Path(__file__).parent
 ENV_FILE = BASE / ".env"
 LOG_FILE = BASE / "log_diet_posted.jsonl"
@@ -279,6 +281,9 @@ def is_pause_error(msg: str) -> bool:
     # 12/14に code 1（unknown error）の500で頭痛・ダイエットが5日間止まったため、停止せずその回だけ見送る
     if mt and mt.group(1).startswith("5"):
         return False
+    # 2027-01-02: 「下書きがまだ見つからない」だけのエラーは制限でも警告でもない（threads_ready.py）。その回だけの失敗にする
+    if threads_ready.is_not_ready(m):
+        return False
     if any(w in low for w in PAUSE_WORDS):
         return True
     return False
@@ -333,29 +338,8 @@ def fetch_recent(token: str, limit: int = 50) -> list[dict]:
     return d.get("data") or []
 
 
-def wait_container(token: str, cid: str, tries: int = 10, sleeper=time.sleep) -> bool:
-    """公開の前に、作ったコンテナが使える状態(FINISHED)になるまで最長約30秒待つ（読み取りだけ）。
-    2026-12-31 20:00枠: 作成2秒後の公開で「Media Not Found」(code 24 / 4279009)になり、投稿が止まった。
-    確認できなくても例外は出さず、従来どおり公開を1回だけ試す（再投稿はしない）"""
-    q = urllib.parse.urlencode({"fields": "status", "access_token": token})
-    for i in range(tries):
-        try:
-            st = _http(f"{BASE_URL}/{cid}?{q}").get("status")
-            if st == "FINISHED":
-                return True
-            if st in ("ERROR", "EXPIRED"):
-                return False
-        except Exception as e:
-            if is_pause_error(e) and "4279009" not in str(e):
-                return False   # 制限・認証切れは読み直さない。直後の公開で従来どおり停止判定する
-            # まだ見えない・通信エラー → 待って確認し直す
-        if i < tries - 1:
-            sleeper(3)
-    return False
-
-
 def publish_text(token: str, user_id: str, text: str, reply_to: str = "", topic_tag: str = "") -> str:
-    """2段階投稿(コンテナ作成→公開)。公開後の投稿IDを返す。再試行しない(二重投稿防止)。reply_to があればその投稿へのツリー"""
+    """2段階投稿(コンテナ作成→公開)。公開後の投稿IDを返す。準備待ちとやり直しは threads_ready.publish（二重投稿しない）。reply_to があればその投稿へのツリー"""
     uid = user_id or "me"
     data = {"media_type": "TEXT", "text": text, "access_token": token}
     if reply_to:
@@ -372,9 +356,7 @@ def publish_text(token: str, user_id: str, text: str, reply_to: str = "", topic_
         c = _http(f"{BASE_URL}/{uid}/threads", data, "POST")
     cid = c["id"]
     time.sleep(2)
-    wait_container(token, cid)
-    p = _http(f"{BASE_URL}/{uid}/threads_publish", {"creation_id": cid, "access_token": token}, "POST")
-    return p["id"]
+    return threads_ready.publish(_http, BASE_URL, uid, cid, token, is_pause_error)
 
 
 def reply_exists(token: str, post_id: str) -> bool:
@@ -867,6 +849,9 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
 
     if pause_path.exists():
         log("停止中のためスキップ（diet_threads_pause.json）")
+        msg = None if dry_run else threads_ready.paused_reminder(pause_path, now, "ダイエット")
+        if msg:
+            notify(msg)
         return 0
 
     if not dry_run and not token:

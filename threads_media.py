@@ -24,6 +24,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import threads_ready
+
 BASE = Path(__file__).parent
 JST = timezone(timedelta(hours=9))
 API = "https://graph.threads.net/v1.0"
@@ -298,7 +300,7 @@ def post_reel(acct: str, slot: str, now: datetime, uid: str, token: str, entries
     if not cid:
         return None
     try:
-        pid = call(f"{API}/{uid or 'me'}/threads_publish", {"creation_id": cid, "access_token": token})["id"]
+        pid = threads_ready.publish(http, API, uid or "me", cid, token, is_pause, wait=False)   # 準備待ちは container() で済んでいる
     except Exception as e:
         log(f"解説画像の投稿失敗: {e}")
         return {"pause" if is_pause(str(e)) else "error": str(e)}

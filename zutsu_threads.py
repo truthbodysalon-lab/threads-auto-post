@@ -26,6 +26,8 @@ import urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import threads_ready
+
 BASE = Path(__file__).parent
 ENV_FILE = BASE / ".env"
 LOG_FILE = BASE / "log_zutsu_posted.jsonl"
@@ -289,6 +291,9 @@ def is_pause_error(msg: str) -> bool:
     # 12/14に code 1（unknown error）の500で頭痛・ダイエットが5日間止まったため、停止せずその回だけ見送る
     if mt and mt.group(1).startswith("5"):
         return False
+    # 2027-01-02: 「下書きがまだ見つからない」だけのエラーは制限でも警告でもない（threads_ready.py）。その回だけの失敗にする
+    if threads_ready.is_not_ready(m):
+        return False
     if any(w in low for w in PAUSE_WORDS):
         return True
     return False
@@ -349,8 +354,7 @@ def publish_text(token: str, user_id: str, text: str) -> str:
     c = _http(f"{BASE_URL}/{uid}/threads", {"media_type": "TEXT", "text": text, "access_token": token}, "POST")
     cid = c["id"]
     time.sleep(2)
-    p = _http(f"{BASE_URL}/{uid}/threads_publish", {"creation_id": cid, "access_token": token}, "POST")
-    return p["id"]
+    return threads_ready.publish(_http, BASE_URL, uid, cid, token, is_pause_error)
 
 
 # ── 重複・CTA判定 ──────────────────────────────────
@@ -372,8 +376,7 @@ def publish_image(token: str, user_id: str, text: str, image_url: str, sleeper=t
     else:
         raise last
     sleeper(10)   # 画像の処理待ち
-    p = _http(f"{BASE_URL}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": token}, "POST")
-    return p["id"]
+    return threads_ready.publish(_http, BASE_URL, uid, c["id"], token, is_pause_error, sleeper)
 
 
 def publish_reply(token: str, user_id: str, text: str, reply_to: str, sleeper=time.sleep) -> str:
@@ -383,8 +386,7 @@ def publish_reply(token: str, user_id: str, text: str, reply_to: str, sleeper=ti
     c = _http(f"{BASE_URL}/{uid}/threads",
               {"media_type": "TEXT", "text": text, "reply_to_id": reply_to, "access_token": token}, "POST")
     sleeper(2)
-    p = _http(f"{BASE_URL}/{uid}/threads_publish", {"creation_id": c["id"], "access_token": token}, "POST")
-    return p["id"]
+    return threads_ready.publish(_http, BASE_URL, uid, c["id"], token, is_pause_error, sleeper)
 
 
 def push_figure(path: Path) -> bool:
@@ -968,6 +970,9 @@ def run(slot: str | None = None, now: datetime | None = None, dry_run: bool = Fa
 
     if pause_path.exists():
         log("停止中のためスキップ（zutsu_threads_pause.json）")
+        msg = None if dry_run else threads_ready.paused_reminder(pause_path, now, "頭痛")
+        if msg:
+            notify(msg)
         return 0
 
     if not dry_run and not token:

@@ -1372,7 +1372,7 @@ CHECK_REGISTRY = {
     "C13": "exec:hpb_only", "C14": "exec:imagepost", "C15": "exec:segment_test:",
     "C16": "next_post:", "C17": "dup_reselect:", "C23": "same_day_anchor:", "C24": "dup_sameday:",
     "C21": "exec:log_sync", "C26": "hero_posted:", "C40": "stuck_anchor:", "C25": "ledger_gap:", "C18": "exec:chain_gap", "C19": "exec:post_interval:", "C20": "ledger:",
-    "C27": "masa_insta_theme", "C41": "alive_stall:", "C42": "dedup_key:",
+    "C27": "masa_insta_theme", "C41": "alive_stall:", "C42": "dedup_key:", "C43": "threads_paused:",
 }
 
 
@@ -1756,6 +1756,21 @@ def check_incident_ledger():
         add("ledger:rows", "C.実行ギャップ", "WARN", f"台帳検査不可: {e}")
 
 
+def check_threads_paused():
+    """C43: 頭痛・ダイエットの投稿が安全装置で止まったままになっていないか（2026-12-31〜1/2に約40時間停止。
+    止まっている間もworkflowは「成功」なので、ほかの検査では見えない）"""
+    for acct, name in (("zutsu", "頭痛"), ("diet", "ダイエット")):
+        f = BASE / f"{acct}_threads_pause.json"
+        try:
+            d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+        except Exception:
+            d = {}
+        add(f"threads_paused:{acct}", "C.実行ギャップ", "PASS" if d is None else "FAIL",
+            f"{name}Threads 停止なし" if d is None else
+            f"{name}Threadsの投稿が {str(d.get('since') or '?')[:16]} から停止中（1本も出ない）。理由: {str(d.get('reason') or '不明')[:120]} "
+            f"→ 制限・警告でないと確かめたら {f.name} を削除してpush")
+
+
 def mirror_incidents_to_obsidian():
     """INCIDENTS.mdをObsidianへ書き出す（ローカル実行時のみ・失敗しても検査結果に影響させない）。"""
     if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -1802,6 +1817,7 @@ def run_all():
     check_alive_stall()
     check_log_sync()
     check_ledger_gap()
+    check_threads_paused()
     check_incident_ledger()
 
 

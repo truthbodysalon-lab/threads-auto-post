@@ -1,12 +1,12 @@
 {
   "account": "@truth_nagaoka",
-  "updated_at": "2027-01-02 11:01",
+  "updated_at": "2027-01-02 11:13",
   "total_posts": 200,
   "total_likes": 80,
-  "total_views": 9784,
+  "total_views": 9789,
   "total_replies": 260,
   "avg_likes": 0.4,
-  "avg_views": 48.92,
+  "avg_views": 48.95,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.4,
   "top10_by_likes": [
@@ -204,12 +204,12 @@
     "〜50字": {
       "count": 103,
       "avg_likes": 0.74,
-      "avg_views": 75.1
+      "avg_views": 75.14
     },
     "100〜150字": {
       "count": 10,
       "avg_likes": 0.0,
-      "avg_views": 10.1
+      "avg_views": 10.2
     },
     "150字以上": {
       "count": 2,

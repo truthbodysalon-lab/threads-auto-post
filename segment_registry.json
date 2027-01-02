@@ -5380,7 +5380,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 9,
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "【首が前に出る人が見直すこと6選】": {
@@ -6196,7 +6196,7 @@
     "segment": "CUSTOMER_VOICE",
     "hook": "voice",
     "variant": 20,
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "インスタで、AIをどこから使えばいいか分からない院長へ質問です。": {
@@ -7440,7 +7440,7 @@
   "提案のたびに「やりますか？」と聞く院長へ。": {
     "segment": "R04",
     "hook": "low",
-    "created": "2026-10-20",
+    "created": "2027-01-02",
     "acct": "masa",
     "axis": "repeat_close",
     "variant": null,
@@ -7520,7 +7520,7 @@
     "segment": "HAKASE",
     "hook": "principle",
     "variant": 5,
-    "created": "2026-12-31"
+    "created": "2027-01-02"
   },
   "ネタが尽きたのは、あなたが飽きたから。": {
     "segment": "HAKASE",
@@ -7889,7 +7889,7 @@
     "hook": "present",
     "present_key": "insta_kit",
     "variant": 8,
-    "created": "2026-11-26"
+    "created": "2027-01-02"
   },
   "結論、AIへの頼み方は、1行で足りる。": {
     "segment": "INSTA_EASY",
@@ -8351,7 +8351,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 9,
-    "created": "2026-12-22",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "頭痛薬の回数をメモしている人は、一歩先に進んでいます。": {
@@ -8622,7 +8622,7 @@
     "segment": "WEATHER",
     "hook": "type",
     "variant": 18,
-    "created": "2026-12-15",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "気圧のせいにする前に、まず首の冷えを確かめてみて。": {
@@ -10543,7 +10543,7 @@
     "segment": "LIST_HABIT",
     "hook": "list",
     "variant": 1,
-    "created": "2026-12-21",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "肩こりで夜に目が覚める人、いますか？": {
@@ -15402,7 +15402,7 @@
     "segment": "ZUTSUYAKU",
     "hook": "type",
     "variant": 67,
-    "created": "2026-12-22",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "どこへ行っても数日で元に戻る、と感じている方へ。": {
@@ -15860,7 +15860,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 59,
-    "created": "2026-12-12",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "見附市で肩こりに悩んでいる50代の女性必見": {
@@ -15909,7 +15909,7 @@
     "segment": "MAE_MAZU",
     "hook": "type",
     "variant": 57,
-    "created": "2026-12-12",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "ストーリーズから予約が入る1枚は、これです。": {
@@ -16639,7 +16639,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-stand-zutsu-b-sanjo",
-    "created": "2026-12-27",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "見附市で首こりに悩んでいるスマホをよく見る方必見": {
@@ -16688,7 +16688,7 @@
     "segment": "QUESTION",
     "hook": "type",
     "variant": 31,
-    "created": "2026-12-17",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "朝一番に立ち上がる前に、まず首を左右にゆっくり向けてみて。": {
@@ -17653,7 +17653,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N166",
-    "created": "2026-12-26",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "見附市で目の疲れに悩んでいる車通勤の方必見": {
@@ -17667,7 +17667,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "local",
     "variant": "N134",
-    "created": "2026-12-30",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "頭痛薬を飲む前に、まず鏡で肩の高さを見てみて。": {
@@ -18494,7 +18494,7 @@
     "segment": "NAGAOKA_STORE_LOCAL",
     "hook": "hogen",
     "variant": "S71a",
-    "created": "2026-12-29",
+    "created": "2027-01-02",
     "acct": "nagaoka"
   },
   "大掃除を始める前に、まず両肩を後ろに一周ゆっくり回してみて。": {
@@ -18559,7 +18559,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-phone-me-a-ojiya",
-    "created": "2026-12-29",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市で肩こりの整体院を開いていますが": {
@@ -18622,7 +18622,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "owner",
     "variant": "O103",
-    "created": "2026-12-29",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "長岡市の大手通りを傘をさして歩くと": {
@@ -18636,7 +18636,7 @@
     "segment": "NAGAOKA_LOCAL",
     "hook": "near",
     "variant": "X-w50-me-a-kashiwazaki",
-    "created": "2026-12-29",
+    "created": "2027-01-02",
     "acct": "truth"
   },
   "和島が良寛さんゆかりの地だと": {
@@ -19563,6 +19563,27 @@
     "segment": "own_adapt",
     "hook": "adapt",
     "variant": "hero",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
+  },
+  "見附市で目の疲れに悩んでいる看護師さんへ": {
+    "segment": "NAGAOKA_LOCAL",
+    "hook": "near",
+    "variant": "X-nurse-me-b-mitsuke",
+    "created": "2027-01-02",
+    "acct": "truth"
+  },
+  "大手通のミライエ長岡": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "miraie",
+    "variant": "S39a",
+    "created": "2027-01-02",
+    "acct": "nagaoka"
+  },
+  "川口と聞いて、長岡より": {
+    "segment": "NAGAOKA_STORE_LOCAL",
+    "hook": "kawaguchi",
+    "variant": "S47b",
     "created": "2027-01-02",
     "acct": "nagaoka"
   }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "pattern_weights": {
     "insight": 20,
     "education": 1,
@@ -11,10 +11,10 @@
   },
   "feedback_scores": {},
   "api_scores": {
-    "insight": 0.74,
-    "story": -0.71,
-    "education": -0.79,
+    "story": -0.66,
     "cta": -1.94,
+    "insight": 0.74,
+    "education": -0.85,
     "ranking": 0.0
   },
   "follower_scores": {

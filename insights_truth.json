@@ -1,12 +1,12 @@
 {
   "account": "@truth_body_salon",
-  "updated_at": "2027-01-02 11:00",
+  "updated_at": "2027-01-02 11:13",
   "total_posts": 200,
   "total_likes": 35,
-  "total_views": 19593,
+  "total_views": 19607,
   "total_replies": 263,
   "avg_likes": 0.17,
-  "avg_views": 97.97,
+  "avg_views": 98.03,
   "recent_7days_count": 200,
   "recent_7days_avg_likes": 0.17,
   "top10_by_likes": [
@@ -48,7 +48,7 @@
     {
       "text": "施術を受ける空間はこんな感じです。\n完全予約制なので、他の方と重なりません。",
       "likes": 1,
-      "views": 14,
+      "views": 16,
       "replies": 0,
       "date": "2027-01-02"
     },
@@ -199,7 +199,7 @@
     "〜50字": {
       "count": 103,
       "avg_likes": 0.26,
-      "avg_views": 98.4
+      "avg_views": 98.53
     },
     "50〜100字": {
       "count": 85,

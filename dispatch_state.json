@@ -33,5 +33,7 @@
  "subscription-watch@10:30": "2027-01-02",
  "ig-verify-catchup@10:41": "2027-01-02",
  "ops-watch@10:47": "2027-01-02",
- "ameba-rank-am": "2027-01-02"
+ "ameba-rank-am": "2027-01-02",
+ "ig-analyze-catchup": "2027-01-02",
+ "zutsu-threads-1115": "2027-01-02"
 }
